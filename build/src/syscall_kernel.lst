@@ -1,0 +1,94 @@
+GAS LISTING /tmp/cc4dSMdp.s 			page 1
+
+
+   1              		.file	"syscall_kernel.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_Z13sys_mem_allocm
+   9              	_Z13sys_mem_allocm:
+  10              	.LFB0:
+  11              		.file 1 "src/syscall_kernel.cpp"
+   1:src/syscall_kernel.cpp **** #include "../h/syscall_kernel.h"
+   2:src/syscall_kernel.cpp **** 
+   3:src/syscall_kernel.cpp **** void* sys_mem_alloc(size_t size) {
+  12              		.loc 1 3 34
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   4:src/syscall_kernel.cpp ****     return (void*)48;
+  21              		.loc 1 4 5
+   5:src/syscall_kernel.cpp **** }...
+  22              		.loc 1 5 1 is_stmt 0
+  23 000c 13050003 		li	a0,48
+  24              	.LVL1:
+  25 0010 03348100 		ld	s0,8(sp)
+  26              		.cfi_restore 8
+  27              		.cfi_def_cfa 2, 16
+  28 0014 13010101 		addi	sp,sp,16
+  29              		.cfi_def_cfa_offset 0
+  30 0018 67800000 		jr	ra
+  31              		.cfi_endproc
+  32              	.LFE0:
+  34              	.Letext0:
+  35              		.file 2 "src/../h/../lib/hw.h"
+GAS LISTING /tmp/cc4dSMdp.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 syscall_kernel.cpp
+     /tmp/cc4dSMdp.s:9      .text:0000000000000000 _Z13sys_mem_allocm
+     /tmp/cc4dSMdp.s:13     .text:0000000000000000 .L0 
+     /tmp/cc4dSMdp.s:15     .text:0000000000000000 .L0 
+     /tmp/cc4dSMdp.s:16     .text:0000000000000004 .L0 
+     /tmp/cc4dSMdp.s:18     .text:0000000000000008 .L0 
+     /tmp/cc4dSMdp.s:20     .text:000000000000000c .L0 
+     /tmp/cc4dSMdp.s:22     .text:000000000000000c .L0 
+     /tmp/cc4dSMdp.s:23     .text:000000000000000c .L0 
+     /tmp/cc4dSMdp.s:26     .text:0000000000000014 .L0 
+     /tmp/cc4dSMdp.s:27     .text:0000000000000014 .L0 
+     /tmp/cc4dSMdp.s:29     .text:0000000000000018 .L0 
+     /tmp/cc4dSMdp.s:31     .text:000000000000001c .L0 
+     /tmp/cc4dSMdp.s:36     .text:000000000000001c .L0 
+     /tmp/cc4dSMdp.s:182    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cc4dSMdp.s:425    .debug_str:0000000000000139 .LASF17
+     /tmp/cc4dSMdp.s:401    .debug_str:0000000000000062 .LASF18
+     /tmp/cc4dSMdp.s:403    .debug_str:0000000000000079 .LASF19
+     /tmp/cc4dSMdp.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cc4dSMdp.s:34     .text:000000000000001c .Letext0
+     /tmp/cc4dSMdp.s:385    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cc4dSMdp.s:389    .debug_str:0000000000000013 .LASF0
+     /tmp/cc4dSMdp.s:423    .debug_str:0000000000000126 .LASF1
+     /tmp/cc4dSMdp.s:413    .debug_str:00000000000000c7 .LASF2
+     /tmp/cc4dSMdp.s:407    .debug_str:00000000000000af .LASF4
+     /tmp/cc4dSMdp.s:417    .debug_str:00000000000000eb .LASF3
+     /tmp/cc4dSMdp.s:395    .debug_str:000000000000003d .LASF5
+     /tmp/cc4dSMdp.s:405    .debug_str:000000000000009c .LASF6
+     /tmp/cc4dSMdp.s:421    .debug_str:0000000000000113 .LASF7
+     /tmp/cc4dSMdp.s:429    .debug_str:000000000000020c .LASF8
+     /tmp/cc4dSMdp.s:391    .debug_str:0000000000000020 .LASF9
+     /tmp/cc4dSMdp.s:393    .debug_str:000000000000002e .LASF10
+     /tmp/cc4dSMdp.s:427    .debug_str:00000000000001fd .LASF11
+     /tmp/cc4dSMdp.s:397    .debug_str:0000000000000044 .LASF12
+     /tmp/cc4dSMdp.s:431    .debug_str:000000000000021c .LASF13
+     /tmp/cc4dSMdp.s:411    .debug_str:00000000000000bb .LASF14
+     /tmp/cc4dSMdp.s:419    .debug_str:00000000000000fd .LASF15
+     /tmp/cc4dSMdp.s:415    .debug_str:00000000000000d5 .LASF16
+     /tmp/cc4dSMdp.s:399    .debug_str:0000000000000054 .LASF20
+     /tmp/cc4dSMdp.s:387    .debug_str:0000000000000000 .LASF21
+     /tmp/cc4dSMdp.s:10     .text:0000000000000000 .LFB0
+     /tmp/cc4dSMdp.s:32     .text:000000000000001c .LFE0
+     /tmp/cc4dSMdp.s:409    .debug_str:00000000000000b6 .LASF22
+     /tmp/cc4dSMdp.s:358    .debug_loc:0000000000000000 .LLST0
+     /tmp/cc4dSMdp.s:14     .text:0000000000000000 .LVL0
+     /tmp/cc4dSMdp.s:24     .text:0000000000000010 .LVL1
+     /tmp/cc4dSMdp.s:37     .debug_info:0000000000000000 .Ldebug_info0
+
+NO UNDEFINED SYMBOLS

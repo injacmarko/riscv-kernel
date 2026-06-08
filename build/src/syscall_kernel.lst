@@ -1,94 +1,480 @@
-GAS LISTING /tmp/cc4dSMdp.s 			page 1
+GAS LISTING /tmp/ccPfrW6T.s 			page 1
 
 
-   1              		.file	"syscall_kernel.cpp"
-   2              		.option pic
+   1              		.file	"syscall_kernel.c"
+   2              		.option nopic
    3              		.option norelax
    4              		.text
    5              	.Ltext0:
-   6              		.align	2
-   7              		.globl	_Z13sys_mem_allocm
-   9              	_Z13sys_mem_allocm:
-  10              	.LFB0:
-  11              		.file 1 "src/syscall_kernel.cpp"
-   1:src/syscall_kernel.cpp **** #include "../h/syscall_kernel.h"
-   2:src/syscall_kernel.cpp **** 
-   3:src/syscall_kernel.cpp **** void* sys_mem_alloc(size_t size) {
-  12              		.loc 1 3 34
-  13              		.cfi_startproc
-  14              	.LVL0:
+   6              		.cfi_sections	.debug_frame
+   7              		.align	2
+   8              		.globl	init_fm
+  10              	init_fm:
+  11              	.LFB0:
+  12              		.file 1 "src/syscall_kernel.c"
+   1:src/syscall_kernel.c **** #include "../h/syscall_kernel.h"
+   2:src/syscall_kernel.c **** #include "../lib/console.h"
+   3:src/syscall_kernel.c **** 
+   4:src/syscall_kernel.c **** void* fm_head = 0;
+   5:src/syscall_kernel.c **** 
+   6:src/syscall_kernel.c **** void init_fm() {
+  13              		.loc 1 6 16
+  14              		.cfi_startproc
   15 0000 130101FF 		addi	sp,sp,-16
   16              		.cfi_def_cfa_offset 16
   17 0004 23348100 		sd	s0,8(sp)
   18              		.cfi_offset 8, -8
   19 0008 13040101 		addi	s0,sp,16
   20              		.cfi_def_cfa 8, 0
-   4:src/syscall_kernel.cpp ****     return (void*)48;
-  21              		.loc 1 4 5
-   5:src/syscall_kernel.cpp **** }...
-  22              		.loc 1 5 1 is_stmt 0
-  23 000c 13050003 		li	a0,48
-  24              	.LVL1:
-  25 0010 03348100 		ld	s0,8(sp)
-  26              		.cfi_restore 8
-  27              		.cfi_def_cfa 2, 16
-  28 0014 13010101 		addi	sp,sp,16
-  29              		.cfi_def_cfa_offset 0
-  30 0018 67800000 		jr	ra
-  31              		.cfi_endproc
-  32              	.LFE0:
-  34              	.Letext0:
-  35              		.file 2 "src/../h/../lib/hw.h"
-GAS LISTING /tmp/cc4dSMdp.s 			page 2
+   7:src/syscall_kernel.c ****     FreeMem* fm = (FreeMem*)HEAP_START_ADDR;
+  21              		.loc 1 7 5
+  22              		.loc 1 7 14 is_stmt 0
+  23 000c 97070000 		ld	a5,HEAP_START_ADDR
+  23      83B70700 
+  24              	.LVL0:
+   8:src/syscall_kernel.c ****     fm->size = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR;
+  25              		.loc 1 8 5 is_stmt 1
+  26              		.loc 1 8 16 is_stmt 0
+  27 0014 17070000 		ld	a4,HEAP_END_ADDR
+  27      03370700 
+  28              		.loc 1 8 38
+  29 001c 3307F740 		sub	a4,a4,a5
+  30              		.loc 1 8 14
+  31 0020 23B0E700 		sd	a4,0(a5)
+   9:src/syscall_kernel.c ****     fm_head = fm;
+  32              		.loc 1 9 5 is_stmt 1
+  33              		.loc 1 9 13 is_stmt 0
+  34 0024 17070000 		sd	a5,fm_head,a4
+  34      2330F700 
+  10:src/syscall_kernel.c **** }
+  35              		.loc 1 10 1
+  36 002c 03348100 		ld	s0,8(sp)
+  37              		.cfi_restore 8
+  38              		.cfi_def_cfa 2, 16
+  39 0030 13010101 		addi	sp,sp,16
+  40              		.cfi_def_cfa_offset 0
+  41 0034 67800000 		jr	ra
+  42              		.cfi_endproc
+  43              	.LFE0:
+  45              		.align	2
+  46              		.globl	sys_mem_alloc
+GAS LISTING /tmp/ccPfrW6T.s 			page 2
+
+
+  48              	sys_mem_alloc:
+  49              	.LFB1:
+  11:src/syscall_kernel.c **** 
+  12:src/syscall_kernel.c **** void* sys_mem_alloc(size_t size) {
+  50              		.loc 1 12 34 is_stmt 1
+  51              		.cfi_startproc
+  52              	.LVL1:
+  53 0038 130101FF 		addi	sp,sp,-16
+  54              		.cfi_def_cfa_offset 16
+  55 003c 23348100 		sd	s0,8(sp)
+  56              		.cfi_offset 8, -8
+  57 0040 13040101 		addi	s0,sp,16
+  58              		.cfi_def_cfa 8, 0
+  13:src/syscall_kernel.c ****     size_t bsize = size*MEM_BLOCK_SIZE;
+  59              		.loc 1 13 5
+  60              		.loc 1 13 12 is_stmt 0
+  61 0044 13166500 		slli	a2,a0,6
+  62              	.LVL2:
+  14:src/syscall_kernel.c ****     FreeMem* fm = (FreeMem*)fm_head;
+  63              		.loc 1 14 5 is_stmt 1
+  64              		.loc 1 14 14 is_stmt 0
+  65 0048 97070000 		ld	a5,fm_head
+  65      83B70700 
+  66              	.LVL3:
+  15:src/syscall_kernel.c ****     FreeMem* fm_prev = 0;
+  67              		.loc 1 15 5 is_stmt 1
+  16:src/syscall_kernel.c ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+  68              		.loc 1 16 5
+  69              		.loc 1 16 41 is_stmt 0
+  70 0050 97050000 		ld	a1,HEAP_END_ADDR
+  70      83B50500 
+  71 0058 17070000 		ld	a4,HEAP_START_ADDR
+  71      03370700 
+  72 0060 B385E540 		sub	a1,a1,a4
+  73              		.loc 1 16 12
+  74 0064 93851500 		addi	a1,a1,1
+  75              	.LVL4:
+  17:src/syscall_kernel.c ****     FreeMem* best_fit = 0;
+  76              		.loc 1 17 5 is_stmt 1
+  18:src/syscall_kernel.c ****     FreeMem* bf_prev = 0;
+  77              		.loc 1 18 5
+  19:src/syscall_kernel.c ****     while (fm) {
+  78              		.loc 1 19 5
+  18:src/syscall_kernel.c ****     FreeMem* bf_prev = 0;
+  79              		.loc 1 18 14 is_stmt 0
+  80 0068 93080000 		li	a7,0
+  17:src/syscall_kernel.c ****     FreeMem* best_fit = 0;
+  81              		.loc 1 17 14
+  82 006c 13050000 		li	a0,0
+  83              	.LVL5:
+  15:src/syscall_kernel.c ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+  84              		.loc 1 15 14
+  85 0070 13080000 		li	a6,0
+  86              		.loc 1 19 11
+  87 0074 6F00C000 		j	.L4
+  88              	.LVL6:
+  89              	.L5:
+GAS LISTING /tmp/ccPfrW6T.s 			page 3
+
+
+  20:src/syscall_kernel.c ****         if (fm->size - bsize < diff && fm->size >= bsize) {
+  21:src/syscall_kernel.c ****             diff = fm->size - bsize;
+  22:src/syscall_kernel.c ****             bf_prev = fm_prev;
+  23:src/syscall_kernel.c ****             best_fit = fm;
+  24:src/syscall_kernel.c ****         }
+  25:src/syscall_kernel.c ****         fm_prev = fm;
+  90              		.loc 1 25 9 is_stmt 1
+  26:src/syscall_kernel.c ****         fm = fm->next;
+  91              		.loc 1 26 9
+  25:src/syscall_kernel.c ****         fm = fm->next;
+  92              		.loc 1 25 17 is_stmt 0
+  93 0078 13880700 		mv	a6,a5
+  94              		.loc 1 26 12
+  95 007c 83B78700 		ld	a5,8(a5)
+  96              	.LVL7:
+  97              	.L4:
+  19:src/syscall_kernel.c ****         if (fm->size - bsize < diff && fm->size >= bsize) {
+  98              		.loc 1 19 11 is_stmt 1
+  99 0080 63820702 		beqz	a5,.L13
+  20:src/syscall_kernel.c ****             diff = fm->size - bsize;
+ 100              		.loc 1 20 9
+  20:src/syscall_kernel.c ****             diff = fm->size - bsize;
+ 101              		.loc 1 20 15 is_stmt 0
+ 102 0084 03B70700 		ld	a4,0(a5)
+  20:src/syscall_kernel.c ****             diff = fm->size - bsize;
+ 103              		.loc 1 20 22
+ 104 0088 B306C740 		sub	a3,a4,a2
+  20:src/syscall_kernel.c ****             diff = fm->size - bsize;
+ 105              		.loc 1 20 12
+ 106 008c E3F6B6FE 		bgeu	a3,a1,.L5
+  20:src/syscall_kernel.c ****             diff = fm->size - bsize;
+ 107              		.loc 1 20 37 discriminator 1
+ 108 0090 E364C7FE 		bltu	a4,a2,.L5
+  22:src/syscall_kernel.c ****             best_fit = fm;
+ 109              		.loc 1 22 21
+ 110 0094 93080800 		mv	a7,a6
+ 111              	.LVL8:
+  23:src/syscall_kernel.c ****         }
+ 112              		.loc 1 23 22
+ 113 0098 13850700 		mv	a0,a5
+ 114              	.LVL9:
+  21:src/syscall_kernel.c ****             bf_prev = fm_prev;
+ 115              		.loc 1 21 18
+ 116 009c 93850600 		mv	a1,a3
+ 117              	.LVL10:
+ 118 00a0 6FF09FFD 		j	.L5
+ 119              	.LVL11:
+ 120              	.L13:
+  27:src/syscall_kernel.c ****     }
+  28:src/syscall_kernel.c **** 
+  29:src/syscall_kernel.c ****     if (!best_fit) return 0;
+ 121              		.loc 1 29 5 is_stmt 1
+ 122              		.loc 1 29 8 is_stmt 0
+ 123 00a4 630C0500 		beqz	a0,.L3
+  30:src/syscall_kernel.c **** 
+  31:src/syscall_kernel.c ****     void* alloc = (void*)best_fit;
+ 124              		.loc 1 31 5 is_stmt 1
+GAS LISTING /tmp/ccPfrW6T.s 			page 4
+
+
+ 125              	.LVL12:
+  32:src/syscall_kernel.c ****     if (diff < sizeof(FreeMem)) {
+ 126              		.loc 1 32 5
+ 127              		.loc 1 32 8 is_stmt 0
+ 128 00a8 9307F000 		li	a5,15
+ 129              	.LVL13:
+ 130 00ac 63E6B702 		bgtu	a1,a5,.L8
+  33:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = best_fit->next;
+ 131              		.loc 1 33 9 is_stmt 1
+ 132              		.loc 1 33 12 is_stmt 0
+ 133 00b0 638C0800 		beqz	a7,.L9
+ 134              		.loc 1 33 22 is_stmt 1 discriminator 1
+ 135              		.loc 1 33 46 is_stmt 0 discriminator 1
+ 136 00b4 83378500 		ld	a5,8(a0)
+ 137              		.loc 1 33 36 discriminator 1
+ 138 00b8 23B4F800 		sd	a5,8(a7)
+ 139              	.LVL14:
+ 140              	.L3:
+  34:src/syscall_kernel.c ****         else fm_head = best_fit->next;
+  35:src/syscall_kernel.c ****     }
+  36:src/syscall_kernel.c ****     else {
+  37:src/syscall_kernel.c ****         FreeMem* remainder  = (FreeMem*)((size_t)best_fit + bsize);
+  38:src/syscall_kernel.c ****         remainder->size = diff;
+  39:src/syscall_kernel.c ****         remainder->next = best_fit->next;
+  40:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = remainder;
+  41:src/syscall_kernel.c ****         else fm_head = remainder;
+  42:src/syscall_kernel.c ****     }
+  43:src/syscall_kernel.c ****     return alloc;
+  44:src/syscall_kernel.c **** }...
+ 141              		.loc 1 44 1
+ 142 00bc 03348100 		ld	s0,8(sp)
+ 143              		.cfi_remember_state
+ 144              		.cfi_restore 8
+ 145              		.cfi_def_cfa 2, 16
+ 146 00c0 13010101 		addi	sp,sp,16
+ 147              		.cfi_def_cfa_offset 0
+ 148 00c4 67800000 		jr	ra
+ 149              	.LVL15:
+ 150              	.L9:
+ 151              		.cfi_restore_state
+  34:src/syscall_kernel.c ****         else fm_head = best_fit->next;
+ 152              		.loc 1 34 14 is_stmt 1
+  34:src/syscall_kernel.c ****         else fm_head = best_fit->next;
+ 153              		.loc 1 34 32 is_stmt 0
+ 154 00c8 83378500 		ld	a5,8(a0)
+  34:src/syscall_kernel.c ****         else fm_head = best_fit->next;
+ 155              		.loc 1 34 22
+ 156 00cc 17070000 		sd	a5,fm_head,a4
+ 156      2330F700 
+ 157 00d4 6FF09FFE 		j	.L3
+ 158              	.L8:
+ 159              	.LBB2:
+  37:src/syscall_kernel.c ****         FreeMem* remainder  = (FreeMem*)((size_t)best_fit + bsize);
+ 160              		.loc 1 37 9 is_stmt 1
+  37:src/syscall_kernel.c ****         FreeMem* remainder  = (FreeMem*)((size_t)best_fit + bsize);
+ 161              		.loc 1 37 59 is_stmt 0
+ 162 00d8 3306C500 		add	a2,a0,a2
+GAS LISTING /tmp/ccPfrW6T.s 			page 5
+
+
+ 163              	.LVL16:
+  38:src/syscall_kernel.c ****         remainder->size = diff;
+ 164              		.loc 1 38 9 is_stmt 1
+  38:src/syscall_kernel.c ****         remainder->size = diff;
+ 165              		.loc 1 38 25 is_stmt 0
+ 166 00dc 2330B600 		sd	a1,0(a2)
+  39:src/syscall_kernel.c ****         remainder->next = best_fit->next;
+ 167              		.loc 1 39 9 is_stmt 1
+  39:src/syscall_kernel.c ****         remainder->next = best_fit->next;
+ 168              		.loc 1 39 35 is_stmt 0
+ 169 00e0 83378500 		ld	a5,8(a0)
+  39:src/syscall_kernel.c ****         remainder->next = best_fit->next;
+ 170              		.loc 1 39 25
+ 171 00e4 2334F600 		sd	a5,8(a2)
+  40:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = remainder;
+ 172              		.loc 1 40 9 is_stmt 1
+  40:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = remainder;
+ 173              		.loc 1 40 12 is_stmt 0
+ 174 00e8 63860800 		beqz	a7,.L10
+  40:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = remainder;
+ 175              		.loc 1 40 22 is_stmt 1 discriminator 1
+  40:src/syscall_kernel.c ****         if (bf_prev) bf_prev->next = remainder;
+ 176              		.loc 1 40 36 is_stmt 0 discriminator 1
+ 177 00ec 23B4C800 		sd	a2,8(a7)
+ 178 00f0 6FF0DFFC 		j	.L3
+ 179              	.L10:
+  41:src/syscall_kernel.c ****         else fm_head = remainder;
+ 180              		.loc 1 41 14 is_stmt 1
+  41:src/syscall_kernel.c ****         else fm_head = remainder;
+ 181              		.loc 1 41 22 is_stmt 0
+ 182 00f4 97070000 		sd	a2,fm_head,a5
+ 182      23B0C700 
+ 183 00fc 6FF01FFC 		j	.L3
+ 184              	.LBE2:
+ 185              		.cfi_endproc
+ 186              	.LFE1:
+ 188              		.globl	fm_head
+ 189              		.section	.sbss,"aw",@nobits
+ 190              		.align	3
+ 193              	fm_head:
+ 194 0000 00000000 		.zero	8
+ 194      00000000 
+ 195              		.text
+ 196              	.Letext0:
+ 197              		.file 2 "src/../h/../lib/hw.h"
+ 198              		.file 3 "src/../h/syscall_kernel.h"
+GAS LISTING /tmp/ccPfrW6T.s 			page 6
 
 
 DEFINED SYMBOLS
-                            *ABS*:0000000000000000 syscall_kernel.cpp
-     /tmp/cc4dSMdp.s:9      .text:0000000000000000 _Z13sys_mem_allocm
-     /tmp/cc4dSMdp.s:13     .text:0000000000000000 .L0 
-     /tmp/cc4dSMdp.s:15     .text:0000000000000000 .L0 
-     /tmp/cc4dSMdp.s:16     .text:0000000000000004 .L0 
-     /tmp/cc4dSMdp.s:18     .text:0000000000000008 .L0 
-     /tmp/cc4dSMdp.s:20     .text:000000000000000c .L0 
-     /tmp/cc4dSMdp.s:22     .text:000000000000000c .L0 
-     /tmp/cc4dSMdp.s:23     .text:000000000000000c .L0 
-     /tmp/cc4dSMdp.s:26     .text:0000000000000014 .L0 
-     /tmp/cc4dSMdp.s:27     .text:0000000000000014 .L0 
-     /tmp/cc4dSMdp.s:29     .text:0000000000000018 .L0 
-     /tmp/cc4dSMdp.s:31     .text:000000000000001c .L0 
-     /tmp/cc4dSMdp.s:36     .text:000000000000001c .L0 
-     /tmp/cc4dSMdp.s:182    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/cc4dSMdp.s:425    .debug_str:0000000000000139 .LASF17
-     /tmp/cc4dSMdp.s:401    .debug_str:0000000000000062 .LASF18
-     /tmp/cc4dSMdp.s:403    .debug_str:0000000000000079 .LASF19
-     /tmp/cc4dSMdp.s:5      .text:0000000000000000 .Ltext0
-     /tmp/cc4dSMdp.s:34     .text:000000000000001c .Letext0
-     /tmp/cc4dSMdp.s:385    .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/cc4dSMdp.s:389    .debug_str:0000000000000013 .LASF0
-     /tmp/cc4dSMdp.s:423    .debug_str:0000000000000126 .LASF1
-     /tmp/cc4dSMdp.s:413    .debug_str:00000000000000c7 .LASF2
-     /tmp/cc4dSMdp.s:407    .debug_str:00000000000000af .LASF4
-     /tmp/cc4dSMdp.s:417    .debug_str:00000000000000eb .LASF3
-     /tmp/cc4dSMdp.s:395    .debug_str:000000000000003d .LASF5
-     /tmp/cc4dSMdp.s:405    .debug_str:000000000000009c .LASF6
-     /tmp/cc4dSMdp.s:421    .debug_str:0000000000000113 .LASF7
-     /tmp/cc4dSMdp.s:429    .debug_str:000000000000020c .LASF8
-     /tmp/cc4dSMdp.s:391    .debug_str:0000000000000020 .LASF9
-     /tmp/cc4dSMdp.s:393    .debug_str:000000000000002e .LASF10
-     /tmp/cc4dSMdp.s:427    .debug_str:00000000000001fd .LASF11
-     /tmp/cc4dSMdp.s:397    .debug_str:0000000000000044 .LASF12
-     /tmp/cc4dSMdp.s:431    .debug_str:000000000000021c .LASF13
-     /tmp/cc4dSMdp.s:411    .debug_str:00000000000000bb .LASF14
-     /tmp/cc4dSMdp.s:419    .debug_str:00000000000000fd .LASF15
-     /tmp/cc4dSMdp.s:415    .debug_str:00000000000000d5 .LASF16
-     /tmp/cc4dSMdp.s:399    .debug_str:0000000000000054 .LASF20
-     /tmp/cc4dSMdp.s:387    .debug_str:0000000000000000 .LASF21
-     /tmp/cc4dSMdp.s:10     .text:0000000000000000 .LFB0
-     /tmp/cc4dSMdp.s:32     .text:000000000000001c .LFE0
-     /tmp/cc4dSMdp.s:409    .debug_str:00000000000000b6 .LASF22
-     /tmp/cc4dSMdp.s:358    .debug_loc:0000000000000000 .LLST0
-     /tmp/cc4dSMdp.s:14     .text:0000000000000000 .LVL0
-     /tmp/cc4dSMdp.s:24     .text:0000000000000010 .LVL1
-     /tmp/cc4dSMdp.s:37     .debug_info:0000000000000000 .Ldebug_info0
+                            *ABS*:0000000000000000 syscall_kernel.c
+     /tmp/ccPfrW6T.s:10     .text:0000000000000000 init_fm
+     /tmp/ccPfrW6T.s:14     .text:0000000000000000 .L0 
+     /tmp/ccPfrW6T.s:15     .text:0000000000000000 .L0 
+     /tmp/ccPfrW6T.s:16     .text:0000000000000004 .L0 
+     /tmp/ccPfrW6T.s:18     .text:0000000000000008 .L0 
+     /tmp/ccPfrW6T.s:20     .text:000000000000000c .L0 
+     /tmp/ccPfrW6T.s:22     .text:000000000000000c .L0 
+     /tmp/ccPfrW6T.s:23     .text:000000000000000c .L0 
+     /tmp/ccPfrW6T.s:26     .text:0000000000000014 .L0 
+     /tmp/ccPfrW6T.s:27     .text:0000000000000014 .L0 
+     /tmp/ccPfrW6T.s:29     .text:000000000000001c .L0 
+     /tmp/ccPfrW6T.s:31     .text:0000000000000020 .L0 
+     /tmp/ccPfrW6T.s:33     .text:0000000000000024 .L0 
+     /tmp/ccPfrW6T.s:193    .sbss:0000000000000000 fm_head
+     /tmp/ccPfrW6T.s:34     .text:0000000000000024 .L0 
+     /tmp/ccPfrW6T.s:36     .text:000000000000002c .L0 
+     /tmp/ccPfrW6T.s:37     .text:0000000000000030 .L0 
+     /tmp/ccPfrW6T.s:38     .text:0000000000000030 .L0 
+     /tmp/ccPfrW6T.s:40     .text:0000000000000034 .L0 
+     /tmp/ccPfrW6T.s:42     .text:0000000000000038 .L0 
+     /tmp/ccPfrW6T.s:48     .text:0000000000000038 sys_mem_alloc
+     /tmp/ccPfrW6T.s:51     .text:0000000000000038 .L0 
+     /tmp/ccPfrW6T.s:53     .text:0000000000000038 .L0 
+     /tmp/ccPfrW6T.s:54     .text:000000000000003c .L0 
+     /tmp/ccPfrW6T.s:56     .text:0000000000000040 .L0 
+     /tmp/ccPfrW6T.s:58     .text:0000000000000044 .L0 
+     /tmp/ccPfrW6T.s:60     .text:0000000000000044 .L0 
+     /tmp/ccPfrW6T.s:61     .text:0000000000000044 .L0 
+     /tmp/ccPfrW6T.s:64     .text:0000000000000048 .L0 
+     /tmp/ccPfrW6T.s:65     .text:0000000000000048 .L0 
+     /tmp/ccPfrW6T.s:68     .text:0000000000000050 .L0 
+     /tmp/ccPfrW6T.s:69     .text:0000000000000050 .L0 
+     /tmp/ccPfrW6T.s:70     .text:0000000000000050 .L0 
+     /tmp/ccPfrW6T.s:74     .text:0000000000000064 .L0 
+     /tmp/ccPfrW6T.s:77     .text:0000000000000068 .L0 
+     /tmp/ccPfrW6T.s:78     .text:0000000000000068 .L0 
+     /tmp/ccPfrW6T.s:79     .text:0000000000000068 .L0 
+     /tmp/ccPfrW6T.s:80     .text:0000000000000068 .L0 
+     /tmp/ccPfrW6T.s:82     .text:000000000000006c .L0 
+     /tmp/ccPfrW6T.s:85     .text:0000000000000070 .L0 
+     /tmp/ccPfrW6T.s:87     .text:0000000000000074 .L0 
+     /tmp/ccPfrW6T.s:91     .text:0000000000000078 .L0 
+     /tmp/ccPfrW6T.s:92     .text:0000000000000078 .L0 
+     /tmp/ccPfrW6T.s:93     .text:0000000000000078 .L0 
+     /tmp/ccPfrW6T.s:95     .text:000000000000007c .L0 
+     /tmp/ccPfrW6T.s:99     .text:0000000000000080 .L0 
+     /tmp/ccPfrW6T.s:101    .text:0000000000000084 .L0 
+     /tmp/ccPfrW6T.s:102    .text:0000000000000084 .L0 
+     /tmp/ccPfrW6T.s:104    .text:0000000000000088 .L0 
+     /tmp/ccPfrW6T.s:106    .text:000000000000008c .L0 
+     /tmp/ccPfrW6T.s:108    .text:0000000000000090 .L0 
+     /tmp/ccPfrW6T.s:110    .text:0000000000000094 .L0 
+     /tmp/ccPfrW6T.s:113    .text:0000000000000098 .L0 
+     /tmp/ccPfrW6T.s:116    .text:000000000000009c .L0 
+     /tmp/ccPfrW6T.s:122    .text:00000000000000a4 .L0 
+GAS LISTING /tmp/ccPfrW6T.s 			page 7
 
-NO UNDEFINED SYMBOLS
+
+     /tmp/ccPfrW6T.s:123    .text:00000000000000a4 .L0 
+     /tmp/ccPfrW6T.s:126    .text:00000000000000a8 .L0 
+     /tmp/ccPfrW6T.s:127    .text:00000000000000a8 .L0 
+     /tmp/ccPfrW6T.s:128    .text:00000000000000a8 .L0 
+     /tmp/ccPfrW6T.s:132    .text:00000000000000b0 .L0 
+     /tmp/ccPfrW6T.s:133    .text:00000000000000b0 .L0 
+     /tmp/ccPfrW6T.s:135    .text:00000000000000b4 .L0 
+     /tmp/ccPfrW6T.s:136    .text:00000000000000b4 .L0 
+     /tmp/ccPfrW6T.s:138    .text:00000000000000b8 .L0 
+     /tmp/ccPfrW6T.s:142    .text:00000000000000bc .L0 
+     /tmp/ccPfrW6T.s:143    .text:00000000000000c0 .L0 
+     /tmp/ccPfrW6T.s:144    .text:00000000000000c0 .L0 
+     /tmp/ccPfrW6T.s:145    .text:00000000000000c0 .L0 
+     /tmp/ccPfrW6T.s:147    .text:00000000000000c4 .L0 
+     /tmp/ccPfrW6T.s:151    .text:00000000000000c8 .L0 
+     /tmp/ccPfrW6T.s:153    .text:00000000000000c8 .L0 
+     /tmp/ccPfrW6T.s:154    .text:00000000000000c8 .L0 
+     /tmp/ccPfrW6T.s:156    .text:00000000000000cc .L0 
+     /tmp/ccPfrW6T.s:161    .text:00000000000000d8 .L0 
+     /tmp/ccPfrW6T.s:162    .text:00000000000000d8 .L0 
+     /tmp/ccPfrW6T.s:165    .text:00000000000000dc .L0 
+     /tmp/ccPfrW6T.s:166    .text:00000000000000dc .L0 
+     /tmp/ccPfrW6T.s:168    .text:00000000000000e0 .L0 
+     /tmp/ccPfrW6T.s:169    .text:00000000000000e0 .L0 
+     /tmp/ccPfrW6T.s:171    .text:00000000000000e4 .L0 
+     /tmp/ccPfrW6T.s:173    .text:00000000000000e8 .L0 
+     /tmp/ccPfrW6T.s:174    .text:00000000000000e8 .L0 
+     /tmp/ccPfrW6T.s:176    .text:00000000000000ec .L0 
+     /tmp/ccPfrW6T.s:177    .text:00000000000000ec .L0 
+     /tmp/ccPfrW6T.s:181    .text:00000000000000f4 .L0 
+     /tmp/ccPfrW6T.s:182    .text:00000000000000f4 .L0 
+     /tmp/ccPfrW6T.s:185    .text:0000000000000100 .L0 
+     /tmp/ccPfrW6T.s:199    .text:0000000000000100 .L0 
+                     .debug_frame:0000000000000000 .L0 
+     /tmp/ccPfrW6T.s:23     .text:000000000000000c .L0 
+     /tmp/ccPfrW6T.s:27     .text:0000000000000014 .L0 
+     /tmp/ccPfrW6T.s:34     .text:0000000000000024 .L0 
+     /tmp/ccPfrW6T.s:65     .text:0000000000000048 .L0 
+     /tmp/ccPfrW6T.s:70     .text:0000000000000050 .L0 
+     /tmp/ccPfrW6T.s:71     .text:0000000000000058 .L0 
+     /tmp/ccPfrW6T.s:156    .text:00000000000000cc .L0 
+     /tmp/ccPfrW6T.s:182    .text:00000000000000f4 .L0 
+     /tmp/ccPfrW6T.s:97     .text:0000000000000080 .L4
+     /tmp/ccPfrW6T.s:120    .text:00000000000000a4 .L13
+     /tmp/ccPfrW6T.s:89     .text:0000000000000078 .L5
+     /tmp/ccPfrW6T.s:140    .text:00000000000000bc .L3
+     /tmp/ccPfrW6T.s:158    .text:00000000000000d8 .L8
+     /tmp/ccPfrW6T.s:150    .text:00000000000000c8 .L9
+     /tmp/ccPfrW6T.s:179    .text:00000000000000f4 .L10
+     /tmp/ccPfrW6T.s:466    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccPfrW6T.s:997    .debug_str:0000000000000191 .LASF28
+     /tmp/ccPfrW6T.s:947    .debug_str:0000000000000032 .LASF29
+     /tmp/ccPfrW6T.s:963    .debug_str:0000000000000096 .LASF30
+     /tmp/ccPfrW6T.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccPfrW6T.s:196    .text:0000000000000100 .Letext0
+     /tmp/ccPfrW6T.s:937    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccPfrW6T.s:939    .debug_str:0000000000000000 .LASF0
+GAS LISTING /tmp/ccPfrW6T.s 			page 8
+
+
+     /tmp/ccPfrW6T.s:987    .debug_str:0000000000000147 .LASF1
+     /tmp/ccPfrW6T.s:973    .debug_str:00000000000000e4 .LASF2
+     /tmp/ccPfrW6T.s:967    .debug_str:00000000000000cc .LASF4
+     /tmp/ccPfrW6T.s:957    .debug_str:0000000000000074 .LASF3
+     /tmp/ccPfrW6T.s:955    .debug_str:000000000000006d .LASF5
+     /tmp/ccPfrW6T.s:965    .debug_str:00000000000000b9 .LASF6
+     /tmp/ccPfrW6T.s:985    .debug_str:0000000000000134 .LASF7
+     /tmp/ccPfrW6T.s:995    .debug_str:0000000000000181 .LASF8
+     /tmp/ccPfrW6T.s:943    .debug_str:0000000000000015 .LASF9
+     /tmp/ccPfrW6T.s:945    .debug_str:0000000000000023 .LASF10
+     /tmp/ccPfrW6T.s:991    .debug_str:000000000000016a .LASF11
+     /tmp/ccPfrW6T.s:949    .debug_str:0000000000000047 .LASF12
+     /tmp/ccPfrW6T.s:989    .debug_str:000000000000015a .LASF13
+     /tmp/ccPfrW6T.s:971    .debug_str:00000000000000d8 .LASF14
+     /tmp/ccPfrW6T.s:981    .debug_str:0000000000000118 .LASF15
+     /tmp/ccPfrW6T.s:979    .debug_str:0000000000000102 .LASF16
+     /tmp/ccPfrW6T.s:993    .debug_str:0000000000000179 .LASF31
+     /tmp/ccPfrW6T.s:969    .debug_str:00000000000000d3 .LASF17
+     /tmp/ccPfrW6T.s:1003   .debug_str:000000000000023c .LASF18
+     /tmp/ccPfrW6T.s:975    .debug_str:00000000000000f2 .LASF19
+     /tmp/ccPfrW6T.s:953    .debug_str:0000000000000065 .LASF20
+     /tmp/ccPfrW6T.s:951    .debug_str:0000000000000057 .LASF32
+     /tmp/ccPfrW6T.s:49     .text:0000000000000038 .LFB1
+     /tmp/ccPfrW6T.s:186    .text:0000000000000100 .LFE1
+     /tmp/ccPfrW6T.s:795    .debug_loc:0000000000000000 .LLST0
+     /tmp/ccPfrW6T.s:961    .debug_str:0000000000000090 .LASF21
+     /tmp/ccPfrW6T.s:809    .debug_loc:0000000000000039 .LLST1
+     /tmp/ccPfrW6T.s:838    .debug_loc:000000000000009f .LLST2
+     /tmp/ccPfrW6T.s:999    .debug_str:000000000000022f .LASF22
+     /tmp/ccPfrW6T.s:854    .debug_loc:00000000000000e9 .LLST3
+     /tmp/ccPfrW6T.s:1001   .debug_str:0000000000000237 .LASF23
+     /tmp/ccPfrW6T.s:870    .debug_loc:0000000000000133 .LLST4
+     /tmp/ccPfrW6T.s:1005   .debug_str:0000000000000241 .LASF24
+     /tmp/ccPfrW6T.s:881    .debug_loc:0000000000000169 .LLST5
+     /tmp/ccPfrW6T.s:941    .debug_str:000000000000000d .LASF25
+     /tmp/ccPfrW6T.s:897    .debug_loc:00000000000001b3 .LLST6
+     /tmp/ccPfrW6T.s:983    .debug_str:000000000000012e .LASF26
+     /tmp/ccPfrW6T.s:913    .debug_loc:00000000000001fd .LLST7
+     /tmp/ccPfrW6T.s:159    .text:00000000000000d8 .LBB2
+     /tmp/ccPfrW6T.s:184    .text:0000000000000100 .LBE2
+     /tmp/ccPfrW6T.s:959    .debug_str:0000000000000086 .LASF27
+     /tmp/ccPfrW6T.s:977    .debug_str:00000000000000fa .LASF33
+     /tmp/ccPfrW6T.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccPfrW6T.s:43     .text:0000000000000038 .LFE0
+     /tmp/ccPfrW6T.s:52     .text:0000000000000038 .LVL1
+     /tmp/ccPfrW6T.s:83     .text:0000000000000070 .LVL5
+     /tmp/ccPfrW6T.s:62     .text:0000000000000048 .LVL2
+     /tmp/ccPfrW6T.s:139    .text:00000000000000bc .LVL14
+     /tmp/ccPfrW6T.s:149    .text:00000000000000c8 .LVL15
+     /tmp/ccPfrW6T.s:163    .text:00000000000000dc .LVL16
+     /tmp/ccPfrW6T.s:66     .text:0000000000000050 .LVL3
+     /tmp/ccPfrW6T.s:88     .text:0000000000000078 .LVL6
+     /tmp/ccPfrW6T.s:96     .text:0000000000000080 .LVL7
+     /tmp/ccPfrW6T.s:129    .text:00000000000000ac .LVL13
+     /tmp/ccPfrW6T.s:75     .text:0000000000000068 .LVL4
+     /tmp/ccPfrW6T.s:117    .text:00000000000000a0 .LVL10
+     /tmp/ccPfrW6T.s:119    .text:00000000000000a4 .LVL11
+GAS LISTING /tmp/ccPfrW6T.s 			page 9
+
+
+     /tmp/ccPfrW6T.s:114    .text:000000000000009c .LVL9
+     /tmp/ccPfrW6T.s:111    .text:0000000000000098 .LVL8
+     /tmp/ccPfrW6T.s:125    .text:00000000000000a8 .LVL12
+     /tmp/ccPfrW6T.s:200    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+HEAP_START_ADDR
+HEAP_END_ADDR

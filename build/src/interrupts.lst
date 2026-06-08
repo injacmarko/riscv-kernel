@@ -1,0 +1,167 @@
+GAS LISTING /tmp/cc1oNCSR.s 			page 1
+
+
+   1              		.file	"interrupts.c"
+   2              		.option nopic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.cfi_sections	.debug_frame
+   7              		.align	2
+   8              		.globl	int_dispatch
+  10              	int_dispatch:
+  11              	.LFB0:
+  12              		.file 1 "src/interrupts.c"
+   1:src/interrupts.c **** #include "../lib/hw.h"
+   2:src/interrupts.c **** 
+   3:src/interrupts.c **** void int_dispatch() {
+  13              		.loc 1 3 21
+  14              		.cfi_startproc
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   4:src/interrupts.c ****     asm volatile("addi sp, sp, -8");
+  21              		.loc 1 4 5
+  22              	#APP
+  23              	# 4 "src/interrupts.c" 1
+   5              	    asm volatile("sd ra, (sp)");
+  24              		addi sp, sp, -8
+  25              	# 0 "" 2
+  26              		.loc 1 5 5
+  27              	# 5 "src/interrupts.c" 1
+   6              	    int a;
+  28              		sd ra, (sp)
+  29              	# 0 "" 2
+  30              		.loc 1 6 5
+   7:src/interrupts.c ****     asm volatile("mv %0, a0" : "=r" (a));
+  31              		.loc 1 7 5
+  32              	# 7 "src/interrupts.c" 1
+   8              	    switch (a) {
+  33              		mv a5, a0
+  34              	# 0 "" 2
+  35              	#NO_APP
+  36 0018 9B870700 		sext.w	a5,a5
+  37              	.LVL0:
+  38              		.loc 1 8 5
+  39 001c 13071000 		li	a4,1
+  40 0020 638CE700 		beq	a5,a4,.L4
+  41              	.L2:
+   9:src/interrupts.c ****         case 0x1:
+  10:src/interrupts.c ****             asm volatile("mv a0, a1");
+  11:src/interrupts.c ****             asm volatile("call sys_mem_alloc");
+  12:src/interrupts.c ****             break;
+  13:src/interrupts.c ****     }
+  14:src/interrupts.c ****     asm volatile("ld ra, (sp)");
+  42              		.loc 1 14 5
+  43              	#APP
+  44              	# 14 "src/interrupts.c" 1
+GAS LISTING /tmp/cc1oNCSR.s 			page 2
+
+
+  15              	    asm volatile("addi sp, sp, 8");
+  45              		ld ra, (sp)
+  46              	# 0 "" 2
+  47              		.loc 1 15 5
+  48              	# 15 "src/interrupts.c" 1
+  16              	}...
+  49              		addi sp, sp, 8
+  50              	# 0 "" 2
+  51              		.loc 1 16 1 is_stmt 0
+  52              	#NO_APP
+  53 002c 03348100 		ld	s0,8(sp)
+  54              		.cfi_remember_state
+  55              		.cfi_restore 8
+  56              		.cfi_def_cfa 2, 16
+  57 0030 13010101 		addi	sp,sp,16
+  58              		.cfi_def_cfa_offset 0
+  59 0034 67800000 		jr	ra
+  60              	.L4:
+  61              		.cfi_restore_state
+  10:src/interrupts.c ****             asm volatile("mv a0, a1");
+  62              		.loc 1 10 13 is_stmt 1
+  63              	#APP
+  64              	# 10 "src/interrupts.c" 1
+  11:src/interrupts.c ****             asm volatile("call sys_mem_alloc");
+  65              		mv a0, a1
+  66              	# 0 "" 2
+  67              		.loc 1 11 13
+  68              	# 11 "src/interrupts.c" 1
+  12:src/interrupts.c ****             break;
+  69              		call sys_mem_alloc
+  70              	# 0 "" 2
+  71              		.loc 1 12 13
+  72              	#NO_APP
+  73 0044 6FF01FFE 		j	.L2
+  74              		.cfi_endproc
+  75              	.LFE0:
+  77              	.Letext0:
+  78              		.file 2 "src/../lib/hw.h"
+GAS LISTING /tmp/cc1oNCSR.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 interrupts.c
+     /tmp/cc1oNCSR.s:10     .text:0000000000000000 int_dispatch
+     /tmp/cc1oNCSR.s:14     .text:0000000000000000 .L0 
+     /tmp/cc1oNCSR.s:15     .text:0000000000000000 .L0 
+     /tmp/cc1oNCSR.s:16     .text:0000000000000004 .L0 
+     /tmp/cc1oNCSR.s:18     .text:0000000000000008 .L0 
+     /tmp/cc1oNCSR.s:20     .text:000000000000000c .L0 
+    src/interrupts.c:4      .text:000000000000000c .L0 
+    src/interrupts.c:5      .text:0000000000000010 .L0 
+     /tmp/cc1oNCSR.s:31     .text:0000000000000014 .L0 
+    src/interrupts.c:7      .text:0000000000000014 .L0 
+     /tmp/cc1oNCSR.s:39     .text:000000000000001c .L0 
+    src/interrupts.c:14     .text:0000000000000024 .L0 
+    src/interrupts.c:15     .text:0000000000000028 .L0 
+     /tmp/cc1oNCSR.s:53     .text:000000000000002c .L0 
+     /tmp/cc1oNCSR.s:54     .text:0000000000000030 .L0 
+     /tmp/cc1oNCSR.s:55     .text:0000000000000030 .L0 
+     /tmp/cc1oNCSR.s:56     .text:0000000000000030 .L0 
+     /tmp/cc1oNCSR.s:58     .text:0000000000000034 .L0 
+     /tmp/cc1oNCSR.s:61     .text:0000000000000038 .L0 
+    src/interrupts.c:10     .text:0000000000000038 .L0 
+    src/interrupts.c:11     .text:000000000000003c .L0 
+     /tmp/cc1oNCSR.s:73     .text:0000000000000044 .L0 
+     /tmp/cc1oNCSR.s:74     .text:0000000000000048 .L0 
+     /tmp/cc1oNCSR.s:79     .text:0000000000000048 .L0 
+                     .debug_frame:0000000000000000 .L0 
+     /tmp/cc1oNCSR.s:60     .text:0000000000000038 .L4
+     /tmp/cc1oNCSR.s:41     .text:0000000000000024 .L2
+     /tmp/cc1oNCSR.s:226    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cc1oNCSR.s:453    .debug_str:000000000000013c .LASF17
+     /tmp/cc1oNCSR.s:433    .debug_str:0000000000000090 .LASF18
+     /tmp/cc1oNCSR.s:427    .debug_str:0000000000000053 .LASF19
+     /tmp/cc1oNCSR.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cc1oNCSR.s:77     .text:0000000000000048 .Letext0
+     /tmp/cc1oNCSR.s:413    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cc1oNCSR.s:415    .debug_str:0000000000000000 .LASF0
+     /tmp/cc1oNCSR.s:445    .debug_str:00000000000000fa .LASF1
+     /tmp/cc1oNCSR.s:437    .debug_str:00000000000000ad .LASF2
+     /tmp/cc1oNCSR.s:431    .debug_str:0000000000000089 .LASF4
+     /tmp/cc1oNCSR.s:425    .debug_str:0000000000000041 .LASF3
+     /tmp/cc1oNCSR.s:421    .debug_str:000000000000002a .LASF5
+     /tmp/cc1oNCSR.s:429    .debug_str:0000000000000076 .LASF6
+     /tmp/cc1oNCSR.s:443    .debug_str:00000000000000e7 .LASF7
+     /tmp/cc1oNCSR.s:451    .debug_str:000000000000012c .LASF8
+     /tmp/cc1oNCSR.s:417    .debug_str:000000000000000d .LASF9
+     /tmp/cc1oNCSR.s:419    .debug_str:000000000000001b .LASF10
+     /tmp/cc1oNCSR.s:449    .debug_str:000000000000011d .LASF11
+     /tmp/cc1oNCSR.s:423    .debug_str:0000000000000031 .LASF12
+     /tmp/cc1oNCSR.s:447    .debug_str:000000000000010d .LASF13
+     /tmp/cc1oNCSR.s:435    .debug_str:00000000000000a1 .LASF14
+     /tmp/cc1oNCSR.s:441    .debug_str:00000000000000d1 .LASF15
+     /tmp/cc1oNCSR.s:439    .debug_str:00000000000000bb .LASF16
+     /tmp/cc1oNCSR.s:455    .debug_str:00000000000001da .LASF20
+     /tmp/cc1oNCSR.s:11     .text:0000000000000000 .LFB0
+     /tmp/cc1oNCSR.s:75     .text:0000000000000048 .LFE0
+     /tmp/cc1oNCSR.s:80     .debug_info:0000000000000000 .Ldebug_info0
+GAS LISTING /tmp/cc1oNCSR.s 			page 4
+
+
+
+UNDEFINED SYMBOLS
+sys_mem_alloc

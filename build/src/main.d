@@ -1,10 +1,8 @@
-build/src/main.o: src/main.c src/syscall_kernel.c \
- src/../h/syscall_kernel.h src/../h/../lib/hw.h src/../lib/console.h
+build/src/main.o: src/main.c src/../lib/hw.h src/../lib/console.h \
+ src/../h/syscall_kernel.h
 
-src/syscall_kernel.c:
-
-src/../h/syscall_kernel.h:
-
-src/../h/../lib/hw.h:
+src/../lib/hw.h:
 
 src/../lib/console.h:
+
+src/../h/syscall_kernel.h:

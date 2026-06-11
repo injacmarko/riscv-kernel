@@ -3,7 +3,7 @@
 
 trap_handler:
     #save context
-    sd sp, -256(sp)
+    sd sp, -8(sp)
     addi sp, sp, -256
     sd tp, 240(sp)
     sd gp, 232(sp)
@@ -35,6 +35,8 @@ trap_handler:
     sd a2, 24(sp)
     sd a1, 16(sp)
     sd a0, 8(sp)
+    csrr t0, scause
+    sd t0, (sp)
     mv a0, sp
 
     la t0, kernelvec
@@ -76,5 +78,5 @@ trap_handler:
     ld a2, 24(sp)
     ld a1, 16(sp)
     ld a0, 8(sp)
-    ld sp, (sp)
+    ld sp, 248(sp)
     sret

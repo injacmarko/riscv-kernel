@@ -3,6 +3,7 @@
 #include "../lib/console.h"
 
 struct trap_frame {
+    uint64 scause;
     uint64 a0;
     uint64 a1;
     uint64 a2;
@@ -14,14 +15,23 @@ struct trap_frame {
 };
 
 void trap_dispatch(struct trap_frame* tf) {
-    switch (tf->a0) {
-        case 0x1:
-            tf->a0 = (uint64)sys_mem_alloc(tf->a1);
-            break;
-    }
+    if (tf->scause >> 64 == 0) {
+        uint64 cause = tf->scause & 0x7FFFFFFF;
+        switch (cause) {
+            case 9:
+            case 8:
+                switch (tf->a0) {
+                case 0x1:
+                        tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+                        break;
+                }
+                uint64 sepc;
+                asm volatile("csrr %0, sepc" : "=r" (sepc));
+                sepc += 4;
+                asm volatile("csrw sepc, %0" : : "r" (sepc));
+                break;
+        }
+    } else {
 
-    uint64 sepc;
-    asm volatile("csrr %0, sepc" : "=r" (sepc));
-    sepc += 4;
-    asm volatile("csrw sepc, %0" : : "r" (sepc));
+    }
 }

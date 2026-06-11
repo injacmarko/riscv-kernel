@@ -1,4 +1,4 @@
-GAS LISTING /tmp/cc9jviL4.s 			page 1
+GAS LISTING /tmp/ccgZ6hvP.s 			page 1
 
 
    1              		.file	"interrupts.c"
@@ -17,63 +17,64 @@ GAS LISTING /tmp/cc9jviL4.s 			page 1
    3:src/interrupts.c **** #include "../lib/console.h"
    4:src/interrupts.c **** 
    5:src/interrupts.c **** struct trap_frame {
-   6:src/interrupts.c ****     uint64 a0;
-   7:src/interrupts.c ****     uint64 a1;
-   8:src/interrupts.c ****     uint64 a2;
-   9:src/interrupts.c ****     uint64 a3;
-  10:src/interrupts.c ****     uint64 a4;
-  11:src/interrupts.c ****     uint64 a5;
-  12:src/interrupts.c ****     uint64 a6;
-  13:src/interrupts.c ****     uint64 a7;
-  14:src/interrupts.c **** };
-  15:src/interrupts.c **** 
-  16:src/interrupts.c **** void trap_dispatch(struct trap_frame* tf) {
-  13              		.loc 1 16 43
+   6:src/interrupts.c ****     uint64 scause;
+   7:src/interrupts.c ****     uint64 a0;
+   8:src/interrupts.c ****     uint64 a1;
+   9:src/interrupts.c ****     uint64 a2;
+  10:src/interrupts.c ****     uint64 a3;
+  11:src/interrupts.c ****     uint64 a4;
+  12:src/interrupts.c ****     uint64 a5;
+  13:src/interrupts.c ****     uint64 a6;
+  14:src/interrupts.c ****     uint64 a7;
+  15:src/interrupts.c **** };
+  16:src/interrupts.c **** 
+  17:src/interrupts.c **** void trap_dispatch(struct trap_frame* tf) {
+  13              		.loc 1 17 43
   14              		.cfi_startproc
   15              	.LVL0:
-  17:src/interrupts.c ****     switch (tf->a0) {
-  16              		.loc 1 17 5
-  17              		.loc 1 17 15 is_stmt 0
-  18 0000 03370500 		ld	a4,0(a0)
-  19              		.loc 1 17 5
+  18:src/interrupts.c ****     switch (tf->a0) {
+  16              		.loc 1 18 5
+  17              		.loc 1 18 15 is_stmt 0
+  18 0000 03378500 		ld	a4,8(a0)
+  19              		.loc 1 18 5
   20 0004 93071000 		li	a5,1
   21 0008 630AF700 		beq	a4,a5,.L7
-  18:src/interrupts.c ****         case 0x1:
-  19:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
-  20:src/interrupts.c ****             break;
-  21:src/interrupts.c ****     }
-  22:src/interrupts.c **** 
-  23:src/interrupts.c ****     uint64 sepc;
-  22              		.loc 1 23 5 is_stmt 1
-  24:src/interrupts.c ****     asm volatile("csrr %0, sepc" : "=r" (sepc));
-  23              		.loc 1 24 5
+  19:src/interrupts.c ****         case 0x1:
+  20:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+  21:src/interrupts.c ****             break;
+  22:src/interrupts.c ****     }
+  23:src/interrupts.c **** 
+  24:src/interrupts.c ****     uint64 sepc;
+  22              		.loc 1 24 5 is_stmt 1
+  25:src/interrupts.c ****     asm volatile("csrr %0, sepc" : "=r" (sepc));
+  23              		.loc 1 25 5
   24              	#APP
-  25              	# 24 "src/interrupts.c" 1
-  25              	    sepc += 4;
+  25              	# 25 "src/interrupts.c" 1
+  26              	    sepc += 4;
   26              		csrr a5, sepc
   27              	# 0 "" 2
   28              	.LVL1:
-  29              		.loc 1 25 5
-  30              		.loc 1 25 10 is_stmt 0
+  29              		.loc 1 26 5
+  30              		.loc 1 26 10 is_stmt 0
   31              	#NO_APP
   32 0010 93874700 		addi	a5,a5,4
+GAS LISTING /tmp/ccgZ6hvP.s 			page 2
+
+
   33              	.LVL2:
-GAS LISTING /tmp/cc9jviL4.s 			page 2
-
-
-  26:src/interrupts.c ****     asm volatile("csrw sepc, %0" : : "r" (sepc));
-  34              		.loc 1 26 5 is_stmt 1
+  27:src/interrupts.c ****     asm volatile("csrw sepc, %0" : : "r" (sepc));
+  34              		.loc 1 27 5 is_stmt 1
   35              	#APP
-  36              	# 26 "src/interrupts.c" 1
-  27              	}...
+  36              	# 27 "src/interrupts.c" 1
+  28              	}...
   37              		csrw sepc, a5
   38              	# 0 "" 2
   39              	#NO_APP
   40 0018 67800000 		ret
   41              	.LVL3:
   42              	.L7:
-  16:src/interrupts.c **** void trap_dispatch(struct trap_frame* tf) {
-  43              		.loc 1 16 43 is_stmt 0
+  17:src/interrupts.c **** void trap_dispatch(struct trap_frame* tf) {
+  43              		.loc 1 17 43 is_stmt 0
   44 001c 130101FE 		addi	sp,sp,-32
   45              		.cfi_def_cfa_offset 32
   46 0020 233C1100 		sd	ra,24(sp)
@@ -85,46 +86,46 @@ GAS LISTING /tmp/cc9jviL4.s 			page 1
   52 002c 13040102 		addi	s0,sp,32
   53              		.cfi_def_cfa 8, 0
   54 0030 93040500 		mv	s1,a0
-  19:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
-  55              		.loc 1 19 13 is_stmt 1
-  19:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
-  56              		.loc 1 19 30 is_stmt 0
-  57 0034 03358500 		ld	a0,8(a0)
+  20:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+  55              		.loc 1 20 13 is_stmt 1
+  20:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+  56              		.loc 1 20 30 is_stmt 0
+  57 0034 03350501 		ld	a0,16(a0)
   58              	.LVL4:
   59 0038 97000000 		call	sys_mem_alloc
   59      E7800000 
   60              	.LVL5:
-  19:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
-  61              		.loc 1 19 20
-  62 0040 23B0A400 		sd	a0,0(s1)
-  20:src/interrupts.c ****             break;
-  63              		.loc 1 20 13 is_stmt 1
-  23:src/interrupts.c ****     uint64 sepc;
-  64              		.loc 1 23 5
-  24:src/interrupts.c ****     asm volatile("csrr %0, sepc" : "=r" (sepc));
-  65              		.loc 1 24 5
+  20:src/interrupts.c ****             tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+  61              		.loc 1 20 20
+  62 0040 23B4A400 		sd	a0,8(s1)
+  21:src/interrupts.c ****             break;
+  63              		.loc 1 21 13 is_stmt 1
+  24:src/interrupts.c ****     uint64 sepc;
+  64              		.loc 1 24 5
+  25:src/interrupts.c ****     asm volatile("csrr %0, sepc" : "=r" (sepc));
+  65              		.loc 1 25 5
   66              	#APP
-  67              	# 24 "src/interrupts.c" 1
+  67              	# 25 "src/interrupts.c" 1
   68              		csrr a5, sepc
   69              	# 0 "" 2
   70              	.LVL6:
-  25:src/interrupts.c ****     sepc += 4;
-  71              		.loc 1 25 5
-  25:src/interrupts.c ****     sepc += 4;
-  72              		.loc 1 25 10 is_stmt 0
+  26:src/interrupts.c ****     sepc += 4;
+  71              		.loc 1 26 5
+  26:src/interrupts.c ****     sepc += 4;
+  72              		.loc 1 26 10 is_stmt 0
   73              	#NO_APP
   74 0048 93874700 		addi	a5,a5,4
   75              	.LVL7:
-  26:src/interrupts.c ****     asm volatile("csrw sepc, %0" : : "r" (sepc));
-  76              		.loc 1 26 5 is_stmt 1
+  27:src/interrupts.c ****     asm volatile("csrw sepc, %0" : : "r" (sepc));
+  76              		.loc 1 27 5 is_stmt 1
+GAS LISTING /tmp/ccgZ6hvP.s 			page 3
+
+
   77              	#APP
-GAS LISTING /tmp/cc9jviL4.s 			page 3
-
-
-  78              	# 26 "src/interrupts.c" 1
+  78              	# 27 "src/interrupts.c" 1
   79              		csrw sepc, a5
   80              	# 0 "" 2
-  81              		.loc 1 27 1 is_stmt 0
+  81              		.loc 1 28 1 is_stmt 0
   82              	#NO_APP
   83 0050 83308101 		ld	ra,24(sp)
   84              		.cfi_restore 1
@@ -142,91 +143,92 @@ GAS LISTING /tmp/cc9jviL4.s 			page 1
   97              	.Letext0:
   98              		.file 2 "src/../h/../lib/hw.h"
   99              		.file 3 "src/../h/syscall_kernel.h"
-GAS LISTING /tmp/cc9jviL4.s 			page 4
+GAS LISTING /tmp/ccgZ6hvP.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 interrupts.c
-     /tmp/cc9jviL4.s:10     .text:0000000000000000 trap_dispatch
-     /tmp/cc9jviL4.s:14     .text:0000000000000000 .L0 
-     /tmp/cc9jviL4.s:16     .text:0000000000000000 .L0 
-     /tmp/cc9jviL4.s:17     .text:0000000000000000 .L0 
-     /tmp/cc9jviL4.s:18     .text:0000000000000000 .L0 
-     /tmp/cc9jviL4.s:20     .text:0000000000000004 .L0 
-     /tmp/cc9jviL4.s:23     .text:000000000000000c .L0 
-    src/interrupts.c:24     .text:000000000000000c .L0 
-     /tmp/cc9jviL4.s:30     .text:0000000000000010 .L0 
-     /tmp/cc9jviL4.s:32     .text:0000000000000010 .L0 
-    src/interrupts.c:26     .text:0000000000000014 .L0 
-     /tmp/cc9jviL4.s:44     .text:000000000000001c .L0 
-     /tmp/cc9jviL4.s:45     .text:0000000000000020 .L0 
-     /tmp/cc9jviL4.s:49     .text:000000000000002c .L0 
-     /tmp/cc9jviL4.s:50     .text:000000000000002c .L0 
-     /tmp/cc9jviL4.s:51     .text:000000000000002c .L0 
-     /tmp/cc9jviL4.s:53     .text:0000000000000030 .L0 
-     /tmp/cc9jviL4.s:56     .text:0000000000000034 .L0 
-     /tmp/cc9jviL4.s:57     .text:0000000000000034 .L0 
-     /tmp/cc9jviL4.s:62     .text:0000000000000040 .L0 
-     /tmp/cc9jviL4.s:64     .text:0000000000000044 .L0 
-     /tmp/cc9jviL4.s:65     .text:0000000000000044 .L0 
-    src/interrupts.c:24     .text:0000000000000044 .L0 
-     /tmp/cc9jviL4.s:72     .text:0000000000000048 .L0 
-     /tmp/cc9jviL4.s:74     .text:0000000000000048 .L0 
-    src/interrupts.c:26     .text:000000000000004c .L0 
-     /tmp/cc9jviL4.s:83     .text:0000000000000050 .L0 
-     /tmp/cc9jviL4.s:84     .text:0000000000000054 .L0 
-     /tmp/cc9jviL4.s:86     .text:0000000000000058 .L0 
-     /tmp/cc9jviL4.s:87     .text:0000000000000058 .L0 
-     /tmp/cc9jviL4.s:89     .text:000000000000005c .L0 
-     /tmp/cc9jviL4.s:92     .text:0000000000000060 .L0 
-     /tmp/cc9jviL4.s:94     .text:0000000000000064 .L0 
-     /tmp/cc9jviL4.s:100    .text:0000000000000064 .L0 
+     /tmp/ccgZ6hvP.s:10     .text:0000000000000000 trap_dispatch
+     /tmp/ccgZ6hvP.s:14     .text:0000000000000000 .L0 
+     /tmp/ccgZ6hvP.s:16     .text:0000000000000000 .L0 
+     /tmp/ccgZ6hvP.s:17     .text:0000000000000000 .L0 
+     /tmp/ccgZ6hvP.s:18     .text:0000000000000000 .L0 
+     /tmp/ccgZ6hvP.s:20     .text:0000000000000004 .L0 
+     /tmp/ccgZ6hvP.s:23     .text:000000000000000c .L0 
+    src/interrupts.c:25     .text:000000000000000c .L0 
+     /tmp/ccgZ6hvP.s:30     .text:0000000000000010 .L0 
+     /tmp/ccgZ6hvP.s:32     .text:0000000000000010 .L0 
+    src/interrupts.c:27     .text:0000000000000014 .L0 
+     /tmp/ccgZ6hvP.s:44     .text:000000000000001c .L0 
+     /tmp/ccgZ6hvP.s:45     .text:0000000000000020 .L0 
+     /tmp/ccgZ6hvP.s:49     .text:000000000000002c .L0 
+     /tmp/ccgZ6hvP.s:50     .text:000000000000002c .L0 
+     /tmp/ccgZ6hvP.s:51     .text:000000000000002c .L0 
+     /tmp/ccgZ6hvP.s:53     .text:0000000000000030 .L0 
+     /tmp/ccgZ6hvP.s:56     .text:0000000000000034 .L0 
+     /tmp/ccgZ6hvP.s:57     .text:0000000000000034 .L0 
+     /tmp/ccgZ6hvP.s:62     .text:0000000000000040 .L0 
+     /tmp/ccgZ6hvP.s:64     .text:0000000000000044 .L0 
+     /tmp/ccgZ6hvP.s:65     .text:0000000000000044 .L0 
+    src/interrupts.c:25     .text:0000000000000044 .L0 
+     /tmp/ccgZ6hvP.s:72     .text:0000000000000048 .L0 
+     /tmp/ccgZ6hvP.s:74     .text:0000000000000048 .L0 
+    src/interrupts.c:27     .text:000000000000004c .L0 
+     /tmp/ccgZ6hvP.s:83     .text:0000000000000050 .L0 
+     /tmp/ccgZ6hvP.s:84     .text:0000000000000054 .L0 
+     /tmp/ccgZ6hvP.s:86     .text:0000000000000058 .L0 
+     /tmp/ccgZ6hvP.s:87     .text:0000000000000058 .L0 
+     /tmp/ccgZ6hvP.s:89     .text:000000000000005c .L0 
+     /tmp/ccgZ6hvP.s:92     .text:0000000000000060 .L0 
+     /tmp/ccgZ6hvP.s:94     .text:0000000000000064 .L0 
+     /tmp/ccgZ6hvP.s:100    .text:0000000000000064 .L0 
                      .debug_frame:0000000000000000 .L0 
-     /tmp/cc9jviL4.s:42     .text:000000000000001c .L7
-     /tmp/cc9jviL4.s:333    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/cc9jviL4.s:676    .debug_str:0000000000000165 .LASF19
-     /tmp/cc9jviL4.s:654    .debug_str:00000000000000b4 .LASF20
-     /tmp/cc9jviL4.s:648    .debug_str:0000000000000077 .LASF21
-     /tmp/cc9jviL4.s:5      .text:0000000000000000 .Ltext0
-     /tmp/cc9jviL4.s:97     .text:0000000000000064 .Letext0
-     /tmp/cc9jviL4.s:628    .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/cc9jviL4.s:630    .debug_str:0000000000000000 .LASF0
-     /tmp/cc9jviL4.s:668    .debug_str:0000000000000123 .LASF1
-     /tmp/cc9jviL4.s:658    .debug_str:00000000000000d1 .LASF2
-     /tmp/cc9jviL4.s:652    .debug_str:00000000000000ad .LASF4
-     /tmp/cc9jviL4.s:646    .debug_str:0000000000000065 .LASF3
-     /tmp/cc9jviL4.s:638    .debug_str:0000000000000038 .LASF5
-     /tmp/cc9jviL4.s:650    .debug_str:000000000000009a .LASF6
-     /tmp/cc9jviL4.s:666    .debug_str:0000000000000110 .LASF7
-     /tmp/cc9jviL4.s:674    .debug_str:0000000000000155 .LASF8
-     /tmp/cc9jviL4.s:634    .debug_str:000000000000001b .LASF9
-     /tmp/cc9jviL4.s:636    .debug_str:0000000000000029 .LASF10
-     /tmp/cc9jviL4.s:672    .debug_str:0000000000000146 .LASF11
-GAS LISTING /tmp/cc9jviL4.s 			page 5
+     /tmp/ccgZ6hvP.s:42     .text:000000000000001c .L7
+     /tmp/ccgZ6hvP.s:340    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccgZ6hvP.s:702    .debug_str:000000000000016c .LASF20
+     /tmp/ccgZ6hvP.s:680    .debug_str:00000000000000bb .LASF21
+     /tmp/ccgZ6hvP.s:674    .debug_str:000000000000007e .LASF22
+     /tmp/ccgZ6hvP.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccgZ6hvP.s:97     .text:0000000000000064 .Letext0
+     /tmp/ccgZ6hvP.s:652    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccgZ6hvP.s:656    .debug_str:0000000000000007 .LASF0
+     /tmp/ccgZ6hvP.s:694    .debug_str:000000000000012a .LASF1
+     /tmp/ccgZ6hvP.s:684    .debug_str:00000000000000d8 .LASF2
+     /tmp/ccgZ6hvP.s:678    .debug_str:00000000000000b4 .LASF4
+     /tmp/ccgZ6hvP.s:672    .debug_str:000000000000006c .LASF3
+     /tmp/ccgZ6hvP.s:664    .debug_str:000000000000003f .LASF5
+     /tmp/ccgZ6hvP.s:676    .debug_str:00000000000000a1 .LASF6
+     /tmp/ccgZ6hvP.s:692    .debug_str:0000000000000117 .LASF7
+     /tmp/ccgZ6hvP.s:700    .debug_str:000000000000015c .LASF8
+     /tmp/ccgZ6hvP.s:660    .debug_str:0000000000000022 .LASF9
+     /tmp/ccgZ6hvP.s:662    .debug_str:0000000000000030 .LASF10
+     /tmp/ccgZ6hvP.s:698    .debug_str:000000000000014d .LASF11
+GAS LISTING /tmp/ccgZ6hvP.s 			page 5
 
 
-     /tmp/cc9jviL4.s:640    .debug_str:000000000000003f .LASF12
-     /tmp/cc9jviL4.s:670    .debug_str:0000000000000136 .LASF13
-     /tmp/cc9jviL4.s:656    .debug_str:00000000000000c5 .LASF14
-     /tmp/cc9jviL4.s:662    .debug_str:00000000000000f5 .LASF15
-     /tmp/cc9jviL4.s:660    .debug_str:00000000000000df .LASF16
-     /tmp/cc9jviL4.s:644    .debug_str:000000000000005d .LASF17
-     /tmp/cc9jviL4.s:678    .debug_str:0000000000000203 .LASF22
-     /tmp/cc9jviL4.s:632    .debug_str:000000000000000d .LASF23
-     /tmp/cc9jviL4.s:11     .text:0000000000000000 .LFB0
-     /tmp/cc9jviL4.s:95     .text:0000000000000064 .LFE0
-     /tmp/cc9jviL4.s:586    .debug_loc:0000000000000000 .LLST0
-     /tmp/cc9jviL4.s:664    .debug_str:000000000000010b .LASF18
-     /tmp/cc9jviL4.s:604    .debug_loc:000000000000004c .LLST1
-     /tmp/cc9jviL4.s:60     .text:0000000000000040 .LVL5
-     /tmp/cc9jviL4.s:642    .debug_str:000000000000004f .LASF24
-     /tmp/cc9jviL4.s:15     .text:0000000000000000 .LVL0
-     /tmp/cc9jviL4.s:58     .text:0000000000000038 .LVL4
-     /tmp/cc9jviL4.s:90     .text:000000000000005c .LVL8
-     /tmp/cc9jviL4.s:28     .text:0000000000000010 .LVL1
-     /tmp/cc9jviL4.s:41     .text:000000000000001c .LVL3
-     /tmp/cc9jviL4.s:70     .text:0000000000000048 .LVL6
-     /tmp/cc9jviL4.s:101    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccgZ6hvP.s:666    .debug_str:0000000000000046 .LASF12
+     /tmp/ccgZ6hvP.s:696    .debug_str:000000000000013d .LASF13
+     /tmp/ccgZ6hvP.s:682    .debug_str:00000000000000cc .LASF14
+     /tmp/ccgZ6hvP.s:688    .debug_str:00000000000000fc .LASF15
+     /tmp/ccgZ6hvP.s:686    .debug_str:00000000000000e6 .LASF16
+     /tmp/ccgZ6hvP.s:670    .debug_str:0000000000000064 .LASF17
+     /tmp/ccgZ6hvP.s:704    .debug_str:000000000000020a .LASF23
+     /tmp/ccgZ6hvP.s:654    .debug_str:0000000000000000 .LASF18
+     /tmp/ccgZ6hvP.s:658    .debug_str:0000000000000014 .LASF24
+     /tmp/ccgZ6hvP.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccgZ6hvP.s:95     .text:0000000000000064 .LFE0
+     /tmp/ccgZ6hvP.s:610    .debug_loc:0000000000000000 .LLST0
+     /tmp/ccgZ6hvP.s:690    .debug_str:0000000000000112 .LASF19
+     /tmp/ccgZ6hvP.s:628    .debug_loc:000000000000004c .LLST1
+     /tmp/ccgZ6hvP.s:60     .text:0000000000000040 .LVL5
+     /tmp/ccgZ6hvP.s:668    .debug_str:0000000000000056 .LASF25
+     /tmp/ccgZ6hvP.s:15     .text:0000000000000000 .LVL0
+     /tmp/ccgZ6hvP.s:58     .text:0000000000000038 .LVL4
+     /tmp/ccgZ6hvP.s:90     .text:000000000000005c .LVL8
+     /tmp/ccgZ6hvP.s:28     .text:0000000000000010 .LVL1
+     /tmp/ccgZ6hvP.s:41     .text:000000000000001c .LVL3
+     /tmp/ccgZ6hvP.s:70     .text:0000000000000048 .LVL6
+     /tmp/ccgZ6hvP.s:101    .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
 sys_mem_alloc

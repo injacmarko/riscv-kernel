@@ -5,7 +5,7 @@
 void main() {
     init_fm();
 
-    asm volatile("la t0, int_handler");
+    asm volatile("la t0, trap_handler");
     asm volatile("csrw stvec, t0");
     asm volatile("addi a0, zero, 0x1");
     asm volatile("addi a1, zero, 2");

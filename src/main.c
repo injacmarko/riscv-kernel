@@ -1,17 +1,19 @@
 #include "../lib/hw.h"
 #include "../lib/console.h"
-#include "../h/syscall_kernel.h"
+#include "../h/ABI/memory.h"
+#include "userMain.c"
 
 void main() {
     init_fm();
 
     asm volatile("la t0, trap_handler");
     asm volatile("csrw stvec, t0");
-    asm volatile("addi a0, zero, 0x1");
-    asm volatile("addi a1, zero, 2");
-    asm volatile("ecall");
-    void* r;
-    asm volatile("mv %0, a0": "=r" (r));
-    __putc((r == HEAP_START_ADDR)+48);
-    __putc((fm_head == (void*)((size_t)HEAP_START_ADDR+2*MEM_BLOCK_SIZE))+48);
+    asm volatile("la t0, userMain");
+    asm volatile("csrw sepc, t0");
+    uint64 sstatus;
+    asm volatile("csrr %0, sstatus" : "=r"(sstatus));
+    sstatus &= ~(1 << 8);
+    sstatus |= 1 << 5;
+    asm volatile("csrw sstatus, %0" : : "r"(sstatus));
+    asm volatile("sret");
 }

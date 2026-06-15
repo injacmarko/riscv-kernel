@@ -1,0 +1,331 @@
+GAS LISTING /tmp/ccsuyonl.s 			page 1
+
+
+   1              		.file	"trap_dispatch.c"
+   2              		.option nopic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.cfi_sections	.debug_frame
+   7              		.align	2
+   8              		.globl	trap_dispatch
+  10              	trap_dispatch:
+  11              	.LFB0:
+  12              		.file 1 "src/trap_dispatch.c"
+   1:src/trap_dispatch.c **** #include "../h/ABI/memory.h"
+   2:src/trap_dispatch.c **** #include "../lib/hw.h"
+   3:src/trap_dispatch.c **** #include "../lib/console.h"
+   4:src/trap_dispatch.c **** 
+   5:src/trap_dispatch.c **** struct trap_frame {
+   6:src/trap_dispatch.c ****     uint64 scause;
+   7:src/trap_dispatch.c ****     uint64 a0;
+   8:src/trap_dispatch.c ****     uint64 a1;
+   9:src/trap_dispatch.c ****     uint64 a2;
+  10:src/trap_dispatch.c ****     uint64 a3;
+  11:src/trap_dispatch.c ****     uint64 a4;
+  12:src/trap_dispatch.c ****     uint64 a5;
+  13:src/trap_dispatch.c ****     uint64 a6;
+  14:src/trap_dispatch.c ****     uint64 a7;
+  15:src/trap_dispatch.c **** };
+  16:src/trap_dispatch.c **** 
+  17:src/trap_dispatch.c **** void trap_dispatch(struct trap_frame* tf) {
+  13              		.loc 1 17 43
+  14              		.cfi_startproc
+  15              	.LVL0:
+  18:src/trap_dispatch.c ****     if (tf->scause >> 63 == 0) {
+  16              		.loc 1 18 5
+  17              		.loc 1 18 11 is_stmt 0
+  18 0000 83370500 		ld	a5,0(a0)
+  19              		.loc 1 18 8
+  20 0004 63C80708 		bltz	a5,.L7
+  17:src/trap_dispatch.c ****     if (tf->scause >> 63 == 0) {
+  21              		.loc 1 17 43
+  22 0008 130101FE 		addi	sp,sp,-32
+  23              		.cfi_def_cfa_offset 32
+  24 000c 233C1100 		sd	ra,24(sp)
+  25 0010 23388100 		sd	s0,16(sp)
+  26 0014 23349100 		sd	s1,8(sp)
+  27              		.cfi_offset 1, -8
+  28              		.cfi_offset 8, -16
+  29              		.cfi_offset 9, -24
+  30 0018 13040102 		addi	s0,sp,32
+  31              		.cfi_def_cfa 8, 0
+  32 001c 93040500 		mv	s1,a0
+  33              	.LBB2:
+  19:src/trap_dispatch.c ****         uint64 cause = tf->scause & 0x7FFFFFFF;
+  34              		.loc 1 19 9 is_stmt 1
+  35              		.loc 1 19 16 is_stmt 0
+  36 0020 37070080 		li	a4,-2147483648
+  37 0024 1347F7FF 		xori	a4,a4,-1
+  38 0028 B3F7E700 		and	a5,a5,a4
+GAS LISTING /tmp/ccsuyonl.s 			page 2
+
+
+  39              	.LVL1:
+  20:src/trap_dispatch.c ****         switch (cause) {
+  40              		.loc 1 20 9 is_stmt 1
+  41 002c 938787FF 		addi	a5,a5,-8
+  42              	.LVL2:
+  43 0030 13071000 		li	a4,1
+  44 0034 637CF700 		bleu	a5,a4,.L10
+  45              	.LVL3:
+  46              	.L1:
+  47              	.LBE2:
+  21:src/trap_dispatch.c ****             case 9:
+  22:src/trap_dispatch.c ****             case 8:
+  23:src/trap_dispatch.c ****                 switch (tf->a0) {
+  24:src/trap_dispatch.c ****                     case 0x1:
+  25:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+  26:src/trap_dispatch.c ****                         break;
+  27:src/trap_dispatch.c ****                     case 0x2:
+  28:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+  29:src/trap_dispatch.c ****                         break;
+  30:src/trap_dispatch.c ****                 }
+  31:src/trap_dispatch.c ****                 uint64 sepc;
+  32:src/trap_dispatch.c ****                 asm volatile("csrr %0, sepc" : "=r" (sepc));
+  33:src/trap_dispatch.c ****                 sepc += 4;
+  34:src/trap_dispatch.c ****                 asm volatile("csrw sepc, %0" : : "r" (sepc));
+  35:src/trap_dispatch.c ****                 break;
+  36:src/trap_dispatch.c ****         }
+  37:src/trap_dispatch.c ****     } else {
+  38:src/trap_dispatch.c **** 
+  39:src/trap_dispatch.c ****     }
+  40:src/trap_dispatch.c **** }...
+  48              		.loc 1 40 1 is_stmt 0
+  49 0038 83308101 		ld	ra,24(sp)
+  50              		.cfi_remember_state
+  51              		.cfi_restore 1
+  52 003c 03340101 		ld	s0,16(sp)
+  53              		.cfi_restore 8
+  54              		.cfi_def_cfa 2, 32
+  55 0040 83348100 		ld	s1,8(sp)
+  56              		.cfi_restore 9
+  57              	.LVL4:
+  58 0044 13010102 		addi	sp,sp,32
+  59              		.cfi_def_cfa_offset 0
+  60 0048 67800000 		jr	ra
+  61              	.LVL5:
+  62              	.L10:
+  63              		.cfi_restore_state
+  64              	.LBB5:
+  65              	.LBB3:
+  23:src/trap_dispatch.c ****                 switch (tf->a0) {
+  66              		.loc 1 23 17 is_stmt 1
+  23:src/trap_dispatch.c ****                 switch (tf->a0) {
+  67              		.loc 1 23 27 is_stmt 0
+  68 004c 83378500 		ld	a5,8(a0)
+  69              	.LVL6:
+  70 0050 638EE700 		beq	a5,a4,.L3
+  71 0054 13072000 		li	a4,2
+  72 0058 6384E702 		beq	a5,a4,.L4
+GAS LISTING /tmp/ccsuyonl.s 			page 3
+
+
+  73              	.L5:
+  31:src/trap_dispatch.c ****                 uint64 sepc;
+  74              		.loc 1 31 17 is_stmt 1
+  32:src/trap_dispatch.c ****                 asm volatile("csrr %0, sepc" : "=r" (sepc));
+  75              		.loc 1 32 17
+  76              	#APP
+  77              	# 32 "src/trap_dispatch.c" 1
+  78              		csrr a5, sepc
+  79              	# 0 "" 2
+  80              	.LVL7:
+  33:src/trap_dispatch.c ****                 sepc += 4;
+  81              		.loc 1 33 17
+  33:src/trap_dispatch.c ****                 sepc += 4;
+  82              		.loc 1 33 22 is_stmt 0
+  83              	#NO_APP
+  84 0060 93874700 		addi	a5,a5,4
+  85              	.LVL8:
+  34:src/trap_dispatch.c ****                 asm volatile("csrw sepc, %0" : : "r" (sepc));
+  86              		.loc 1 34 17 is_stmt 1
+  87              	#APP
+  88              	# 34 "src/trap_dispatch.c" 1
+  35:src/trap_dispatch.c ****                 break;
+  89              		csrw sepc, a5
+  90              	# 0 "" 2
+  91              		.loc 1 35 17
+  92              	#NO_APP
+  93              	.LBE3:
+  94              	.LBE5:
+  39:src/trap_dispatch.c ****     }
+  95              		.loc 1 39 5
+  96              		.loc 1 40 1 is_stmt 0
+  97 0068 6FF01FFD 		j	.L1
+  98              	.LVL9:
+  99              	.L3:
+ 100              	.LBB6:
+ 101              	.LBB4:
+  25:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+ 102              		.loc 1 25 25 is_stmt 1
+  25:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+ 103              		.loc 1 25 42 is_stmt 0
+ 104 006c 03350501 		ld	a0,16(a0)
+ 105 0070 97000000 		call	sys_mem_alloc
+ 105      E7800000 
+ 106              	.LVL10:
+  25:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+ 107              		.loc 1 25 32
+ 108 0078 23B4A400 		sd	a0,8(s1)
+  26:src/trap_dispatch.c ****                         break;
+ 109              		.loc 1 26 25 is_stmt 1
+ 110 007c 6FF01FFE 		j	.L5
+ 111              	.L4:
+  28:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+ 112              		.loc 1 28 25
+  28:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+ 113              		.loc 1 28 42 is_stmt 0
+ 114 0080 03350501 		ld	a0,16(a0)
+ 115 0084 97000000 		call	sys_mem_free
+GAS LISTING /tmp/ccsuyonl.s 			page 4
+
+
+ 115      E7800000 
+ 116              	.LVL11:
+  28:src/trap_dispatch.c ****                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+ 117              		.loc 1 28 32
+ 118 008c 23B4A400 		sd	a0,8(s1)
+  29:src/trap_dispatch.c ****                         break;
+ 119              		.loc 1 29 25 is_stmt 1
+ 120 0090 6FF0DFFC 		j	.L5
+ 121              	.LVL12:
+ 122              	.L7:
+ 123              		.cfi_def_cfa_register 2
+ 124              		.cfi_restore 1
+ 125              		.cfi_restore 8
+ 126              		.cfi_restore 9
+ 127 0094 67800000 		ret
+ 128              	.LBE4:
+ 129              	.LBE6:
+ 130              		.cfi_endproc
+ 131              	.LFE0:
+ 133              	.Letext0:
+ 134              		.file 2 "src/../h/ABI/../../lib/hw.h"
+ 135              		.file 3 "src/../h/ABI/memory.h"
+GAS LISTING /tmp/ccsuyonl.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 trap_dispatch.c
+     /tmp/ccsuyonl.s:10     .text:0000000000000000 trap_dispatch
+     /tmp/ccsuyonl.s:14     .text:0000000000000000 .L0 
+     /tmp/ccsuyonl.s:16     .text:0000000000000000 .L0 
+     /tmp/ccsuyonl.s:17     .text:0000000000000000 .L0 
+     /tmp/ccsuyonl.s:18     .text:0000000000000000 .L0 
+     /tmp/ccsuyonl.s:20     .text:0000000000000004 .L0 
+     /tmp/ccsuyonl.s:22     .text:0000000000000008 .L0 
+     /tmp/ccsuyonl.s:23     .text:000000000000000c .L0 
+     /tmp/ccsuyonl.s:27     .text:0000000000000018 .L0 
+     /tmp/ccsuyonl.s:28     .text:0000000000000018 .L0 
+     /tmp/ccsuyonl.s:29     .text:0000000000000018 .L0 
+     /tmp/ccsuyonl.s:31     .text:000000000000001c .L0 
+     /tmp/ccsuyonl.s:35     .text:0000000000000020 .L0 
+     /tmp/ccsuyonl.s:36     .text:0000000000000020 .L0 
+     /tmp/ccsuyonl.s:41     .text:000000000000002c .L0 
+     /tmp/ccsuyonl.s:49     .text:0000000000000038 .L0 
+     /tmp/ccsuyonl.s:50     .text:000000000000003c .L0 
+     /tmp/ccsuyonl.s:51     .text:000000000000003c .L0 
+     /tmp/ccsuyonl.s:53     .text:0000000000000040 .L0 
+     /tmp/ccsuyonl.s:54     .text:0000000000000040 .L0 
+     /tmp/ccsuyonl.s:56     .text:0000000000000044 .L0 
+     /tmp/ccsuyonl.s:59     .text:0000000000000048 .L0 
+     /tmp/ccsuyonl.s:63     .text:000000000000004c .L0 
+     /tmp/ccsuyonl.s:67     .text:000000000000004c .L0 
+     /tmp/ccsuyonl.s:68     .text:000000000000004c .L0 
+     /tmp/ccsuyonl.s:75     .text:000000000000005c .L0 
+ src/trap_dispatch.c:32     .text:000000000000005c .L0 
+     /tmp/ccsuyonl.s:82     .text:0000000000000060 .L0 
+     /tmp/ccsuyonl.s:84     .text:0000000000000060 .L0 
+ src/trap_dispatch.c:34     .text:0000000000000064 .L0 
+     /tmp/ccsuyonl.s:95     .text:0000000000000068 .L0 
+     /tmp/ccsuyonl.s:96     .text:0000000000000068 .L0 
+     /tmp/ccsuyonl.s:97     .text:0000000000000068 .L0 
+     /tmp/ccsuyonl.s:103    .text:000000000000006c .L0 
+     /tmp/ccsuyonl.s:104    .text:000000000000006c .L0 
+     /tmp/ccsuyonl.s:108    .text:0000000000000078 .L0 
+     /tmp/ccsuyonl.s:110    .text:000000000000007c .L0 
+     /tmp/ccsuyonl.s:113    .text:0000000000000080 .L0 
+     /tmp/ccsuyonl.s:114    .text:0000000000000080 .L0 
+     /tmp/ccsuyonl.s:118    .text:000000000000008c .L0 
+     /tmp/ccsuyonl.s:120    .text:0000000000000090 .L0 
+     /tmp/ccsuyonl.s:123    .text:0000000000000094 .L0 
+     /tmp/ccsuyonl.s:124    .text:0000000000000094 .L0 
+     /tmp/ccsuyonl.s:125    .text:0000000000000094 .L0 
+     /tmp/ccsuyonl.s:126    .text:0000000000000094 .L0 
+     /tmp/ccsuyonl.s:130    .text:0000000000000098 .L0 
+     /tmp/ccsuyonl.s:136    .text:0000000000000098 .L0 
+                     .debug_frame:0000000000000000 .L0 
+     /tmp/ccsuyonl.s:122    .text:0000000000000094 .L7
+     /tmp/ccsuyonl.s:62     .text:000000000000004c .L10
+     /tmp/ccsuyonl.s:99     .text:000000000000006c .L3
+     /tmp/ccsuyonl.s:111    .text:0000000000000080 .L4
+     /tmp/ccsuyonl.s:46     .text:0000000000000038 .L1
+     /tmp/ccsuyonl.s:73     .text:000000000000005c .L5
+     /tmp/ccsuyonl.s:398    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+GAS LISTING /tmp/ccsuyonl.s 			page 6
+
+
+     /tmp/ccsuyonl.s:780    .debug_str:00000000000000cc .LASF23
+     /tmp/ccsuyonl.s:758    .debug_str:0000000000000025 .LASF24
+     /tmp/ccsuyonl.s:794    .debug_str:00000000000001b8 .LASF25
+     /tmp/ccsuyonl.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccsuyonl.s:133    .text:0000000000000098 .Letext0
+     /tmp/ccsuyonl.s:750    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccsuyonl.s:782    .debug_str:000000000000016a .LASF0
+     /tmp/ccsuyonl.s:776    .debug_str:00000000000000ad .LASF1
+     /tmp/ccsuyonl.s:772    .debug_str:000000000000008d .LASF2
+     /tmp/ccsuyonl.s:762    .debug_str:0000000000000047 .LASF4
+     /tmp/ccsuyonl.s:774    .debug_str:000000000000009b .LASF3
+     /tmp/ccsuyonl.s:756    .debug_str:000000000000001e .LASF5
+     /tmp/ccsuyonl.s:752    .debug_str:0000000000000000 .LASF6
+     /tmp/ccsuyonl.s:768    .debug_str:000000000000006b .LASF7
+     /tmp/ccsuyonl.s:786    .debug_str:000000000000017c .LASF8
+     /tmp/ccsuyonl.s:760    .debug_str:0000000000000039 .LASF9
+     /tmp/ccsuyonl.s:806    .debug_str:000000000000021c .LASF10
+     /tmp/ccsuyonl.s:770    .debug_str:000000000000007e .LASF11
+     /tmp/ccsuyonl.s:798    .debug_str:00000000000001e9 .LASF12
+     /tmp/ccsuyonl.s:792    .debug_str:00000000000001a8 .LASF13
+     /tmp/ccsuyonl.s:778    .debug_str:00000000000000c0 .LASF14
+     /tmp/ccsuyonl.s:764    .debug_str:000000000000004e .LASF15
+     /tmp/ccsuyonl.s:790    .debug_str:0000000000000192 .LASF16
+     /tmp/ccsuyonl.s:802    .debug_str:0000000000000206 .LASF17
+     /tmp/ccsuyonl.s:754    .debug_str:0000000000000013 .LASF26
+     /tmp/ccsuyonl.s:766    .debug_str:0000000000000064 .LASF18
+     /tmp/ccsuyonl.s:804    .debug_str:000000000000020e .LASF27
+     /tmp/ccsuyonl.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccsuyonl.s:131    .text:0000000000000098 .LFE0
+     /tmp/ccsuyonl.s:675    .debug_loc:0000000000000000 .LLST0
+     /tmp/ccsuyonl.s:740    .debug_ranges:0000000000000000 .Ldebug_ranges0
+     /tmp/ccsuyonl.s:788    .debug_str:000000000000018c .LASF19
+     /tmp/ccsuyonl.s:701    .debug_loc:0000000000000072 .LLST1
+     /tmp/ccsuyonl.s:784    .debug_str:0000000000000177 .LASF20
+     /tmp/ccsuyonl.s:720    .debug_loc:00000000000000bf .LLST2
+     /tmp/ccsuyonl.s:106    .text:0000000000000078 .LVL10
+     /tmp/ccsuyonl.s:116    .text:000000000000008c .LVL11
+     /tmp/ccsuyonl.s:796    .debug_str:00000000000001db .LASF21
+     /tmp/ccsuyonl.s:800    .debug_str:00000000000001f9 .LASF22
+     /tmp/ccsuyonl.s:15     .text:0000000000000000 .LVL0
+     /tmp/ccsuyonl.s:45     .text:0000000000000038 .LVL3
+     /tmp/ccsuyonl.s:57     .text:0000000000000044 .LVL4
+     /tmp/ccsuyonl.s:61     .text:000000000000004c .LVL5
+     /tmp/ccsuyonl.s:121    .text:0000000000000094 .LVL12
+     /tmp/ccsuyonl.s:39     .text:000000000000002c .LVL1
+     /tmp/ccsuyonl.s:42     .text:0000000000000030 .LVL2
+     /tmp/ccsuyonl.s:69     .text:0000000000000050 .LVL6
+     /tmp/ccsuyonl.s:80     .text:0000000000000060 .LVL7
+     /tmp/ccsuyonl.s:98     .text:000000000000006c .LVL9
+     /tmp/ccsuyonl.s:137    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccsuyonl.s:33     .text:0000000000000020 .LBB2
+     /tmp/ccsuyonl.s:47     .text:0000000000000038 .LBE2
+     /tmp/ccsuyonl.s:64     .text:000000000000004c .LBB5
+     /tmp/ccsuyonl.s:94     .text:0000000000000068 .LBE5
+     /tmp/ccsuyonl.s:100    .text:000000000000006c .LBB6
+     /tmp/ccsuyonl.s:129    .text:0000000000000098 .LBE6
+
+GAS LISTING /tmp/ccsuyonl.s 			page 7
+
+
+UNDEFINED SYMBOLS
+sys_mem_alloc
+sys_mem_free

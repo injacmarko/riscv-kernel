@@ -1,0 +1,954 @@
+GAS LISTING /tmp/ccHe2ZmW.s 			page 1
+
+
+   1              		.file	"memory.c"
+   2              		.option nopic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.cfi_sections	.debug_frame
+   7              		.align	2
+   8              		.globl	init_fm
+  10              	init_fm:
+  11              	.LFB0:
+  12              		.file 1 "src/ABI/memory.c"
+   1:src/ABI/memory.c **** #include "../../h/ABI/memory.h"
+   2:src/ABI/memory.c **** #include "../../lib/console.h"
+   3:src/ABI/memory.c **** 
+   4:src/ABI/memory.c **** void* fm_head = 0;
+   5:src/ABI/memory.c **** 
+   6:src/ABI/memory.c **** void init_fm() {
+  13              		.loc 1 6 16
+  14              		.cfi_startproc
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   7:src/ABI/memory.c ****     FreeMem* fm = (FreeMem*)HEAP_START_ADDR;
+  21              		.loc 1 7 5
+  22              		.loc 1 7 14 is_stmt 0
+  23 000c 97070000 		ld	a5,HEAP_START_ADDR
+  23      83B70700 
+  24              	.LVL0:
+   8:src/ABI/memory.c ****     fm->size = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR;
+  25              		.loc 1 8 5 is_stmt 1
+  26              		.loc 1 8 16 is_stmt 0
+  27 0014 17070000 		ld	a4,HEAP_END_ADDR
+  27      03370700 
+  28              		.loc 1 8 38
+  29 001c 3307F740 		sub	a4,a4,a5
+  30              		.loc 1 8 14
+  31 0020 23B0E700 		sd	a4,0(a5)
+   9:src/ABI/memory.c ****     fm_head = fm;
+  32              		.loc 1 9 5 is_stmt 1
+  33              		.loc 1 9 13 is_stmt 0
+  34 0024 17070000 		sd	a5,fm_head,a4
+  34      2330F700 
+  10:src/ABI/memory.c **** }
+  35              		.loc 1 10 1
+  36 002c 03348100 		ld	s0,8(sp)
+  37              		.cfi_restore 8
+  38              		.cfi_def_cfa 2, 16
+  39 0030 13010101 		addi	sp,sp,16
+  40              		.cfi_def_cfa_offset 0
+  41 0034 67800000 		jr	ra
+  42              		.cfi_endproc
+  43              	.LFE0:
+  45              		.align	2
+  46              		.globl	try_merge
+GAS LISTING /tmp/ccHe2ZmW.s 			page 2
+
+
+  48              	try_merge:
+  49              	.LFB1:
+  11:src/ABI/memory.c **** 
+  12:src/ABI/memory.c **** void try_merge(FreeMem* fm1, FreeMem* fm2) {
+  50              		.loc 1 12 44 is_stmt 1
+  51              		.cfi_startproc
+  52              	.LVL1:
+  53 0038 130101FF 		addi	sp,sp,-16
+  54              		.cfi_def_cfa_offset 16
+  55 003c 23348100 		sd	s0,8(sp)
+  56              		.cfi_offset 8, -8
+  57 0040 13040101 		addi	s0,sp,16
+  58              		.cfi_def_cfa 8, 0
+  13:src/ABI/memory.c ****     if (!fm1 || !fm2) return;
+  59              		.loc 1 13 5
+  60              		.loc 1 13 8 is_stmt 0
+  61 0044 63040502 		beqz	a0,.L3
+  62              		.loc 1 13 14 discriminator 2
+  63 0048 63820502 		beqz	a1,.L3
+  14:src/ABI/memory.c ****     if ((size_t)fm2 != (size_t)fm1 + fm1->size) return;
+  64              		.loc 1 14 5 is_stmt 1
+  65              		.loc 1 14 41 is_stmt 0
+  66 004c 83370500 		ld	a5,0(a0)
+  67              		.loc 1 14 36
+  68 0050 3387A700 		add	a4,a5,a0
+  69              		.loc 1 14 8
+  70 0054 631CB700 		bne	a4,a1,.L3
+  15:src/ABI/memory.c **** 
+  16:src/ABI/memory.c ****     fm1->next = fm2->next;
+  71              		.loc 1 16 5 is_stmt 1
+  72              		.loc 1 16 20 is_stmt 0
+  73 0058 03B78500 		ld	a4,8(a1)
+  74              		.loc 1 16 15
+  75 005c 2334E500 		sd	a4,8(a0)
+  17:src/ABI/memory.c ****     fm1->size += fm2->size;
+  76              		.loc 1 17 5 is_stmt 1
+  77              		.loc 1 17 21 is_stmt 0
+  78 0060 03B70500 		ld	a4,0(a1)
+  79              		.loc 1 17 15
+  80 0064 B387E700 		add	a5,a5,a4
+  81 0068 2330F500 		sd	a5,0(a0)
+  82              	.L3:
+  18:src/ABI/memory.c **** }
+  83              		.loc 1 18 1
+  84 006c 03348100 		ld	s0,8(sp)
+  85              		.cfi_restore 8
+  86              		.cfi_def_cfa 2, 16
+  87 0070 13010101 		addi	sp,sp,16
+  88              		.cfi_def_cfa_offset 0
+  89 0074 67800000 		jr	ra
+  90              		.cfi_endproc
+  91              	.LFE1:
+  93              		.align	2
+  94              		.globl	sys_mem_alloc
+  96              	sys_mem_alloc:
+  97              	.LFB2:
+  19:src/ABI/memory.c **** 
+GAS LISTING /tmp/ccHe2ZmW.s 			page 3
+
+
+  20:src/ABI/memory.c **** void* sys_mem_alloc(size_t size) {
+  98              		.loc 1 20 34 is_stmt 1
+  99              		.cfi_startproc
+ 100              	.LVL2:
+ 101 0078 130101FD 		addi	sp,sp,-48
+ 102              		.cfi_def_cfa_offset 48
+ 103 007c 23341102 		sd	ra,40(sp)
+ 104 0080 23308102 		sd	s0,32(sp)
+ 105 0084 233C9100 		sd	s1,24(sp)
+ 106 0088 23382101 		sd	s2,16(sp)
+ 107 008c 23343101 		sd	s3,8(sp)
+ 108              		.cfi_offset 1, -8
+ 109              		.cfi_offset 8, -16
+ 110              		.cfi_offset 9, -24
+ 111              		.cfi_offset 18, -32
+ 112              		.cfi_offset 19, -40
+ 113 0090 13040103 		addi	s0,sp,48
+ 114              		.cfi_def_cfa 8, 0
+  21:src/ABI/memory.c ****     if (size == 0) return 0;
+ 115              		.loc 1 21 5
+ 116              		.loc 1 21 8 is_stmt 0
+ 117 0094 630C050E 		beqz	a0,.L16
+  22:src/ABI/memory.c ****     size_t bsize = size*MEM_BLOCK_SIZE;
+ 118              		.loc 1 22 5 is_stmt 1
+ 119              		.loc 1 22 12 is_stmt 0
+ 120 0098 93146500 		slli	s1,a0,6
+ 121              	.LVL3:
+  23:src/ABI/memory.c ****     FreeMem* fm = (FreeMem*)fm_head;
+ 122              		.loc 1 23 5 is_stmt 1
+ 123              		.loc 1 23 14 is_stmt 0
+ 124 009c 97070000 		ld	a5,fm_head
+ 124      83B70700 
+ 125              	.LVL4:
+  24:src/ABI/memory.c ****     FreeMem* fm_prev = 0;
+ 126              		.loc 1 24 5 is_stmt 1
+  25:src/ABI/memory.c ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+ 127              		.loc 1 25 5
+ 128              		.loc 1 25 41 is_stmt 0
+ 129 00a4 97060000 		ld	a3,HEAP_END_ADDR
+ 129      83B60600 
+ 130 00ac 17070000 		ld	a4,HEAP_START_ADDR
+ 130      03370700 
+ 131 00b4 B386E640 		sub	a3,a3,a4
+ 132              		.loc 1 25 12
+ 133 00b8 93861600 		addi	a3,a3,1
+ 134              	.LVL5:
+  26:src/ABI/memory.c ****     FreeMem* best_fit = 0;
+ 135              		.loc 1 26 5 is_stmt 1
+  27:src/ABI/memory.c ****     FreeMem* bf_prev = 0;
+ 136              		.loc 1 27 5
+  28:src/ABI/memory.c ****     while (fm) {
+ 137              		.loc 1 28 5
+  27:src/ABI/memory.c ****     FreeMem* bf_prev = 0;
+ 138              		.loc 1 27 14 is_stmt 0
+ 139 00bc 13050000 		li	a0,0
+ 140              	.LVL6:
+  26:src/ABI/memory.c ****     FreeMem* best_fit = 0;
+GAS LISTING /tmp/ccHe2ZmW.s 			page 4
+
+
+ 141              		.loc 1 26 14
+ 142 00c0 13090000 		li	s2,0
+  24:src/ABI/memory.c ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+ 143              		.loc 1 24 14
+ 144 00c4 13060000 		li	a2,0
+ 145              		.loc 1 28 11
+ 146 00c8 6F00C000 		j	.L8
+ 147              	.LVL7:
+ 148              	.L9:
+  29:src/ABI/memory.c ****         if (fm->size >= bsize && fm->size - bsize < diff) {
+  30:src/ABI/memory.c ****             diff = fm->size - bsize;
+  31:src/ABI/memory.c ****             bf_prev = fm_prev;
+  32:src/ABI/memory.c ****             best_fit = fm;
+  33:src/ABI/memory.c ****         }
+  34:src/ABI/memory.c ****         fm_prev = fm;
+ 149              		.loc 1 34 9 is_stmt 1
+  35:src/ABI/memory.c ****         fm = fm->next;
+ 150              		.loc 1 35 9
+  34:src/ABI/memory.c ****         fm = fm->next;
+ 151              		.loc 1 34 17 is_stmt 0
+ 152 00cc 13860700 		mv	a2,a5
+ 153              		.loc 1 35 12
+ 154 00d0 83B78700 		ld	a5,8(a5)
+ 155              	.LVL8:
+ 156              	.L8:
+  28:src/ABI/memory.c ****         if (fm->size >= bsize && fm->size - bsize < diff) {
+ 157              		.loc 1 28 11 is_stmt 1
+ 158 00d4 63820702 		beqz	a5,.L19
+  29:src/ABI/memory.c ****             diff = fm->size - bsize;
+ 159              		.loc 1 29 9
+  29:src/ABI/memory.c ****             diff = fm->size - bsize;
+ 160              		.loc 1 29 15 is_stmt 0
+ 161 00d8 03B70700 		ld	a4,0(a5)
+  29:src/ABI/memory.c ****             diff = fm->size - bsize;
+ 162              		.loc 1 29 12
+ 163 00dc E36897FE 		bltu	a4,s1,.L9
+  29:src/ABI/memory.c ****             diff = fm->size - bsize;
+ 164              		.loc 1 29 43 discriminator 1
+ 165 00e0 33079740 		sub	a4,a4,s1
+  29:src/ABI/memory.c ****             diff = fm->size - bsize;
+ 166              		.loc 1 29 31 discriminator 1
+ 167 00e4 E374D7FE 		bgeu	a4,a3,.L9
+  31:src/ABI/memory.c ****             best_fit = fm;
+ 168              		.loc 1 31 21
+ 169 00e8 13050600 		mv	a0,a2
+ 170              	.LVL9:
+  32:src/ABI/memory.c ****         }
+ 171              		.loc 1 32 22
+ 172 00ec 13890700 		mv	s2,a5
+ 173              	.LVL10:
+  30:src/ABI/memory.c ****             bf_prev = fm_prev;
+ 174              		.loc 1 30 18
+ 175 00f0 93060700 		mv	a3,a4
+ 176              	.LVL11:
+ 177 00f4 6FF09FFD 		j	.L9
+ 178              	.LVL12:
+ 179              	.L19:
+GAS LISTING /tmp/ccHe2ZmW.s 			page 5
+
+
+  36:src/ABI/memory.c ****     }
+  37:src/ABI/memory.c **** 
+  38:src/ABI/memory.c ****     if (!best_fit) return 0;
+ 180              		.loc 1 38 5 is_stmt 1
+ 181              		.loc 1 38 8 is_stmt 0
+ 182 00f8 63040906 		beqz	s2,.L6
+  39:src/ABI/memory.c **** 
+  40:src/ABI/memory.c ****     void* alloc = (void*)best_fit;
+ 183              		.loc 1 40 5 is_stmt 1
+ 184              	.LVL13:
+  41:src/ABI/memory.c ****     if (diff < sizeof(FreeMem)) {
+ 185              		.loc 1 41 5
+ 186              		.loc 1 41 8 is_stmt 0
+ 187 00fc 9307F000 		li	a5,15
+ 188              	.LVL14:
+ 189 0100 63E2D702 		bgtu	a3,a5,.L11
+  42:src/ABI/memory.c ****         if (bf_prev) bf_prev->next = best_fit->next;
+ 190              		.loc 1 42 9 is_stmt 1
+ 191              		.loc 1 42 12 is_stmt 0
+ 192 0104 63080500 		beqz	a0,.L12
+ 193              		.loc 1 42 22 is_stmt 1 discriminator 1
+ 194              		.loc 1 42 46 is_stmt 0 discriminator 1
+ 195 0108 83378900 		ld	a5,8(s2)
+ 196              		.loc 1 42 36 discriminator 1
+ 197 010c 2334F500 		sd	a5,8(a0)
+ 198 0110 6F008004 		j	.L13
+ 199              	.L12:
+  43:src/ABI/memory.c ****         else fm_head = best_fit->next;
+ 200              		.loc 1 43 14 is_stmt 1
+ 201              		.loc 1 43 32 is_stmt 0
+ 202 0114 83378900 		ld	a5,8(s2)
+ 203              		.loc 1 43 22
+ 204 0118 17070000 		sd	a5,fm_head,a4
+ 204      2330F700 
+ 205 0120 6F008003 		j	.L13
+ 206              	.L11:
+ 207              	.LBB2:
+  44:src/ABI/memory.c ****     }
+  45:src/ABI/memory.c ****     else {
+  46:src/ABI/memory.c ****         FreeMem* remainder  = (FreeMem*)((size_t)best_fit + bsize);
+ 208              		.loc 1 46 9 is_stmt 1
+ 209              		.loc 1 46 59 is_stmt 0
+ 210 0124 B3099900 		add	s3,s2,s1
+ 211              	.LVL15:
+  47:src/ABI/memory.c ****         remainder->size = diff;
+ 212              		.loc 1 47 9 is_stmt 1
+ 213              		.loc 1 47 25 is_stmt 0
+ 214 0128 23B0D900 		sd	a3,0(s3)
+  48:src/ABI/memory.c ****         if (bf_prev) bf_prev->next = remainder;
+ 215              		.loc 1 48 9 is_stmt 1
+ 216              		.loc 1 48 12 is_stmt 0
+ 217 012c 630A0504 		beqz	a0,.L14
+ 218              		.loc 1 48 22 is_stmt 1 discriminator 1
+ 219              		.loc 1 48 36 is_stmt 0 discriminator 1
+ 220 0130 23343501 		sd	s3,8(a0)
+ 221              	.L15:
+  49:src/ABI/memory.c ****         else fm_head = remainder;
+GAS LISTING /tmp/ccHe2ZmW.s 			page 6
+
+
+  50:src/ABI/memory.c ****         remainder->next = best_fit->next;
+ 222              		.loc 1 50 9 is_stmt 1
+ 223              		.loc 1 50 35 is_stmt 0
+ 224 0134 83378900 		ld	a5,8(s2)
+ 225              		.loc 1 50 25
+ 226 0138 23B4F900 		sd	a5,8(s3)
+  51:src/ABI/memory.c **** 
+  52:src/ABI/memory.c ****         try_merge(bf_prev, remainder);
+ 227              		.loc 1 52 9 is_stmt 1
+ 228 013c 93850900 		mv	a1,s3
+ 229 0140 97000000 		call	try_merge
+ 229      E7800000 
+ 230              	.LVL16:
+  53:src/ABI/memory.c ****         try_merge(remainder, remainder->next);
+ 231              		.loc 1 53 9
+ 232 0148 83B58900 		ld	a1,8(s3)
+ 233 014c 13850900 		mv	a0,s3
+ 234 0150 97000000 		call	try_merge
+ 234      E7800000 
+ 235              	.LVL17:
+ 236              	.L13:
+ 237              	.LBE2:
+  54:src/ABI/memory.c ****     }
+  55:src/ABI/memory.c ****     *(size_t*)alloc = bsize;
+ 238              		.loc 1 55 5
+ 239              		.loc 1 55 21 is_stmt 0
+ 240 0158 23309900 		sd	s1,0(s2)
+  56:src/ABI/memory.c ****     alloc = (size_t*)alloc + 1;
+ 241              		.loc 1 56 5 is_stmt 1
+ 242              		.loc 1 56 11 is_stmt 0
+ 243 015c 13098900 		addi	s2,s2,8
+ 244              	.LVL18:
+  57:src/ABI/memory.c ****     return alloc;
+ 245              		.loc 1 57 5 is_stmt 1
+ 246              	.L6:
+  58:src/ABI/memory.c **** }
+ 247              		.loc 1 58 1 is_stmt 0
+ 248 0160 13050900 		mv	a0,s2
+ 249 0164 83308102 		ld	ra,40(sp)
+ 250              		.cfi_remember_state
+ 251              		.cfi_restore 1
+ 252 0168 03340102 		ld	s0,32(sp)
+ 253              		.cfi_restore 8
+ 254              		.cfi_def_cfa 2, 48
+ 255 016c 83348101 		ld	s1,24(sp)
+ 256              		.cfi_restore 9
+ 257 0170 03390101 		ld	s2,16(sp)
+ 258              		.cfi_restore 18
+ 259 0174 83398100 		ld	s3,8(sp)
+ 260              		.cfi_restore 19
+ 261 0178 13010103 		addi	sp,sp,48
+ 262              		.cfi_def_cfa_offset 0
+ 263 017c 67800000 		jr	ra
+ 264              	.LVL19:
+ 265              	.L14:
+ 266              		.cfi_restore_state
+ 267              	.LBB3:
+GAS LISTING /tmp/ccHe2ZmW.s 			page 7
+
+
+  49:src/ABI/memory.c ****         remainder->next = best_fit->next;
+ 268              		.loc 1 49 14 is_stmt 1
+  49:src/ABI/memory.c ****         remainder->next = best_fit->next;
+ 269              		.loc 1 49 22 is_stmt 0
+ 270 0180 97070000 		sd	s3,fm_head,a5
+ 270      23B03701 
+ 271 0188 6FF0DFFA 		j	.L15
+ 272              	.LVL20:
+ 273              	.L16:
+ 274              	.LBE3:
+  21:src/ABI/memory.c ****     size_t bsize = size*MEM_BLOCK_SIZE;
+ 275              		.loc 1 21 27
+ 276 018c 13090000 		li	s2,0
+ 277 0190 6FF01FFD 		j	.L6
+ 278              		.cfi_endproc
+ 279              	.LFE2:
+ 281              		.align	2
+ 282              		.globl	sys_mem_free
+ 284              	sys_mem_free:
+ 285              	.LFB3:
+  59:src/ABI/memory.c **** 
+  60:src/ABI/memory.c **** int sys_mem_free(void* start) {
+ 286              		.loc 1 60 31 is_stmt 1
+ 287              		.cfi_startproc
+ 288              	.LVL21:
+  61:src/ABI/memory.c ****     if (!start) return -1;
+ 289              		.loc 1 61 5
+ 290              		.loc 1 61 8 is_stmt 0
+ 291 0194 6306050A 		beqz	a0,.L27
+  60:src/ABI/memory.c ****     if (!start) return -1;
+ 292              		.loc 1 60 31
+ 293 0198 130101FE 		addi	sp,sp,-32
+ 294              		.cfi_def_cfa_offset 32
+ 295 019c 233C1100 		sd	ra,24(sp)
+ 296 01a0 23388100 		sd	s0,16(sp)
+ 297 01a4 23349100 		sd	s1,8(sp)
+ 298 01a8 23302101 		sd	s2,0(sp)
+ 299              		.cfi_offset 1, -8
+ 300              		.cfi_offset 8, -16
+ 301              		.cfi_offset 9, -24
+ 302              		.cfi_offset 18, -32
+ 303 01ac 13040102 		addi	s0,sp,32
+ 304              		.cfi_def_cfa 8, 0
+ 305 01b0 93070500 		mv	a5,a0
+  62:src/ABI/memory.c ****     start = (size_t*)start - 1;
+ 306              		.loc 1 62 5 is_stmt 1
+ 307              		.loc 1 62 11 is_stmt 0
+ 308 01b4 130985FF 		addi	s2,a0,-8
+ 309              	.LVL22:
+  63:src/ABI/memory.c ****     size_t size = *(size_t*)start;
+ 310              		.loc 1 63 5 is_stmt 1
+ 311              		.loc 1 63 12 is_stmt 0
+ 312 01b8 033785FF 		ld	a4,-8(a0)
+ 313              	.LVL23:
+  64:src/ABI/memory.c **** 
+  65:src/ABI/memory.c ****     FreeMem* fm = (FreeMem*)fm_head;
+ 314              		.loc 1 65 5 is_stmt 1
+GAS LISTING /tmp/ccHe2ZmW.s 			page 8
+
+
+ 315              		.loc 1 65 14 is_stmt 0
+ 316 01bc 97040000 		ld	s1,fm_head
+ 316      83B40400 
+ 317              	.LVL24:
+  66:src/ABI/memory.c ****     FreeMem* fm_prev = 0;
+ 318              		.loc 1 66 5 is_stmt 1
+  67:src/ABI/memory.c **** 
+  68:src/ABI/memory.c ****     while (fm && (size_t)fm < (size_t)start) {
+ 319              		.loc 1 68 5
+  66:src/ABI/memory.c ****     FreeMem* fm_prev = 0;
+ 320              		.loc 1 66 14 is_stmt 0
+ 321 01c4 13050000 		li	a0,0
+ 322              	.LVL25:
+ 323              	.L22:
+ 324              		.loc 1 68 11 is_stmt 1
+ 325 01c8 638A0400 		beqz	s1,.L23
+ 326              		.loc 1 68 15 is_stmt 0 discriminator 1
+ 327 01cc 63F82401 		bgeu	s1,s2,.L23
+  69:src/ABI/memory.c ****         fm_prev = fm;
+ 328              		.loc 1 69 9 is_stmt 1
+ 329              	.LVL26:
+  70:src/ABI/memory.c ****         fm = fm->next;
+ 330              		.loc 1 70 9
+  69:src/ABI/memory.c ****         fm_prev = fm;
+ 331              		.loc 1 69 17 is_stmt 0
+ 332 01d0 13850400 		mv	a0,s1
+ 333              		.loc 1 70 12
+ 334 01d4 83B48400 		ld	s1,8(s1)
+ 335              	.LVL27:
+ 336 01d8 6FF01FFF 		j	.L22
+ 337              	.L23:
+  71:src/ABI/memory.c ****     }
+  72:src/ABI/memory.c ****     if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -
+ 338              		.loc 1 72 5 is_stmt 1
+ 339              		.loc 1 72 23 is_stmt 0
+ 340 01dc 3307E900 		add	a4,s2,a4
+ 341              	.LVL28:
+ 342              		.loc 1 72 32
+ 343 01e0 97060000 		ld	a3,HEAP_END_ADDR
+ 343      83B60600 
+ 344              		.loc 1 72 8
+ 345 01e8 63E0E606 		bgtu	a4,a3,.L28
+ 346              		.loc 1 72 54 discriminator 2
+ 347 01ec 63E2E406 		bgtu	a4,s1,.L29
+  73:src/ABI/memory.c **** 
+  74:src/ABI/memory.c ****     FreeMem* new_fm = (FreeMem*)start;
+ 348              		.loc 1 74 5 is_stmt 1
+ 349              	.LVL29:
+  75:src/ABI/memory.c ****     new_fm->size = size;
+ 350              		.loc 1 75 5
+  76:src/ABI/memory.c **** 
+  77:src/ABI/memory.c ****     if (fm_prev) fm_prev->next = new_fm;
+ 351              		.loc 1 77 5
+ 352              		.loc 1 77 8 is_stmt 0
+ 353 01f0 63020504 		beqz	a0,.L25
+ 354              		.loc 1 77 18 is_stmt 1 discriminator 1
+ 355              		.loc 1 77 32 is_stmt 0 discriminator 1
+GAS LISTING /tmp/ccHe2ZmW.s 			page 9
+
+
+ 356 01f4 23342501 		sd	s2,8(a0)
+ 357              	.LVL30:
+ 358              	.L26:
+  78:src/ABI/memory.c ****     else fm_head = new_fm;
+  79:src/ABI/memory.c ****     new_fm->next = fm;
+ 359              		.loc 1 79 5 is_stmt 1
+ 360              		.loc 1 79 18 is_stmt 0
+ 361 01f8 23B09700 		sd	s1,0(a5)
+  80:src/ABI/memory.c **** 
+  81:src/ABI/memory.c ****     try_merge(fm_prev, new_fm);
+ 362              		.loc 1 81 5 is_stmt 1
+ 363 01fc 93050900 		mv	a1,s2
+ 364 0200 97000000 		call	try_merge
+ 364      E7800000 
+ 365              	.LVL31:
+  82:src/ABI/memory.c ****     try_merge(new_fm, fm);
+ 366              		.loc 1 82 5
+ 367 0208 93850400 		mv	a1,s1
+ 368 020c 13050900 		mv	a0,s2
+ 369 0210 97000000 		call	try_merge
+ 369      E7800000 
+ 370              	.LVL32:
+  83:src/ABI/memory.c **** 
+  84:src/ABI/memory.c ****     return 0;
+ 371              		.loc 1 84 5
+ 372              		.loc 1 84 12 is_stmt 0
+ 373 0218 13050000 		li	a0,0
+ 374              	.LVL33:
+ 375              	.L21:
+  85:src/ABI/memory.c **** }...
+ 376              		.loc 1 85 1
+ 377 021c 83308101 		ld	ra,24(sp)
+ 378              		.cfi_remember_state
+ 379              		.cfi_restore 1
+ 380 0220 03340101 		ld	s0,16(sp)
+ 381              		.cfi_restore 8
+ 382              		.cfi_def_cfa 2, 32
+ 383 0224 83348100 		ld	s1,8(sp)
+ 384              		.cfi_restore 9
+ 385              	.LVL34:
+ 386 0228 03390100 		ld	s2,0(sp)
+ 387              		.cfi_restore 18
+ 388              	.LVL35:
+ 389 022c 13010102 		addi	sp,sp,32
+ 390              		.cfi_def_cfa_offset 0
+ 391 0230 67800000 		jr	ra
+ 392              	.LVL36:
+ 393              	.L25:
+ 394              		.cfi_restore_state
+  78:src/ABI/memory.c ****     else fm_head = new_fm;
+ 395              		.loc 1 78 10 is_stmt 1
+  78:src/ABI/memory.c ****     else fm_head = new_fm;
+ 396              		.loc 1 78 18 is_stmt 0
+ 397 0234 17070000 		sd	s2,fm_head,a4
+ 397      23302701 
+ 398              	.LVL37:
+ 399 023c 6FF0DFFB 		j	.L26
+GAS LISTING /tmp/ccHe2ZmW.s 			page 10
+
+
+ 400              	.LVL38:
+ 401              	.L27:
+ 402              		.cfi_def_cfa_register 2
+ 403              		.cfi_restore 1
+ 404              		.cfi_restore 8
+ 405              		.cfi_restore 9
+ 406              		.cfi_restore 18
+  61:src/ABI/memory.c ****     if (!start) return -1;
+ 407              		.loc 1 61 24
+ 408 0240 1305F0FF 		li	a0,-1
+ 409              	.LVL39:
+ 410              		.loc 1 85 1
+ 411 0244 67800000 		ret
+ 412              	.LVL40:
+ 413              	.L28:
+ 414              		.cfi_def_cfa_register 8
+ 415              		.cfi_offset 1, -8
+ 416              		.cfi_offset 8, -16
+ 417              		.cfi_offset 9, -24
+ 418              		.cfi_offset 18, -32
+  72:src/ABI/memory.c ****     if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -
+ 419              		.loc 1 72 99
+ 420 0248 1305E0FF 		li	a0,-2
+ 421              	.LVL41:
+ 422 024c 6FF01FFD 		j	.L21
+ 423              	.LVL42:
+ 424              	.L29:
+ 425 0250 1305E0FF 		li	a0,-2
+ 426              	.LVL43:
+ 427 0254 6FF09FFC 		j	.L21
+ 428              		.cfi_endproc
+ 429              	.LFE3:
+ 431              		.globl	fm_head
+ 432              		.section	.sbss,"aw",@nobits
+ 433              		.align	3
+ 436              	fm_head:
+ 437 0000 00000000 		.zero	8
+ 437      00000000 
+ 438              		.text
+ 439              	.Letext0:
+ 440              		.file 2 "src/ABI/../../h/ABI/../../lib/hw.h"
+ 441              		.file 3 "src/ABI/../../h/ABI/memory.h"
+GAS LISTING /tmp/ccHe2ZmW.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 memory.c
+     /tmp/ccHe2ZmW.s:10     .text:0000000000000000 init_fm
+     /tmp/ccHe2ZmW.s:14     .text:0000000000000000 .L0 
+     /tmp/ccHe2ZmW.s:15     .text:0000000000000000 .L0 
+     /tmp/ccHe2ZmW.s:16     .text:0000000000000004 .L0 
+     /tmp/ccHe2ZmW.s:18     .text:0000000000000008 .L0 
+     /tmp/ccHe2ZmW.s:20     .text:000000000000000c .L0 
+     /tmp/ccHe2ZmW.s:22     .text:000000000000000c .L0 
+     /tmp/ccHe2ZmW.s:23     .text:000000000000000c .L0 
+     /tmp/ccHe2ZmW.s:26     .text:0000000000000014 .L0 
+     /tmp/ccHe2ZmW.s:27     .text:0000000000000014 .L0 
+     /tmp/ccHe2ZmW.s:29     .text:000000000000001c .L0 
+     /tmp/ccHe2ZmW.s:31     .text:0000000000000020 .L0 
+     /tmp/ccHe2ZmW.s:33     .text:0000000000000024 .L0 
+     /tmp/ccHe2ZmW.s:436    .sbss:0000000000000000 fm_head
+     /tmp/ccHe2ZmW.s:34     .text:0000000000000024 .L0 
+     /tmp/ccHe2ZmW.s:36     .text:000000000000002c .L0 
+     /tmp/ccHe2ZmW.s:37     .text:0000000000000030 .L0 
+     /tmp/ccHe2ZmW.s:38     .text:0000000000000030 .L0 
+     /tmp/ccHe2ZmW.s:40     .text:0000000000000034 .L0 
+     /tmp/ccHe2ZmW.s:42     .text:0000000000000038 .L0 
+     /tmp/ccHe2ZmW.s:48     .text:0000000000000038 try_merge
+     /tmp/ccHe2ZmW.s:51     .text:0000000000000038 .L0 
+     /tmp/ccHe2ZmW.s:53     .text:0000000000000038 .L0 
+     /tmp/ccHe2ZmW.s:54     .text:000000000000003c .L0 
+     /tmp/ccHe2ZmW.s:56     .text:0000000000000040 .L0 
+     /tmp/ccHe2ZmW.s:58     .text:0000000000000044 .L0 
+     /tmp/ccHe2ZmW.s:60     .text:0000000000000044 .L0 
+     /tmp/ccHe2ZmW.s:61     .text:0000000000000044 .L0 
+     /tmp/ccHe2ZmW.s:63     .text:0000000000000048 .L0 
+     /tmp/ccHe2ZmW.s:65     .text:000000000000004c .L0 
+     /tmp/ccHe2ZmW.s:66     .text:000000000000004c .L0 
+     /tmp/ccHe2ZmW.s:68     .text:0000000000000050 .L0 
+     /tmp/ccHe2ZmW.s:70     .text:0000000000000054 .L0 
+     /tmp/ccHe2ZmW.s:72     .text:0000000000000058 .L0 
+     /tmp/ccHe2ZmW.s:73     .text:0000000000000058 .L0 
+     /tmp/ccHe2ZmW.s:75     .text:000000000000005c .L0 
+     /tmp/ccHe2ZmW.s:77     .text:0000000000000060 .L0 
+     /tmp/ccHe2ZmW.s:78     .text:0000000000000060 .L0 
+     /tmp/ccHe2ZmW.s:80     .text:0000000000000064 .L0 
+     /tmp/ccHe2ZmW.s:84     .text:000000000000006c .L0 
+     /tmp/ccHe2ZmW.s:85     .text:0000000000000070 .L0 
+     /tmp/ccHe2ZmW.s:86     .text:0000000000000070 .L0 
+     /tmp/ccHe2ZmW.s:88     .text:0000000000000074 .L0 
+     /tmp/ccHe2ZmW.s:90     .text:0000000000000078 .L0 
+     /tmp/ccHe2ZmW.s:96     .text:0000000000000078 sys_mem_alloc
+     /tmp/ccHe2ZmW.s:99     .text:0000000000000078 .L0 
+     /tmp/ccHe2ZmW.s:101    .text:0000000000000078 .L0 
+     /tmp/ccHe2ZmW.s:102    .text:000000000000007c .L0 
+     /tmp/ccHe2ZmW.s:108    .text:0000000000000090 .L0 
+     /tmp/ccHe2ZmW.s:109    .text:0000000000000090 .L0 
+     /tmp/ccHe2ZmW.s:110    .text:0000000000000090 .L0 
+     /tmp/ccHe2ZmW.s:111    .text:0000000000000090 .L0 
+     /tmp/ccHe2ZmW.s:112    .text:0000000000000090 .L0 
+     /tmp/ccHe2ZmW.s:114    .text:0000000000000094 .L0 
+     /tmp/ccHe2ZmW.s:116    .text:0000000000000094 .L0 
+GAS LISTING /tmp/ccHe2ZmW.s 			page 12
+
+
+     /tmp/ccHe2ZmW.s:117    .text:0000000000000094 .L0 
+     /tmp/ccHe2ZmW.s:119    .text:0000000000000098 .L0 
+     /tmp/ccHe2ZmW.s:120    .text:0000000000000098 .L0 
+     /tmp/ccHe2ZmW.s:123    .text:000000000000009c .L0 
+     /tmp/ccHe2ZmW.s:124    .text:000000000000009c .L0 
+     /tmp/ccHe2ZmW.s:127    .text:00000000000000a4 .L0 
+     /tmp/ccHe2ZmW.s:128    .text:00000000000000a4 .L0 
+     /tmp/ccHe2ZmW.s:129    .text:00000000000000a4 .L0 
+     /tmp/ccHe2ZmW.s:133    .text:00000000000000b8 .L0 
+     /tmp/ccHe2ZmW.s:136    .text:00000000000000bc .L0 
+     /tmp/ccHe2ZmW.s:137    .text:00000000000000bc .L0 
+     /tmp/ccHe2ZmW.s:138    .text:00000000000000bc .L0 
+     /tmp/ccHe2ZmW.s:139    .text:00000000000000bc .L0 
+     /tmp/ccHe2ZmW.s:142    .text:00000000000000c0 .L0 
+     /tmp/ccHe2ZmW.s:144    .text:00000000000000c4 .L0 
+     /tmp/ccHe2ZmW.s:146    .text:00000000000000c8 .L0 
+     /tmp/ccHe2ZmW.s:150    .text:00000000000000cc .L0 
+     /tmp/ccHe2ZmW.s:151    .text:00000000000000cc .L0 
+     /tmp/ccHe2ZmW.s:152    .text:00000000000000cc .L0 
+     /tmp/ccHe2ZmW.s:154    .text:00000000000000d0 .L0 
+     /tmp/ccHe2ZmW.s:158    .text:00000000000000d4 .L0 
+     /tmp/ccHe2ZmW.s:160    .text:00000000000000d8 .L0 
+     /tmp/ccHe2ZmW.s:161    .text:00000000000000d8 .L0 
+     /tmp/ccHe2ZmW.s:163    .text:00000000000000dc .L0 
+     /tmp/ccHe2ZmW.s:165    .text:00000000000000e0 .L0 
+     /tmp/ccHe2ZmW.s:167    .text:00000000000000e4 .L0 
+     /tmp/ccHe2ZmW.s:169    .text:00000000000000e8 .L0 
+     /tmp/ccHe2ZmW.s:172    .text:00000000000000ec .L0 
+     /tmp/ccHe2ZmW.s:175    .text:00000000000000f0 .L0 
+     /tmp/ccHe2ZmW.s:181    .text:00000000000000f8 .L0 
+     /tmp/ccHe2ZmW.s:182    .text:00000000000000f8 .L0 
+     /tmp/ccHe2ZmW.s:185    .text:00000000000000fc .L0 
+     /tmp/ccHe2ZmW.s:186    .text:00000000000000fc .L0 
+     /tmp/ccHe2ZmW.s:187    .text:00000000000000fc .L0 
+     /tmp/ccHe2ZmW.s:191    .text:0000000000000104 .L0 
+     /tmp/ccHe2ZmW.s:192    .text:0000000000000104 .L0 
+     /tmp/ccHe2ZmW.s:194    .text:0000000000000108 .L0 
+     /tmp/ccHe2ZmW.s:195    .text:0000000000000108 .L0 
+     /tmp/ccHe2ZmW.s:197    .text:000000000000010c .L0 
+     /tmp/ccHe2ZmW.s:201    .text:0000000000000114 .L0 
+     /tmp/ccHe2ZmW.s:202    .text:0000000000000114 .L0 
+     /tmp/ccHe2ZmW.s:204    .text:0000000000000118 .L0 
+     /tmp/ccHe2ZmW.s:209    .text:0000000000000124 .L0 
+     /tmp/ccHe2ZmW.s:210    .text:0000000000000124 .L0 
+     /tmp/ccHe2ZmW.s:213    .text:0000000000000128 .L0 
+     /tmp/ccHe2ZmW.s:214    .text:0000000000000128 .L0 
+     /tmp/ccHe2ZmW.s:216    .text:000000000000012c .L0 
+     /tmp/ccHe2ZmW.s:217    .text:000000000000012c .L0 
+     /tmp/ccHe2ZmW.s:219    .text:0000000000000130 .L0 
+     /tmp/ccHe2ZmW.s:220    .text:0000000000000130 .L0 
+     /tmp/ccHe2ZmW.s:223    .text:0000000000000134 .L0 
+     /tmp/ccHe2ZmW.s:224    .text:0000000000000134 .L0 
+     /tmp/ccHe2ZmW.s:226    .text:0000000000000138 .L0 
+     /tmp/ccHe2ZmW.s:228    .text:000000000000013c .L0 
+     /tmp/ccHe2ZmW.s:232    .text:0000000000000148 .L0 
+     /tmp/ccHe2ZmW.s:239    .text:0000000000000158 .L0 
+     /tmp/ccHe2ZmW.s:240    .text:0000000000000158 .L0 
+GAS LISTING /tmp/ccHe2ZmW.s 			page 13
+
+
+     /tmp/ccHe2ZmW.s:242    .text:000000000000015c .L0 
+     /tmp/ccHe2ZmW.s:243    .text:000000000000015c .L0 
+     /tmp/ccHe2ZmW.s:247    .text:0000000000000160 .L0 
+     /tmp/ccHe2ZmW.s:248    .text:0000000000000160 .L0 
+     /tmp/ccHe2ZmW.s:250    .text:0000000000000168 .L0 
+     /tmp/ccHe2ZmW.s:251    .text:0000000000000168 .L0 
+     /tmp/ccHe2ZmW.s:253    .text:000000000000016c .L0 
+     /tmp/ccHe2ZmW.s:254    .text:000000000000016c .L0 
+     /tmp/ccHe2ZmW.s:256    .text:0000000000000170 .L0 
+     /tmp/ccHe2ZmW.s:258    .text:0000000000000174 .L0 
+     /tmp/ccHe2ZmW.s:260    .text:0000000000000178 .L0 
+     /tmp/ccHe2ZmW.s:262    .text:000000000000017c .L0 
+     /tmp/ccHe2ZmW.s:266    .text:0000000000000180 .L0 
+     /tmp/ccHe2ZmW.s:269    .text:0000000000000180 .L0 
+     /tmp/ccHe2ZmW.s:270    .text:0000000000000180 .L0 
+     /tmp/ccHe2ZmW.s:276    .text:000000000000018c .L0 
+     /tmp/ccHe2ZmW.s:278    .text:0000000000000194 .L0 
+     /tmp/ccHe2ZmW.s:284    .text:0000000000000194 sys_mem_free
+     /tmp/ccHe2ZmW.s:287    .text:0000000000000194 .L0 
+     /tmp/ccHe2ZmW.s:289    .text:0000000000000194 .L0 
+     /tmp/ccHe2ZmW.s:290    .text:0000000000000194 .L0 
+     /tmp/ccHe2ZmW.s:291    .text:0000000000000194 .L0 
+     /tmp/ccHe2ZmW.s:293    .text:0000000000000198 .L0 
+     /tmp/ccHe2ZmW.s:294    .text:000000000000019c .L0 
+     /tmp/ccHe2ZmW.s:299    .text:00000000000001ac .L0 
+     /tmp/ccHe2ZmW.s:300    .text:00000000000001ac .L0 
+     /tmp/ccHe2ZmW.s:301    .text:00000000000001ac .L0 
+     /tmp/ccHe2ZmW.s:302    .text:00000000000001ac .L0 
+     /tmp/ccHe2ZmW.s:304    .text:00000000000001b0 .L0 
+     /tmp/ccHe2ZmW.s:307    .text:00000000000001b4 .L0 
+     /tmp/ccHe2ZmW.s:308    .text:00000000000001b4 .L0 
+     /tmp/ccHe2ZmW.s:311    .text:00000000000001b8 .L0 
+     /tmp/ccHe2ZmW.s:312    .text:00000000000001b8 .L0 
+     /tmp/ccHe2ZmW.s:315    .text:00000000000001bc .L0 
+     /tmp/ccHe2ZmW.s:316    .text:00000000000001bc .L0 
+     /tmp/ccHe2ZmW.s:319    .text:00000000000001c4 .L0 
+     /tmp/ccHe2ZmW.s:320    .text:00000000000001c4 .L0 
+     /tmp/ccHe2ZmW.s:321    .text:00000000000001c4 .L0 
+     /tmp/ccHe2ZmW.s:325    .text:00000000000001c8 .L0 
+     /tmp/ccHe2ZmW.s:327    .text:00000000000001cc .L0 
+     /tmp/ccHe2ZmW.s:330    .text:00000000000001d0 .L0 
+     /tmp/ccHe2ZmW.s:331    .text:00000000000001d0 .L0 
+     /tmp/ccHe2ZmW.s:332    .text:00000000000001d0 .L0 
+     /tmp/ccHe2ZmW.s:334    .text:00000000000001d4 .L0 
+     /tmp/ccHe2ZmW.s:339    .text:00000000000001dc .L0 
+     /tmp/ccHe2ZmW.s:340    .text:00000000000001dc .L0 
+     /tmp/ccHe2ZmW.s:343    .text:00000000000001e0 .L0 
+     /tmp/ccHe2ZmW.s:345    .text:00000000000001e8 .L0 
+     /tmp/ccHe2ZmW.s:347    .text:00000000000001ec .L0 
+     /tmp/ccHe2ZmW.s:350    .text:00000000000001f0 .L0 
+     /tmp/ccHe2ZmW.s:351    .text:00000000000001f0 .L0 
+     /tmp/ccHe2ZmW.s:352    .text:00000000000001f0 .L0 
+     /tmp/ccHe2ZmW.s:353    .text:00000000000001f0 .L0 
+     /tmp/ccHe2ZmW.s:355    .text:00000000000001f4 .L0 
+     /tmp/ccHe2ZmW.s:356    .text:00000000000001f4 .L0 
+     /tmp/ccHe2ZmW.s:360    .text:00000000000001f8 .L0 
+     /tmp/ccHe2ZmW.s:361    .text:00000000000001f8 .L0 
+GAS LISTING /tmp/ccHe2ZmW.s 			page 14
+
+
+     /tmp/ccHe2ZmW.s:363    .text:00000000000001fc .L0 
+     /tmp/ccHe2ZmW.s:367    .text:0000000000000208 .L0 
+     /tmp/ccHe2ZmW.s:372    .text:0000000000000218 .L0 
+     /tmp/ccHe2ZmW.s:373    .text:0000000000000218 .L0 
+     /tmp/ccHe2ZmW.s:377    .text:000000000000021c .L0 
+     /tmp/ccHe2ZmW.s:378    .text:0000000000000220 .L0 
+     /tmp/ccHe2ZmW.s:379    .text:0000000000000220 .L0 
+     /tmp/ccHe2ZmW.s:381    .text:0000000000000224 .L0 
+     /tmp/ccHe2ZmW.s:382    .text:0000000000000224 .L0 
+     /tmp/ccHe2ZmW.s:384    .text:0000000000000228 .L0 
+     /tmp/ccHe2ZmW.s:387    .text:000000000000022c .L0 
+     /tmp/ccHe2ZmW.s:390    .text:0000000000000230 .L0 
+     /tmp/ccHe2ZmW.s:394    .text:0000000000000234 .L0 
+     /tmp/ccHe2ZmW.s:396    .text:0000000000000234 .L0 
+     /tmp/ccHe2ZmW.s:397    .text:0000000000000234 .L0 
+     /tmp/ccHe2ZmW.s:402    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:403    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:404    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:405    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:406    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:408    .text:0000000000000240 .L0 
+     /tmp/ccHe2ZmW.s:411    .text:0000000000000244 .L0 
+     /tmp/ccHe2ZmW.s:414    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:415    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:416    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:417    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:418    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:420    .text:0000000000000248 .L0 
+     /tmp/ccHe2ZmW.s:428    .text:0000000000000258 .L0 
+     /tmp/ccHe2ZmW.s:442    .text:0000000000000258 .L0 
+                     .debug_frame:0000000000000000 .L0 
+     /tmp/ccHe2ZmW.s:23     .text:000000000000000c .L0 
+     /tmp/ccHe2ZmW.s:27     .text:0000000000000014 .L0 
+     /tmp/ccHe2ZmW.s:34     .text:0000000000000024 .L0 
+     /tmp/ccHe2ZmW.s:124    .text:000000000000009c .L0 
+     /tmp/ccHe2ZmW.s:129    .text:00000000000000a4 .L0 
+     /tmp/ccHe2ZmW.s:130    .text:00000000000000ac .L0 
+     /tmp/ccHe2ZmW.s:204    .text:0000000000000118 .L0 
+     /tmp/ccHe2ZmW.s:270    .text:0000000000000180 .L0 
+     /tmp/ccHe2ZmW.s:316    .text:00000000000001bc .L0 
+     /tmp/ccHe2ZmW.s:343    .text:00000000000001e0 .L0 
+     /tmp/ccHe2ZmW.s:397    .text:0000000000000234 .L0 
+     /tmp/ccHe2ZmW.s:82     .text:000000000000006c .L3
+     /tmp/ccHe2ZmW.s:273    .text:000000000000018c .L16
+     /tmp/ccHe2ZmW.s:156    .text:00000000000000d4 .L8
+     /tmp/ccHe2ZmW.s:179    .text:00000000000000f8 .L19
+     /tmp/ccHe2ZmW.s:148    .text:00000000000000cc .L9
+     /tmp/ccHe2ZmW.s:246    .text:0000000000000160 .L6
+     /tmp/ccHe2ZmW.s:206    .text:0000000000000124 .L11
+     /tmp/ccHe2ZmW.s:199    .text:0000000000000114 .L12
+     /tmp/ccHe2ZmW.s:236    .text:0000000000000158 .L13
+     /tmp/ccHe2ZmW.s:265    .text:0000000000000180 .L14
+     /tmp/ccHe2ZmW.s:221    .text:0000000000000134 .L15
+     /tmp/ccHe2ZmW.s:401    .text:0000000000000240 .L27
+     /tmp/ccHe2ZmW.s:337    .text:00000000000001dc .L23
+     /tmp/ccHe2ZmW.s:323    .text:00000000000001c8 .L22
+     /tmp/ccHe2ZmW.s:413    .text:0000000000000248 .L28
+GAS LISTING /tmp/ccHe2ZmW.s 			page 15
+
+
+     /tmp/ccHe2ZmW.s:424    .text:0000000000000250 .L29
+     /tmp/ccHe2ZmW.s:393    .text:0000000000000234 .L25
+     /tmp/ccHe2ZmW.s:358    .text:00000000000001f8 .L26
+     /tmp/ccHe2ZmW.s:375    .text:000000000000021c .L21
+     /tmp/ccHe2ZmW.s:838    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccHe2ZmW.s:1561   .debug_str:00000000000000ea .LASF32
+     /tmp/ccHe2ZmW.s:1591   .debug_str:0000000000000245 .LASF33
+     /tmp/ccHe2ZmW.s:1573   .debug_str:00000000000001d1 .LASF34
+     /tmp/ccHe2ZmW.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccHe2ZmW.s:439    .text:0000000000000258 .Letext0
+     /tmp/ccHe2ZmW.s:1519   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccHe2ZmW.s:1563   .debug_str:0000000000000188 .LASF0
+     /tmp/ccHe2ZmW.s:1553   .debug_str:00000000000000be .LASF1
+     /tmp/ccHe2ZmW.s:1543   .debug_str:0000000000000086 .LASF2
+     /tmp/ccHe2ZmW.s:1531   .debug_str:0000000000000037 .LASF4
+     /tmp/ccHe2ZmW.s:1551   .debug_str:00000000000000ac .LASF3
+     /tmp/ccHe2ZmW.s:1523   .debug_str:0000000000000013 .LASF5
+     /tmp/ccHe2ZmW.s:1521   .debug_str:0000000000000000 .LASF6
+     /tmp/ccHe2ZmW.s:1539   .debug_str:0000000000000064 .LASF7
+     /tmp/ccHe2ZmW.s:1567   .debug_str:000000000000019b .LASF8
+     /tmp/ccHe2ZmW.s:1529   .debug_str:0000000000000029 .LASF9
+     /tmp/ccHe2ZmW.s:1595   .debug_str:000000000000025b .LASF10
+     /tmp/ccHe2ZmW.s:1541   .debug_str:0000000000000077 .LASF11
+     /tmp/ccHe2ZmW.s:1585   .debug_str:0000000000000220 .LASF12
+     /tmp/ccHe2ZmW.s:1571   .debug_str:00000000000001c1 .LASF13
+     /tmp/ccHe2ZmW.s:1555   .debug_str:00000000000000d1 .LASF14
+     /tmp/ccHe2ZmW.s:1535   .debug_str:0000000000000046 .LASF15
+     /tmp/ccHe2ZmW.s:1569   .debug_str:00000000000001ab .LASF16
+     /tmp/ccHe2ZmW.s:1537   .debug_str:000000000000005c .LASF35
+     /tmp/ccHe2ZmW.s:1593   .debug_str:0000000000000256 .LASF17
+     /tmp/ccHe2ZmW.s:1525   .debug_str:000000000000001a .LASF18
+     /tmp/ccHe2ZmW.s:1545   .debug_str:0000000000000094 .LASF19
+     /tmp/ccHe2ZmW.s:1589   .debug_str:000000000000023d .LASF20
+     /tmp/ccHe2ZmW.s:1587   .debug_str:0000000000000230 .LASF23
+     /tmp/ccHe2ZmW.s:285    .text:0000000000000194 .LFB3
+     /tmp/ccHe2ZmW.s:429    .text:0000000000000258 .LFE3
+     /tmp/ccHe2ZmW.s:1565   .debug_str:0000000000000195 .LASF25
+     /tmp/ccHe2ZmW.s:1228   .debug_loc:0000000000000000 .LLST9
+     /tmp/ccHe2ZmW.s:1267   .debug_loc:000000000000009d .LLST10
+     /tmp/ccHe2ZmW.s:1289   .debug_loc:00000000000000fc .LLST11
+     /tmp/ccHe2ZmW.s:1533   .debug_str:000000000000003e .LASF21
+     /tmp/ccHe2ZmW.s:1313   .debug_loc:000000000000016c .LLST12
+     /tmp/ccHe2ZmW.s:1549   .debug_str:00000000000000a5 .LASF22
+     /tmp/ccHe2ZmW.s:1345   .debug_loc:0000000000000202 .LLST13
+     /tmp/ccHe2ZmW.s:365    .text:0000000000000208 .LVL31
+     /tmp/ccHe2ZmW.s:370    .text:0000000000000218 .LVL32
+     /tmp/ccHe2ZmW.s:1575   .debug_str:00000000000001f4 .LASF24
+     /tmp/ccHe2ZmW.s:97     .text:0000000000000078 .LFB2
+     /tmp/ccHe2ZmW.s:279    .text:0000000000000194 .LFE2
+     /tmp/ccHe2ZmW.s:1356   .debug_loc:0000000000000238 .LLST0
+     /tmp/ccHe2ZmW.s:1579   .debug_str:000000000000020a .LASF26
+     /tmp/ccHe2ZmW.s:1374   .debug_loc:0000000000000284 .LLST1
+     /tmp/ccHe2ZmW.s:1385   .debug_loc:00000000000002ba .LLST2
+     /tmp/ccHe2ZmW.s:1401   .debug_loc:0000000000000304 .LLST3
+     /tmp/ccHe2ZmW.s:1557   .debug_str:00000000000000dd .LASF27
+     /tmp/ccHe2ZmW.s:1421   .debug_loc:0000000000000361 .LLST4
+     /tmp/ccHe2ZmW.s:1547   .debug_str:000000000000009c .LASF28
+GAS LISTING /tmp/ccHe2ZmW.s 			page 16
+
+
+     /tmp/ccHe2ZmW.s:1436   .debug_loc:00000000000003aa .LLST5
+     /tmp/ccHe2ZmW.s:1577   .debug_str:0000000000000202 .LASF29
+     /tmp/ccHe2ZmW.s:1456   .debug_loc:0000000000000407 .LLST6
+     /tmp/ccHe2ZmW.s:1581   .debug_str:0000000000000210 .LASF30
+     /tmp/ccHe2ZmW.s:1476   .debug_loc:0000000000000464 .LLST7
+     /tmp/ccHe2ZmW.s:1511   .debug_ranges:0000000000000000 .Ldebug_ranges0
+     /tmp/ccHe2ZmW.s:1583   .debug_str:0000000000000216 .LASF31
+     /tmp/ccHe2ZmW.s:1487   .debug_loc:000000000000049a .LLST8
+     /tmp/ccHe2ZmW.s:230    .text:0000000000000148 .LVL16
+     /tmp/ccHe2ZmW.s:235    .text:0000000000000158 .LVL17
+     /tmp/ccHe2ZmW.s:1527   .debug_str:000000000000001f .LASF36
+     /tmp/ccHe2ZmW.s:49     .text:0000000000000038 .LFB1
+     /tmp/ccHe2ZmW.s:91     .text:0000000000000078 .LFE1
+     /tmp/ccHe2ZmW.s:1559   .debug_str:00000000000000e2 .LASF37
+     /tmp/ccHe2ZmW.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccHe2ZmW.s:43     .text:0000000000000038 .LFE0
+     /tmp/ccHe2ZmW.s:288    .text:0000000000000194 .LVL21
+     /tmp/ccHe2ZmW.s:309    .text:00000000000001b8 .LVL22
+     /tmp/ccHe2ZmW.s:388    .text:000000000000022c .LVL35
+     /tmp/ccHe2ZmW.s:392    .text:0000000000000234 .LVL36
+     /tmp/ccHe2ZmW.s:400    .text:0000000000000240 .LVL38
+     /tmp/ccHe2ZmW.s:409    .text:0000000000000244 .LVL39
+     /tmp/ccHe2ZmW.s:412    .text:0000000000000248 .LVL40
+     /tmp/ccHe2ZmW.s:313    .text:00000000000001bc .LVL23
+     /tmp/ccHe2ZmW.s:341    .text:00000000000001e0 .LVL28
+     /tmp/ccHe2ZmW.s:357    .text:00000000000001f8 .LVL30
+     /tmp/ccHe2ZmW.s:398    .text:000000000000023c .LVL37
+     /tmp/ccHe2ZmW.s:317    .text:00000000000001c4 .LVL24
+     /tmp/ccHe2ZmW.s:329    .text:00000000000001d0 .LVL26
+     /tmp/ccHe2ZmW.s:335    .text:00000000000001d8 .LVL27
+     /tmp/ccHe2ZmW.s:385    .text:0000000000000228 .LVL34
+     /tmp/ccHe2ZmW.s:322    .text:00000000000001c8 .LVL25
+     /tmp/ccHe2ZmW.s:421    .text:000000000000024c .LVL41
+     /tmp/ccHe2ZmW.s:423    .text:0000000000000250 .LVL42
+     /tmp/ccHe2ZmW.s:426    .text:0000000000000254 .LVL43
+     /tmp/ccHe2ZmW.s:349    .text:00000000000001f0 .LVL29
+     /tmp/ccHe2ZmW.s:374    .text:000000000000021c .LVL33
+     /tmp/ccHe2ZmW.s:100    .text:0000000000000078 .LVL2
+     /tmp/ccHe2ZmW.s:140    .text:00000000000000c0 .LVL6
+     /tmp/ccHe2ZmW.s:272    .text:000000000000018c .LVL20
+     /tmp/ccHe2ZmW.s:121    .text:000000000000009c .LVL3
+     /tmp/ccHe2ZmW.s:244    .text:0000000000000160 .LVL18
+     /tmp/ccHe2ZmW.s:264    .text:0000000000000180 .LVL19
+     /tmp/ccHe2ZmW.s:125    .text:00000000000000a4 .LVL4
+     /tmp/ccHe2ZmW.s:147    .text:00000000000000cc .LVL7
+     /tmp/ccHe2ZmW.s:155    .text:00000000000000d4 .LVL8
+     /tmp/ccHe2ZmW.s:188    .text:0000000000000100 .LVL14
+     /tmp/ccHe2ZmW.s:134    .text:00000000000000bc .LVL5
+     /tmp/ccHe2ZmW.s:176    .text:00000000000000f4 .LVL11
+     /tmp/ccHe2ZmW.s:178    .text:00000000000000f8 .LVL12
+     /tmp/ccHe2ZmW.s:173    .text:00000000000000f0 .LVL10
+     /tmp/ccHe2ZmW.s:170    .text:00000000000000ec .LVL9
+     /tmp/ccHe2ZmW.s:184    .text:00000000000000fc .LVL13
+     /tmp/ccHe2ZmW.s:211    .text:0000000000000128 .LVL15
+     /tmp/ccHe2ZmW.s:443    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccHe2ZmW.s:207    .text:0000000000000124 .LBB2
+     /tmp/ccHe2ZmW.s:237    .text:0000000000000158 .LBE2
+GAS LISTING /tmp/ccHe2ZmW.s 			page 17
+
+
+     /tmp/ccHe2ZmW.s:267    .text:0000000000000180 .LBB3
+     /tmp/ccHe2ZmW.s:274    .text:000000000000018c .LBE3
+
+UNDEFINED SYMBOLS
+HEAP_START_ADDR
+HEAP_END_ADDR

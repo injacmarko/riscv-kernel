@@ -1,4 +1,4 @@
-#include "../h/syscall_kernel.h"
+#include "../h/ABI/memory.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
 
@@ -15,14 +15,17 @@ struct trap_frame {
 };
 
 void trap_dispatch(struct trap_frame* tf) {
-    if (tf->scause >> 64 == 0) {
+    if (tf->scause >> 63 == 0) {
         uint64 cause = tf->scause & 0x7FFFFFFF;
         switch (cause) {
             case 9:
             case 8:
                 switch (tf->a0) {
-                case 0x1:
+                    case 0x1:
                         tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+                        break;
+                    case 0x2:
+                        tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
                         break;
                 }
                 uint64 sepc;

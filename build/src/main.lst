@@ -1,4 +1,4 @@
-GAS LISTING /tmp/ccS7edGY.s 			page 1
+GAS LISTING /tmp/ccWaRZm2.s 			page 1
 
 
    1              		.file	"main.c"
@@ -8,14 +8,17 @@ GAS LISTING /tmp/ccS7edGY.s 			page 1
    5              	.Ltext0:
    6              		.cfi_sections	.debug_frame
    7              		.align	2
-   8              		.globl	userMain
-  10              	userMain:
+   8              		.globl	main
+  10              	main:
   11              	.LFB0:
-  12              		.file 1 "src/userMain.c"
-   1:src/userMain.c **** #include "../lib/console.h"
-   2:src/userMain.c **** 
-   3:src/userMain.c **** void userMain() {
-  13              		.loc 1 3 17
+  12              		.file 1 "src/main.c"
+   1:src/main.c    **** #include "../h/syscall_c.h"
+   2:src/main.c    **** #include "../lib/hw.h"
+   3:src/main.c    **** #include "../lib/console.h"
+   4:src/main.c    **** #include "../h/ABI/memory.h"
+   5:src/main.c    **** 
+   6:src/main.c    **** void main() {
+  13              		.loc 1 6 13
   14              		.cfi_startproc
   15 0000 130101FF 		addi	sp,sp,-16
   16              		.cfi_def_cfa_offset 16
@@ -25,232 +28,272 @@ GAS LISTING /tmp/ccS7edGY.s 			page 1
   20              		.cfi_offset 8, -16
   21 000c 13040101 		addi	s0,sp,16
   22              		.cfi_def_cfa 8, 0
-   4:src/userMain.c ****     __putc('h');
-  23              		.loc 1 4 5
-  24 0010 13058006 		li	a0,104
-  25 0014 97000000 		call	__putc
-  25      E7800000 
-  26              	.LVL0:
-   5:src/userMain.c ****     __putc('i');
-  27              		.loc 1 5 5
-  28 001c 13059006 		li	a0,105
-  29 0020 97000000 		call	__putc
-  29      E7800000 
-  30              	.LVL1:
-   6:src/userMain.c ****     __putc('\n');
-  31              		.loc 1 6 5
-  32 0028 1305A000 		li	a0,10
-  33 002c 97000000 		call	__putc
-  33      E7800000 
-  34              	.LVL2:
-   7:src/userMain.c **** }...
-  35              		.loc 1 7 1 is_stmt 0
-  36 0034 83308100 		ld	ra,8(sp)
-  37              		.cfi_restore 1
-  38 0038 03340100 		ld	s0,0(sp)
-  39              		.cfi_restore 8
-  40              		.cfi_def_cfa 2, 16
-  41 003c 13010101 		addi	sp,sp,16
-  42              		.cfi_def_cfa_offset 0
-  43 0040 67800000 		jr	ra
-  44              		.cfi_endproc
-  45              	.LFE0:
-  47              		.align	2
-  48              		.globl	main
-  50              	main:
-GAS LISTING /tmp/ccS7edGY.s 			page 2
-
-
-  51              	.LFB1:
-  52              		.file 2 "src/main.c"
-   1:src/main.c    **** #include "../lib/hw.h"
-   2:src/main.c    **** #include "../lib/console.h"
-   3:src/main.c    **** #include "../h/ABI/memory.h"
-   4:src/main.c    **** #include "userMain.c"
-   5:src/main.c    **** 
-   6:src/main.c    **** void main() {
-  53              		.loc 2 6 13 is_stmt 1
-  54              		.cfi_startproc
-  55 0044 130101FF 		addi	sp,sp,-16
-  56              		.cfi_def_cfa_offset 16
-  57 0048 23341100 		sd	ra,8(sp)
-  58 004c 23308100 		sd	s0,0(sp)
-  59              		.cfi_offset 1, -8
-  60              		.cfi_offset 8, -16
-  61 0050 13040101 		addi	s0,sp,16
-  62              		.cfi_def_cfa 8, 0
    7:src/main.c    ****     init_fm();
-  63              		.loc 2 7 5
-  64 0054 97000000 		call	init_fm
-  64      E7800000 
-  65              	.LVL3:
+  23              		.loc 1 7 5
+  24 0010 97000000 		call	init_fm
+  24      E7800000 
+  25              	.LVL0:
    8:src/main.c    **** 
-   9:src/main.c    ****     asm volatile("la t0, trap_handler");
-  66              		.loc 2 9 5
-  67              	#APP
-  68              	# 9 "src/main.c" 1
-  10              	    asm volatile("csrw stvec, t0");
-  69              		la t0, trap_handler
-  70              	# 0 "" 2
-  71              		.loc 2 10 5
-  72              	# 10 "src/main.c" 1
-  11              	    asm volatile("la t0, userMain");
-  73              		csrw stvec, t0
-  74              	# 0 "" 2
-  75              		.loc 2 11 5
-  76              	# 11 "src/main.c" 1
-  12              	    asm volatile("csrw sepc, t0");
-  77              		la t0, userMain
-  78              	# 0 "" 2
-  79              		.loc 2 12 5
-  80              	# 12 "src/main.c" 1
-  13              	    uint64 sstatus;
-  81              		csrw sepc, t0
+   9:src/main.c    ****     // ucitavanje prekidne rutine u stvec
+  10:src/main.c    ****     asm volatile("la t0, trap_handler");
+  26              		.loc 1 10 5
+  27              	#APP
+  28              	# 10 "src/main.c" 1
+  11              	    asm volatile("csrw stvec, t0");
+  29              		la t0, trap_handler
+  30              	# 0 "" 2
+  31              		.loc 1 11 5
+  32              	# 11 "src/main.c" 1
+  12              	
+  13:src/main.c    ****     // prelazenje u korisnicki rezim
+  14:src/main.c    ****     void* stack = mem_alloc(DEFAULT_STACK_SIZE);
+  33              		csrw stvec, t0
+  34              	# 0 "" 2
+  35              		.loc 1 14 5
+  36              		.loc 1 14 19 is_stmt 0
+  37              	#NO_APP
+  38 0024 37150000 		li	a0,4096
+  39 0028 97000000 		call	mem_alloc
+  39      E7800000 
+  40              	.LVL1:
+  15:src/main.c    ****     stack = (char*)stack + DEFAULT_STACK_SIZE;
+  41              		.loc 1 15 5 is_stmt 1
+GAS LISTING /tmp/ccWaRZm2.s 			page 2
+
+
+  42              		.loc 1 15 11 is_stmt 0
+  43 0030 B7170000 		li	a5,4096
+  44 0034 3305F500 		add	a0,a0,a5
+  45              	.LVL2:
+  16:src/main.c    ****     stack = (void*)(((uint64)stack/16) * 16);
+  46              		.loc 1 16 5 is_stmt 1
+  47              		.loc 1 16 40 is_stmt 0
+  48 0038 137505FF 		andi	a0,a0,-16
+  49              	.LVL3:
+  17:src/main.c    ****     asm volatile("mv sp, %0" : : "r"(stack));
+  50              		.loc 1 17 5 is_stmt 1
+  51              	#APP
+  52              	# 17 "src/main.c" 1
+  18              	
+  19:src/main.c    ****     asm volatile("la t0, userMain");
+  53              		mv sp, a0
+  54              	# 0 "" 2
+  55              		.loc 1 19 5
+  56              	# 19 "src/main.c" 1
+  20              	    asm volatile("csrw sepc, t0");
+  57              		la t0, userMain
+  58              	# 0 "" 2
+  59              		.loc 1 20 5
+  60              	# 20 "src/main.c" 1
+  21              	    uint64 sstatus;
+  61              		csrw sepc, t0
+  62              	# 0 "" 2
+  63              		.loc 1 21 5
+  22:src/main.c    ****     asm volatile("csrr %0, sstatus" : "=r"(sstatus));
+  64              		.loc 1 22 5
+  65              	# 22 "src/main.c" 1
+  23              	    sstatus &= ~(1 << 8);
+  66              		csrr a5, sstatus
+  67              	# 0 "" 2
+  68              	.LVL4:
+  69              		.loc 1 23 5
+  70              		.loc 1 23 13 is_stmt 0
+  71              	#NO_APP
+  72 0050 93F7F7EF 		andi	a5,a5,-257
+  73              	.LVL5:
+  24:src/main.c    ****     //sstatus |= 1 << 8;
+  25:src/main.c    ****     sstatus |= 1 << 5;
+  74              		.loc 1 25 5 is_stmt 1
+  75              		.loc 1 25 13 is_stmt 0
+  76 0054 93E70702 		ori	a5,a5,32
+  77              	.LVL6:
+  26:src/main.c    ****     //sstatus &= ~(1 << 5);
+  27:src/main.c    ****     asm volatile("csrw sstatus, %0" : : "r"(sstatus));
+  78              		.loc 1 27 5 is_stmt 1
+  79              	#APP
+  80              	# 27 "src/main.c" 1
+  28              	    //asm volatile("auipc ra, 0x0");
+  29:src/main.c    ****     //asm volatile("addi ra, ra, 12");
+  30:src/main.c    ****     //asm volatile("csrw sie, zero");
+  31:src/main.c    ****     asm volatile("sret");
+  81              		csrw sstatus, a5
   82              	# 0 "" 2
-  83              		.loc 2 13 5
-  14:src/main.c    ****     asm volatile("csrr %0, sstatus" : "=r"(sstatus));
-  84              		.loc 2 14 5
-  85              	# 14 "src/main.c" 1
-  15              	    //sstatus &= ~(1 << 8);
-  86              		csrr a5, sstatus
-  87              	# 0 "" 2
-  88              	.LVL4:
-  16:src/main.c    ****     sstatus |= 1 << 8;
-  89              		.loc 2 16 5
-  17:src/main.c    ****     sstatus |= 1 << 5;
-GAS LISTING /tmp/ccS7edGY.s 			page 3
+GAS LISTING /tmp/ccWaRZm2.s 			page 3
 
 
-  90              		.loc 2 17 5
-  91              		.loc 2 17 13 is_stmt 0
-  92              	#NO_APP
-  93 0078 93E70712 		ori	a5,a5,288
-  94              	.LVL5:
-  18:src/main.c    ****     asm volatile("csrw sstatus, %0" : : "r"(sstatus));
-  95              		.loc 2 18 5 is_stmt 1
-  96              	#APP
-  97              	# 18 "src/main.c" 1
-  19              	    asm volatile("sret");
-  98              		csrw sstatus, a5
-  99              	# 0 "" 2
- 100              		.loc 2 19 5
- 101              	# 19 "src/main.c" 1
-  20              	}...
- 102              		sret
- 103              	# 0 "" 2
- 104              		.loc 2 20 1 is_stmt 0
- 105              	#NO_APP
- 106 0084 83308100 		ld	ra,8(sp)
- 107              		.cfi_restore 1
- 108 0088 03340100 		ld	s0,0(sp)
- 109              		.cfi_restore 8
- 110              		.cfi_def_cfa 2, 16
- 111 008c 13010101 		addi	sp,sp,16
- 112              		.cfi_def_cfa_offset 0
- 113 0090 67800000 		jr	ra
- 114              		.cfi_endproc
- 115              	.LFE1:
- 117              	.Letext0:
- 118              		.file 3 "src/../lib/hw.h"
- 119              		.file 4 "src/../h/ABI/memory.h"
- 120              		.file 5 "src/../lib/console.h"
-GAS LISTING /tmp/ccS7edGY.s 			page 4
+  83              		.loc 1 31 5
+  84              	# 31 "src/main.c" 1
+  32              	}
+  85              		sret
+  86              	# 0 "" 2
+  87              		.loc 1 32 1 is_stmt 0
+  88              	#NO_APP
+  89 0060 83308100 		ld	ra,8(sp)
+  90              		.cfi_restore 1
+  91 0064 03340100 		ld	s0,0(sp)
+  92              		.cfi_restore 8
+  93              		.cfi_def_cfa 2, 16
+  94 0068 13010101 		addi	sp,sp,16
+  95              		.cfi_def_cfa_offset 0
+  96 006c 67800000 		jr	ra
+  97              		.cfi_endproc
+  98              	.LFE0:
+ 100              		.align	2
+ 101              		.globl	userMain
+ 103              	userMain:
+ 104              	.LFB1:
+  33:src/main.c    **** 
+  34:src/main.c    **** void userMain() {
+ 105              		.loc 1 34 17 is_stmt 1
+ 106              		.cfi_startproc
+ 107 0070 130101FF 		addi	sp,sp,-16
+ 108              		.cfi_def_cfa_offset 16
+ 109 0074 23341100 		sd	ra,8(sp)
+ 110 0078 23308100 		sd	s0,0(sp)
+ 111              		.cfi_offset 1, -8
+ 112              		.cfi_offset 8, -16
+ 113 007c 13040101 		addi	s0,sp,16
+ 114              		.cfi_def_cfa 8, 0
+  35:src/main.c    ****     __putc('h');
+ 115              		.loc 1 35 5
+ 116 0080 13058006 		li	a0,104
+ 117 0084 97000000 		call	__putc
+ 117      E7800000 
+ 118              	.LVL7:
+  36:src/main.c    ****     __putc('i');
+ 119              		.loc 1 36 5
+ 120 008c 13059006 		li	a0,105
+ 121 0090 97000000 		call	__putc
+ 121      E7800000 
+ 122              	.LVL8:
+  37:src/main.c    ****     __putc('\n');
+ 123              		.loc 1 37 5
+ 124 0098 1305A000 		li	a0,10
+ 125 009c 97000000 		call	__putc
+ 125      E7800000 
+ 126              	.LVL9:
+ 127              	.L4:
+  38:src/main.c    **** 
+  39:src/main.c    ****     while (1);
+ 128              		.loc 1 39 5 discriminator 1
+ 129              		.loc 1 39 14 discriminator 1
+ 130              		.loc 1 39 11 discriminator 1
+GAS LISTING /tmp/ccWaRZm2.s 			page 4
+
+
+ 131 00a4 6F000000 		j	.L4
+ 132              		.cfi_endproc
+ 133              	.LFE1:
+ 135              	.Letext0:
+ 136              		.file 2 "src/../h/../lib/hw.h"
+ 137              		.file 3 "src/../h/ABI/memory.h"
+ 138              		.file 4 "src/../lib/console.h"
+ 139              		.file 5 "src/../h/syscall_c.h"
+GAS LISTING /tmp/ccWaRZm2.s 			page 5
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 main.c
-     /tmp/ccS7edGY.s:10     .text:0000000000000000 userMain
-     /tmp/ccS7edGY.s:14     .text:0000000000000000 .L0 
-     /tmp/ccS7edGY.s:15     .text:0000000000000000 .L0 
-     /tmp/ccS7edGY.s:16     .text:0000000000000004 .L0 
-     /tmp/ccS7edGY.s:19     .text:000000000000000c .L0 
-     /tmp/ccS7edGY.s:20     .text:000000000000000c .L0 
-     /tmp/ccS7edGY.s:22     .text:0000000000000010 .L0 
-     /tmp/ccS7edGY.s:24     .text:0000000000000010 .L0 
-     /tmp/ccS7edGY.s:28     .text:000000000000001c .L0 
-     /tmp/ccS7edGY.s:32     .text:0000000000000028 .L0 
-     /tmp/ccS7edGY.s:36     .text:0000000000000034 .L0 
-     /tmp/ccS7edGY.s:37     .text:0000000000000038 .L0 
-     /tmp/ccS7edGY.s:39     .text:000000000000003c .L0 
-     /tmp/ccS7edGY.s:40     .text:000000000000003c .L0 
-     /tmp/ccS7edGY.s:42     .text:0000000000000040 .L0 
-     /tmp/ccS7edGY.s:44     .text:0000000000000044 .L0 
-     /tmp/ccS7edGY.s:50     .text:0000000000000044 main
-     /tmp/ccS7edGY.s:54     .text:0000000000000044 .L0 
-     /tmp/ccS7edGY.s:55     .text:0000000000000044 .L0 
-     /tmp/ccS7edGY.s:56     .text:0000000000000048 .L0 
-     /tmp/ccS7edGY.s:59     .text:0000000000000050 .L0 
-     /tmp/ccS7edGY.s:60     .text:0000000000000050 .L0 
-     /tmp/ccS7edGY.s:62     .text:0000000000000054 .L0 
-     /tmp/ccS7edGY.s:64     .text:0000000000000054 .L0 
-          src/main.c:9      .text:000000000000005c .L0 
-          src/main.c:10     .text:0000000000000064 .L0 
-          src/main.c:11     .text:0000000000000068 .L0 
-          src/main.c:12     .text:0000000000000070 .L0 
-     /tmp/ccS7edGY.s:84     .text:0000000000000074 .L0 
-          src/main.c:14     .text:0000000000000074 .L0 
-     /tmp/ccS7edGY.s:90     .text:0000000000000078 .L0 
-     /tmp/ccS7edGY.s:91     .text:0000000000000078 .L0 
-     /tmp/ccS7edGY.s:93     .text:0000000000000078 .L0 
-          src/main.c:18     .text:000000000000007c .L0 
-          src/main.c:19     .text:0000000000000080 .L0 
-     /tmp/ccS7edGY.s:106    .text:0000000000000084 .L0 
-     /tmp/ccS7edGY.s:107    .text:0000000000000088 .L0 
-     /tmp/ccS7edGY.s:109    .text:000000000000008c .L0 
-     /tmp/ccS7edGY.s:110    .text:000000000000008c .L0 
-     /tmp/ccS7edGY.s:112    .text:0000000000000090 .L0 
-     /tmp/ccS7edGY.s:114    .text:0000000000000094 .L0 
-     /tmp/ccS7edGY.s:121    .text:0000000000000094 .L0 
+     /tmp/ccWaRZm2.s:10     .text:0000000000000000 main
+     /tmp/ccWaRZm2.s:14     .text:0000000000000000 .L0 
+     /tmp/ccWaRZm2.s:15     .text:0000000000000000 .L0 
+     /tmp/ccWaRZm2.s:16     .text:0000000000000004 .L0 
+     /tmp/ccWaRZm2.s:19     .text:000000000000000c .L0 
+     /tmp/ccWaRZm2.s:20     .text:000000000000000c .L0 
+     /tmp/ccWaRZm2.s:22     .text:0000000000000010 .L0 
+     /tmp/ccWaRZm2.s:24     .text:0000000000000010 .L0 
+          src/main.c:10     .text:0000000000000018 .L0 
+          src/main.c:11     .text:0000000000000020 .L0 
+     /tmp/ccWaRZm2.s:36     .text:0000000000000024 .L0 
+     /tmp/ccWaRZm2.s:38     .text:0000000000000024 .L0 
+     /tmp/ccWaRZm2.s:42     .text:0000000000000030 .L0 
+     /tmp/ccWaRZm2.s:43     .text:0000000000000030 .L0 
+     /tmp/ccWaRZm2.s:47     .text:0000000000000038 .L0 
+     /tmp/ccWaRZm2.s:48     .text:0000000000000038 .L0 
+          src/main.c:17     .text:000000000000003c .L0 
+     /tmp/ccWaRZm2.s:103    .text:0000000000000070 userMain
+          src/main.c:19     .text:0000000000000040 .L0 
+          src/main.c:20     .text:0000000000000048 .L0 
+     /tmp/ccWaRZm2.s:64     .text:000000000000004c .L0 
+          src/main.c:22     .text:000000000000004c .L0 
+     /tmp/ccWaRZm2.s:70     .text:0000000000000050 .L0 
+     /tmp/ccWaRZm2.s:72     .text:0000000000000050 .L0 
+     /tmp/ccWaRZm2.s:75     .text:0000000000000054 .L0 
+     /tmp/ccWaRZm2.s:76     .text:0000000000000054 .L0 
+          src/main.c:27     .text:0000000000000058 .L0 
+          src/main.c:31     .text:000000000000005c .L0 
+     /tmp/ccWaRZm2.s:89     .text:0000000000000060 .L0 
+     /tmp/ccWaRZm2.s:90     .text:0000000000000064 .L0 
+     /tmp/ccWaRZm2.s:92     .text:0000000000000068 .L0 
+     /tmp/ccWaRZm2.s:93     .text:0000000000000068 .L0 
+     /tmp/ccWaRZm2.s:95     .text:000000000000006c .L0 
+     /tmp/ccWaRZm2.s:97     .text:0000000000000070 .L0 
+     /tmp/ccWaRZm2.s:106    .text:0000000000000070 .L0 
+     /tmp/ccWaRZm2.s:107    .text:0000000000000070 .L0 
+     /tmp/ccWaRZm2.s:108    .text:0000000000000074 .L0 
+     /tmp/ccWaRZm2.s:111    .text:000000000000007c .L0 
+     /tmp/ccWaRZm2.s:112    .text:000000000000007c .L0 
+     /tmp/ccWaRZm2.s:114    .text:0000000000000080 .L0 
+     /tmp/ccWaRZm2.s:116    .text:0000000000000080 .L0 
+     /tmp/ccWaRZm2.s:120    .text:000000000000008c .L0 
+     /tmp/ccWaRZm2.s:124    .text:0000000000000098 .L0 
+     /tmp/ccWaRZm2.s:129    .text:00000000000000a4 .L0 
+     /tmp/ccWaRZm2.s:130    .text:00000000000000a4 .L0 
+     /tmp/ccWaRZm2.s:131    .text:00000000000000a4 .L0 
+     /tmp/ccWaRZm2.s:132    .text:00000000000000a8 .L0 
+     /tmp/ccWaRZm2.s:140    .text:00000000000000a8 .L0 
                      .debug_frame:0000000000000000 .L0 
-          src/main.c:9      .text:000000000000005c .L0 
-          src/main.c:11     .text:0000000000000068 .L0 
-     /tmp/ccS7edGY.s:328    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccS7edGY.s:638    .debug_str:0000000000000163 .LASF23
-     /tmp/ccS7edGY.s:604    .debug_str:0000000000000063 .LASF24
-     /tmp/ccS7edGY.s:636    .debug_str:0000000000000140 .LASF25
-     /tmp/ccS7edGY.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccS7edGY.s:117    .text:0000000000000094 .Letext0
-     /tmp/ccS7edGY.s:586    .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/ccS7edGY.s:588    .debug_str:0000000000000000 .LASF0
-     /tmp/ccS7edGY.s:628    .debug_str:00000000000000fe .LASF1
-     /tmp/ccS7edGY.s:612    .debug_str:0000000000000094 .LASF2
-GAS LISTING /tmp/ccS7edGY.s 			page 5
+          src/main.c:10     .text:0000000000000018 .L0 
+          src/main.c:19     .text:0000000000000040 .L0 
+     /tmp/ccWaRZm2.s:127    .text:00000000000000a4 .L4
+     /tmp/ccWaRZm2.s:372    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccWaRZm2.s:668    .debug_str:0000000000000173 .LASF25
+     /tmp/ccWaRZm2.s:632    .debug_str:0000000000000069 .LASF26
+GAS LISTING /tmp/ccWaRZm2.s 			page 6
 
 
-     /tmp/ccS7edGY.s:608    .debug_str:0000000000000081 .LASF4
-     /tmp/ccS7edGY.s:600    .debug_str:0000000000000049 .LASF3
-     /tmp/ccS7edGY.s:594    .debug_str:000000000000002a .LASF5
-     /tmp/ccS7edGY.s:606    .debug_str:000000000000006e .LASF6
-     /tmp/ccS7edGY.s:626    .debug_str:00000000000000eb .LASF7
-     /tmp/ccS7edGY.s:634    .debug_str:0000000000000130 .LASF8
-     /tmp/ccS7edGY.s:590    .debug_str:000000000000000d .LASF9
-     /tmp/ccS7edGY.s:592    .debug_str:000000000000001b .LASF10
-     /tmp/ccS7edGY.s:632    .debug_str:0000000000000121 .LASF11
-     /tmp/ccS7edGY.s:596    .debug_str:0000000000000031 .LASF12
-     /tmp/ccS7edGY.s:630    .debug_str:0000000000000111 .LASF13
-     /tmp/ccS7edGY.s:610    .debug_str:0000000000000088 .LASF14
-     /tmp/ccS7edGY.s:622    .debug_str:00000000000000cd .LASF15
-     /tmp/ccS7edGY.s:618    .debug_str:00000000000000ae .LASF16
-     /tmp/ccS7edGY.s:598    .debug_str:0000000000000041 .LASF17
-     /tmp/ccS7edGY.s:614    .debug_str:00000000000000a2 .LASF19
-     /tmp/ccS7edGY.s:51     .text:0000000000000044 .LFB1
-     /tmp/ccS7edGY.s:115    .text:0000000000000094 .LFE1
-     /tmp/ccS7edGY.s:624    .debug_str:00000000000000e3 .LASF18
-     /tmp/ccS7edGY.s:557    .debug_loc:0000000000000000 .LLST0
-     /tmp/ccS7edGY.s:65     .text:000000000000005c .LVL3
-     /tmp/ccS7edGY.s:620    .debug_str:00000000000000c4 .LASF20
-     /tmp/ccS7edGY.s:11     .text:0000000000000000 .LFB0
-     /tmp/ccS7edGY.s:45     .text:0000000000000044 .LFE0
-     /tmp/ccS7edGY.s:26     .text:000000000000001c .LVL0
-     /tmp/ccS7edGY.s:30     .text:0000000000000028 .LVL1
-     /tmp/ccS7edGY.s:34     .text:0000000000000034 .LVL2
-     /tmp/ccS7edGY.s:602    .debug_str:000000000000005b .LASF21
-     /tmp/ccS7edGY.s:616    .debug_str:00000000000000a7 .LASF22
-     /tmp/ccS7edGY.s:88     .text:0000000000000078 .LVL4
-     /tmp/ccS7edGY.s:94     .text:000000000000007c .LVL5
-     /tmp/ccS7edGY.s:122    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccWaRZm2.s:666    .debug_str:0000000000000150 .LASF27
+     /tmp/ccWaRZm2.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccWaRZm2.s:135    .text:00000000000000a8 .Letext0
+     /tmp/ccWaRZm2.s:612    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccWaRZm2.s:614    .debug_str:0000000000000000 .LASF0
+     /tmp/ccWaRZm2.s:656    .debug_str:0000000000000104 .LASF1
+     /tmp/ccWaRZm2.s:640    .debug_str:000000000000009a .LASF2
+     /tmp/ccWaRZm2.s:636    .debug_str:0000000000000087 .LASF4
+     /tmp/ccWaRZm2.s:628    .debug_str:000000000000004f .LASF3
+     /tmp/ccWaRZm2.s:620    .debug_str:000000000000002a .LASF5
+     /tmp/ccWaRZm2.s:634    .debug_str:0000000000000074 .LASF6
+     /tmp/ccWaRZm2.s:654    .debug_str:00000000000000f1 .LASF7
+     /tmp/ccWaRZm2.s:664    .debug_str:0000000000000140 .LASF8
+     /tmp/ccWaRZm2.s:616    .debug_str:000000000000000d .LASF9
+     /tmp/ccWaRZm2.s:618    .debug_str:000000000000001b .LASF10
+     /tmp/ccWaRZm2.s:660    .debug_str:0000000000000127 .LASF11
+     /tmp/ccWaRZm2.s:622    .debug_str:0000000000000031 .LASF12
+     /tmp/ccWaRZm2.s:658    .debug_str:0000000000000117 .LASF13
+     /tmp/ccWaRZm2.s:638    .debug_str:000000000000008e .LASF14
+     /tmp/ccWaRZm2.s:650    .debug_str:00000000000000d3 .LASF15
+     /tmp/ccWaRZm2.s:646    .debug_str:00000000000000b4 .LASF16
+     /tmp/ccWaRZm2.s:626    .debug_str:0000000000000047 .LASF17
+     /tmp/ccWaRZm2.s:648    .debug_str:00000000000000ca .LASF18
+     /tmp/ccWaRZm2.s:104    .text:0000000000000070 .LFB1
+     /tmp/ccWaRZm2.s:133    .text:00000000000000a8 .LFE1
+     /tmp/ccWaRZm2.s:118    .text:000000000000008c .LVL7
+     /tmp/ccWaRZm2.s:122    .text:0000000000000098 .LVL8
+     /tmp/ccWaRZm2.s:126    .text:00000000000000a4 .LVL9
+     /tmp/ccWaRZm2.s:642    .debug_str:00000000000000a8 .LASF19
+     /tmp/ccWaRZm2.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccWaRZm2.s:98     .text:0000000000000070 .LFE0
+     /tmp/ccWaRZm2.s:624    .debug_str:0000000000000041 .LASF20
+     /tmp/ccWaRZm2.s:652    .debug_str:00000000000000e9 .LASF21
+     /tmp/ccWaRZm2.s:25     .text:0000000000000018 .LVL0
+     /tmp/ccWaRZm2.s:40     .text:0000000000000030 .LVL1
+     /tmp/ccWaRZm2.s:644    .debug_str:00000000000000ad .LASF22
+     /tmp/ccWaRZm2.s:630    .debug_str:0000000000000061 .LASF23
+     /tmp/ccWaRZm2.s:662    .debug_str:0000000000000136 .LASF24
+     /tmp/ccWaRZm2.s:141    .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
-__putc
 init_fm
 trap_handler
+mem_alloc
+__putc

@@ -1,108 +1,100 @@
-GAS LISTING /tmp/ccynuGcL.s 			page 1
+GAS LISTING /tmp/ccm2iXR2.s 			page 1
 
 
-   1              		.file	"userMain.cpp"
-   2              		.option pic
+   1              		.file	"userMain.c"
+   2              		.option nopic
    3              		.option norelax
    4              		.text
    5              	.Ltext0:
-   6              		.align	2
-   7              		.globl	_Z8userMainv
-   9              	_Z8userMainv:
-  10              	.LFB0:
-  11              		.file 1 "src/userMain.cpp"
-   1:src/userMain.cpp **** #include "../lib/console.h"
-   2:src/userMain.cpp **** 
-   3:src/userMain.cpp **** void userMain() {
-  12              		.loc 1 3 17
-  13              		.cfi_startproc
-  14 0000 130101FF 		addi	sp,sp,-16
-  15              		.cfi_def_cfa_offset 16
-  16 0004 23341100 		sd	ra,8(sp)
-  17 0008 23308100 		sd	s0,0(sp)
-  18              		.cfi_offset 1, -8
-  19              		.cfi_offset 8, -16
-  20 000c 13040101 		addi	s0,sp,16
-  21              		.cfi_def_cfa 8, 0
-   4:src/userMain.cpp ****     __putc('h');
-  22              		.loc 1 4 5
-  23              		.loc 1 4 11 is_stmt 0
+   6              		.cfi_sections	.debug_frame
+   7              		.align	2
+   8              		.globl	userMain
+  10              	userMain:
+  11              	.LFB0:
+  12              		.file 1 "src/userMain.c"
+   1:src/userMain.c **** #include "../lib/console.h"
+   2:src/userMain.c **** 
+   3:src/userMain.c **** void userMain() {
+  13              		.loc 1 3 17
+  14              		.cfi_startproc
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23341100 		sd	ra,8(sp)
+  18 0008 23308100 		sd	s0,0(sp)
+  19              		.cfi_offset 1, -8
+  20              		.cfi_offset 8, -16
+  21 000c 13040101 		addi	s0,sp,16
+  22              		.cfi_def_cfa 8, 0
+   4:src/userMain.c ****     __putc('h');
+  23              		.loc 1 4 5
   24 0010 13058006 		li	a0,104
-  25 0014 97000000 		call	__putc@plt
+  25 0014 97000000 		call	__putc
   25      E7800000 
   26              	.LVL0:
-   5:src/userMain.cpp ****     __putc('i');
-  27              		.loc 1 5 5 is_stmt 1
-  28              		.loc 1 5 11 is_stmt 0
-  29 001c 13059006 		li	a0,105
-  30 0020 97000000 		call	__putc@plt
-  30      E7800000 
-  31              	.LVL1:
-   6:src/userMain.cpp ****     __putc('\n');
-  32              		.loc 1 6 5 is_stmt 1
-  33              		.loc 1 6 11 is_stmt 0
-  34 0028 1305A000 		li	a0,10
-  35 002c 97000000 		call	__putc@plt
-  35      E7800000 
-  36              	.LVL2:
-   7:src/userMain.cpp **** }...
-  37              		.loc 1 7 1
-  38 0034 83308100 		ld	ra,8(sp)
-  39              		.cfi_restore 1
-  40 0038 03340100 		ld	s0,0(sp)
-  41              		.cfi_restore 8
-  42              		.cfi_def_cfa 2, 16
-  43 003c 13010101 		addi	sp,sp,16
-  44              		.cfi_def_cfa_offset 0
-  45 0040 67800000 		jr	ra
-  46              		.cfi_endproc
-  47              	.LFE0:
-  49              	.Letext0:
-GAS LISTING /tmp/ccynuGcL.s 			page 2
-
-
-  50              		.file 2 "src/../lib/console.h"
-GAS LISTING /tmp/ccynuGcL.s 			page 3
+   5:src/userMain.c ****     __putc('i');
+  27              		.loc 1 5 5
+  28 001c 13059006 		li	a0,105
+  29 0020 97000000 		call	__putc
+  29      E7800000 
+  30              	.LVL1:
+   6:src/userMain.c ****     __putc('\n');
+  31              		.loc 1 6 5
+  32 0028 1305A000 		li	a0,10
+  33 002c 97000000 		call	__putc
+  33      E7800000 
+  34              	.LVL2:
+   7:src/userMain.c **** }...
+  35              		.loc 1 7 1 is_stmt 0
+  36 0034 83308100 		ld	ra,8(sp)
+  37              		.cfi_restore 1
+  38 0038 03340100 		ld	s0,0(sp)
+  39              		.cfi_restore 8
+  40              		.cfi_def_cfa 2, 16
+  41 003c 13010101 		addi	sp,sp,16
+  42              		.cfi_def_cfa_offset 0
+  43 0040 67800000 		jr	ra
+  44              		.cfi_endproc
+  45              	.LFE0:
+  47              	.Letext0:
+  48              		.file 2 "src/../lib/console.h"
+GAS LISTING /tmp/ccm2iXR2.s 			page 2
 
 
 DEFINED SYMBOLS
-                            *ABS*:0000000000000000 userMain.cpp
-     /tmp/ccynuGcL.s:9      .text:0000000000000000 _Z8userMainv
-     /tmp/ccynuGcL.s:13     .text:0000000000000000 .L0 
-     /tmp/ccynuGcL.s:14     .text:0000000000000000 .L0 
-     /tmp/ccynuGcL.s:15     .text:0000000000000004 .L0 
-     /tmp/ccynuGcL.s:18     .text:000000000000000c .L0 
-     /tmp/ccynuGcL.s:19     .text:000000000000000c .L0 
-     /tmp/ccynuGcL.s:21     .text:0000000000000010 .L0 
-     /tmp/ccynuGcL.s:23     .text:0000000000000010 .L0 
-     /tmp/ccynuGcL.s:24     .text:0000000000000010 .L0 
-     /tmp/ccynuGcL.s:28     .text:000000000000001c .L0 
-     /tmp/ccynuGcL.s:29     .text:000000000000001c .L0 
-     /tmp/ccynuGcL.s:33     .text:0000000000000028 .L0 
-     /tmp/ccynuGcL.s:34     .text:0000000000000028 .L0 
-     /tmp/ccynuGcL.s:38     .text:0000000000000034 .L0 
-     /tmp/ccynuGcL.s:39     .text:0000000000000038 .L0 
-     /tmp/ccynuGcL.s:41     .text:000000000000003c .L0 
-     /tmp/ccynuGcL.s:42     .text:000000000000003c .L0 
-     /tmp/ccynuGcL.s:44     .text:0000000000000040 .L0 
-     /tmp/ccynuGcL.s:46     .text:0000000000000044 .L0 
-     /tmp/ccynuGcL.s:51     .text:0000000000000044 .L0 
-     /tmp/ccynuGcL.s:116    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccynuGcL.s:227    .debug_str:0000000000000000 .LASF0
-     /tmp/ccynuGcL.s:231    .debug_str:00000000000000e7 .LASF1
-     /tmp/ccynuGcL.s:229    .debug_str:00000000000000c4 .LASF2
-     /tmp/ccynuGcL.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccynuGcL.s:49     .text:0000000000000044 .Letext0
-     /tmp/ccynuGcL.s:225    .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/ccynuGcL.s:233    .debug_str:00000000000000f8 .LASF3
-     /tmp/ccynuGcL.s:235    .debug_str:0000000000000101 .LASF4
-     /tmp/ccynuGcL.s:10     .text:0000000000000000 .LFB0
-     /tmp/ccynuGcL.s:47     .text:0000000000000044 .LFE0
-     /tmp/ccynuGcL.s:26     .text:000000000000001c .LVL0
-     /tmp/ccynuGcL.s:31     .text:0000000000000028 .LVL1
-     /tmp/ccynuGcL.s:36     .text:0000000000000034 .LVL2
-     /tmp/ccynuGcL.s:237    .debug_str:000000000000010e .LASF5
-     /tmp/ccynuGcL.s:52     .debug_info:0000000000000000 .Ldebug_info0
+                            *ABS*:0000000000000000 userMain.c
+     /tmp/ccm2iXR2.s:10     .text:0000000000000000 userMain
+     /tmp/ccm2iXR2.s:14     .text:0000000000000000 .L0 
+     /tmp/ccm2iXR2.s:15     .text:0000000000000000 .L0 
+     /tmp/ccm2iXR2.s:16     .text:0000000000000004 .L0 
+     /tmp/ccm2iXR2.s:19     .text:000000000000000c .L0 
+     /tmp/ccm2iXR2.s:20     .text:000000000000000c .L0 
+     /tmp/ccm2iXR2.s:22     .text:0000000000000010 .L0 
+     /tmp/ccm2iXR2.s:24     .text:0000000000000010 .L0 
+     /tmp/ccm2iXR2.s:28     .text:000000000000001c .L0 
+     /tmp/ccm2iXR2.s:32     .text:0000000000000028 .L0 
+     /tmp/ccm2iXR2.s:36     .text:0000000000000034 .L0 
+     /tmp/ccm2iXR2.s:37     .text:0000000000000038 .L0 
+     /tmp/ccm2iXR2.s:39     .text:000000000000003c .L0 
+     /tmp/ccm2iXR2.s:40     .text:000000000000003c .L0 
+     /tmp/ccm2iXR2.s:42     .text:0000000000000040 .L0 
+     /tmp/ccm2iXR2.s:44     .text:0000000000000044 .L0 
+     /tmp/ccm2iXR2.s:49     .text:0000000000000044 .L0 
+                     .debug_frame:0000000000000000 .L0 
+     /tmp/ccm2iXR2.s:113    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccm2iXR2.s:222    .debug_str:0000000000000000 .LASF0
+     /tmp/ccm2iXR2.s:224    .debug_str:000000000000009e .LASF1
+     /tmp/ccm2iXR2.s:226    .debug_str:00000000000000ad .LASF2
+     /tmp/ccm2iXR2.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccm2iXR2.s:47     .text:0000000000000044 .Letext0
+     /tmp/ccm2iXR2.s:220    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccm2iXR2.s:228    .debug_str:00000000000000d0 .LASF3
+     /tmp/ccm2iXR2.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccm2iXR2.s:45     .text:0000000000000044 .LFE0
+     /tmp/ccm2iXR2.s:26     .text:000000000000001c .LVL0
+     /tmp/ccm2iXR2.s:30     .text:0000000000000028 .LVL1
+     /tmp/ccm2iXR2.s:34     .text:0000000000000034 .LVL2
+     /tmp/ccm2iXR2.s:230    .debug_str:00000000000000d9 .LASF4
+     /tmp/ccm2iXR2.s:50     .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
 __putc

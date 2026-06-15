@@ -15,8 +15,12 @@ struct trap_frame {
 };
 
 void trap_dispatch(struct trap_frame* tf) {
+    uint64 cause = tf->scause & 0x7FFFFFFFFFFFFFFF;
+    uint64 sip;
+    asm volatile("csrr %0, sip" : "=r" (sip));
+
     if (tf->scause >> 63 == 0) {
-        uint64 cause = tf->scause & 0x7FFFFFFF;
+        sip &= ~(1 << 1);
         switch (cause) {
             case 9:
             case 8:
@@ -28,13 +32,31 @@ void trap_dispatch(struct trap_frame* tf) {
                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
                         break;
                 }
-                uint64 sepc;
-                asm volatile("csrr %0, sepc" : "=r" (sepc));
-                sepc += 4;
-                asm volatile("csrw sepc, %0" : : "r" (sepc));
                 break;
+            case 2:
+                __putc('f');
+                break;
+            case 5:
+            case 7:
+                __putc('n');
+                break;
+            default:
+                __putc('d');
         }
-    } else {
 
+        uint64 sepc;
+        asm volatile("csrr %0, sepc" : "=r" (sepc));
+        sepc += 4;
+        asm volatile("csrw sepc, %0" : : "r" (sepc));
+    } else {
+        if (cause == 1) {
+            sip &= ~(1 << 1);
+        }
+        if (cause == 2) {
+            __putc('s');
+            sip &= ~(1 << 9);
+        }
     }
+
+    asm volatile("csrw sip, %0" : : "r" (sip));
 }

@@ -1,4 +1,4 @@
-GAS LISTING /tmp/ccqlUGu9.s 			page 1
+GAS LISTING /tmp/ccJJggud.s 			page 1
 
 
    1              		.file	"syscall_c.c"
@@ -58,7 +58,7 @@ GAS LISTING /tmp/ccqlUGu9.s 			page 1
   45              	# 11 "src/syscall_c.c" 1
   12              	
   46              		mv a0, a0
-GAS LISTING /tmp/ccqlUGu9.s 			page 2
+GAS LISTING /tmp/ccJJggud.s 			page 2
 
 
   47              	# 0 "" 2
@@ -118,7 +118,7 @@ GAS LISTING /tmp/ccqlUGu9.s 			page 1
   93              	.LVL5:
   23:src/syscall_c.c ****     return ret;
   94              		.loc 1 23 5
-GAS LISTING /tmp/ccqlUGu9.s 			page 3
+GAS LISTING /tmp/ccJJggud.s 			page 3
 
 
   24:src/syscall_c.c **** }...
@@ -135,93 +135,93 @@ GAS LISTING /tmp/ccqlUGu9.s 			page 1
  105              	.LFE1:
  107              	.Letext0:
  108              		.file 2 "src/../h/../lib/hw.h"
-GAS LISTING /tmp/ccqlUGu9.s 			page 4
+GAS LISTING /tmp/ccJJggud.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 syscall_c.c
-     /tmp/ccqlUGu9.s:10     .text:0000000000000000 mem_alloc
-     /tmp/ccqlUGu9.s:14     .text:0000000000000000 .L0 
-     /tmp/ccqlUGu9.s:16     .text:0000000000000000 .L0 
-     /tmp/ccqlUGu9.s:17     .text:0000000000000004 .L0 
-     /tmp/ccqlUGu9.s:19     .text:0000000000000008 .L0 
-     /tmp/ccqlUGu9.s:21     .text:000000000000000c .L0 
-     /tmp/ccqlUGu9.s:23     .text:000000000000000c .L0 
-     /tmp/ccqlUGu9.s:24     .text:000000000000000c .L0 
-     /tmp/ccqlUGu9.s:27     .text:0000000000000010 .L0 
-     /tmp/ccqlUGu9.s:28     .text:0000000000000010 .L0 
+     /tmp/ccJJggud.s:10     .text:0000000000000000 mem_alloc
+     /tmp/ccJJggud.s:14     .text:0000000000000000 .L0 
+     /tmp/ccJJggud.s:16     .text:0000000000000000 .L0 
+     /tmp/ccJJggud.s:17     .text:0000000000000004 .L0 
+     /tmp/ccJJggud.s:19     .text:0000000000000008 .L0 
+     /tmp/ccJJggud.s:21     .text:000000000000000c .L0 
+     /tmp/ccJJggud.s:23     .text:000000000000000c .L0 
+     /tmp/ccJJggud.s:24     .text:000000000000000c .L0 
+     /tmp/ccJJggud.s:27     .text:0000000000000010 .L0 
+     /tmp/ccJJggud.s:28     .text:0000000000000010 .L0 
      src/syscall_c.c:7      .text:0000000000000014 .L0 
      src/syscall_c.c:8      .text:0000000000000018 .L0 
      src/syscall_c.c:9      .text:000000000000001c .L0 
-     /tmp/ccqlUGu9.s:44     .text:0000000000000020 .L0 
+     /tmp/ccJJggud.s:44     .text:0000000000000020 .L0 
      src/syscall_c.c:11     .text:0000000000000020 .L0 
-     /tmp/ccqlUGu9.s:50     .text:0000000000000024 .L0 
-     /tmp/ccqlUGu9.s:52     .text:0000000000000024 .L0 
-     /tmp/ccqlUGu9.s:53     .text:0000000000000028 .L0 
-     /tmp/ccqlUGu9.s:54     .text:0000000000000028 .L0 
-     /tmp/ccqlUGu9.s:56     .text:000000000000002c .L0 
-     /tmp/ccqlUGu9.s:58     .text:0000000000000030 .L0 
-     /tmp/ccqlUGu9.s:64     .text:0000000000000030 mem_free
-     /tmp/ccqlUGu9.s:67     .text:0000000000000030 .L0 
-     /tmp/ccqlUGu9.s:69     .text:0000000000000030 .L0 
-     /tmp/ccqlUGu9.s:70     .text:0000000000000034 .L0 
-     /tmp/ccqlUGu9.s:72     .text:0000000000000038 .L0 
-     /tmp/ccqlUGu9.s:74     .text:000000000000003c .L0 
+     /tmp/ccJJggud.s:50     .text:0000000000000024 .L0 
+     /tmp/ccJJggud.s:52     .text:0000000000000024 .L0 
+     /tmp/ccJJggud.s:53     .text:0000000000000028 .L0 
+     /tmp/ccJJggud.s:54     .text:0000000000000028 .L0 
+     /tmp/ccJJggud.s:56     .text:000000000000002c .L0 
+     /tmp/ccJJggud.s:58     .text:0000000000000030 .L0 
+     /tmp/ccJJggud.s:64     .text:0000000000000030 mem_free
+     /tmp/ccJJggud.s:67     .text:0000000000000030 .L0 
+     /tmp/ccJJggud.s:69     .text:0000000000000030 .L0 
+     /tmp/ccJJggud.s:70     .text:0000000000000034 .L0 
+     /tmp/ccJJggud.s:72     .text:0000000000000038 .L0 
+     /tmp/ccJJggud.s:74     .text:000000000000003c .L0 
      src/syscall_c.c:17     .text:000000000000003c .L0 
      src/syscall_c.c:18     .text:0000000000000040 .L0 
      src/syscall_c.c:19     .text:0000000000000044 .L0 
-     /tmp/ccqlUGu9.s:89     .text:0000000000000048 .L0 
+     /tmp/ccJJggud.s:89     .text:0000000000000048 .L0 
      src/syscall_c.c:21     .text:0000000000000048 .L0 
-     /tmp/ccqlUGu9.s:95     .text:000000000000004c .L0 
-     /tmp/ccqlUGu9.s:97     .text:000000000000004c .L0 
-     /tmp/ccqlUGu9.s:99     .text:0000000000000054 .L0 
-     /tmp/ccqlUGu9.s:100    .text:0000000000000054 .L0 
-     /tmp/ccqlUGu9.s:102    .text:0000000000000058 .L0 
-     /tmp/ccqlUGu9.s:104    .text:000000000000005c .L0 
-     /tmp/ccqlUGu9.s:109    .text:000000000000005c .L0 
+     /tmp/ccJJggud.s:95     .text:000000000000004c .L0 
+     /tmp/ccJJggud.s:97     .text:000000000000004c .L0 
+     /tmp/ccJJggud.s:99     .text:0000000000000054 .L0 
+     /tmp/ccJJggud.s:100    .text:0000000000000054 .L0 
+     /tmp/ccJJggud.s:102    .text:0000000000000058 .L0 
+     /tmp/ccJJggud.s:104    .text:000000000000005c .L0 
+     /tmp/ccJJggud.s:109    .text:000000000000005c .L0 
                      .debug_frame:0000000000000000 .L0 
-     /tmp/ccqlUGu9.s:292    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccqlUGu9.s:620    .debug_str:0000000000000159 .LASF19
-     /tmp/ccqlUGu9.s:584    .debug_str:0000000000000041 .LASF20
-     /tmp/ccqlUGu9.s:588    .debug_str:0000000000000063 .LASF21
-     /tmp/ccqlUGu9.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccqlUGu9.s:107    .text:000000000000005c .Letext0
-     /tmp/ccqlUGu9.s:572    .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/ccqlUGu9.s:574    .debug_str:0000000000000000 .LASF0
-     /tmp/ccqlUGu9.s:606    .debug_str:0000000000000102 .LASF1
-     /tmp/ccqlUGu9.s:598    .debug_str:00000000000000b5 .LASF2
-     /tmp/ccqlUGu9.s:592    .debug_str:0000000000000099 .LASF4
-     /tmp/ccqlUGu9.s:586    .debug_str:0000000000000051 .LASF3
-     /tmp/ccqlUGu9.s:580    .debug_str:000000000000002a .LASF5
-     /tmp/ccqlUGu9.s:590    .debug_str:0000000000000086 .LASF6
-     /tmp/ccqlUGu9.s:604    .debug_str:00000000000000ef .LASF7
-GAS LISTING /tmp/ccqlUGu9.s 			page 5
+     /tmp/ccJJggud.s:292    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccJJggud.s:620    .debug_str:0000000000000159 .LASF19
+     /tmp/ccJJggud.s:584    .debug_str:0000000000000041 .LASF20
+     /tmp/ccJJggud.s:588    .debug_str:0000000000000063 .LASF21
+     /tmp/ccJJggud.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccJJggud.s:107    .text:000000000000005c .Letext0
+     /tmp/ccJJggud.s:572    .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccJJggud.s:574    .debug_str:0000000000000000 .LASF0
+     /tmp/ccJJggud.s:606    .debug_str:0000000000000102 .LASF1
+     /tmp/ccJJggud.s:598    .debug_str:00000000000000b5 .LASF2
+     /tmp/ccJJggud.s:592    .debug_str:0000000000000099 .LASF4
+     /tmp/ccJJggud.s:586    .debug_str:0000000000000051 .LASF3
+     /tmp/ccJJggud.s:580    .debug_str:000000000000002a .LASF5
+     /tmp/ccJJggud.s:590    .debug_str:0000000000000086 .LASF6
+     /tmp/ccJJggud.s:604    .debug_str:00000000000000ef .LASF7
+GAS LISTING /tmp/ccJJggud.s 			page 5
 
 
-     /tmp/ccqlUGu9.s:616    .debug_str:000000000000013f .LASF8
-     /tmp/ccqlUGu9.s:576    .debug_str:000000000000000d .LASF9
-     /tmp/ccqlUGu9.s:578    .debug_str:000000000000001b .LASF10
-     /tmp/ccqlUGu9.s:610    .debug_str:0000000000000125 .LASF11
-     /tmp/ccqlUGu9.s:582    .debug_str:0000000000000031 .LASF12
-     /tmp/ccqlUGu9.s:608    .debug_str:0000000000000115 .LASF13
-     /tmp/ccqlUGu9.s:596    .debug_str:00000000000000a9 .LASF14
-     /tmp/ccqlUGu9.s:602    .debug_str:00000000000000d9 .LASF15
-     /tmp/ccqlUGu9.s:600    .debug_str:00000000000000c3 .LASF16
-     /tmp/ccqlUGu9.s:594    .debug_str:00000000000000a0 .LASF22
-     /tmp/ccqlUGu9.s:65     .text:0000000000000030 .LFB1
-     /tmp/ccqlUGu9.s:105    .text:000000000000005c .LFE1
-     /tmp/ccqlUGu9.s:614    .debug_str:0000000000000139 .LASF17
-     /tmp/ccqlUGu9.s:523    .debug_loc:0000000000000000 .LLST1
-     /tmp/ccqlUGu9.s:618    .debug_str:000000000000014f .LASF23
-     /tmp/ccqlUGu9.s:11     .text:0000000000000000 .LFB0
-     /tmp/ccqlUGu9.s:59     .text:0000000000000030 .LFE0
-     /tmp/ccqlUGu9.s:612    .debug_str:0000000000000134 .LASF18
-     /tmp/ccqlUGu9.s:537    .debug_loc:0000000000000039 .LLST0
-     /tmp/ccqlUGu9.s:68     .text:0000000000000030 .LVL4
-     /tmp/ccqlUGu9.s:93     .text:000000000000004c .LVL5
-     /tmp/ccqlUGu9.s:15     .text:0000000000000000 .LVL0
-     /tmp/ccqlUGu9.s:25     .text:0000000000000010 .LVL1
-     /tmp/ccqlUGu9.s:48     .text:0000000000000024 .LVL3
-     /tmp/ccqlUGu9.s:110    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccJJggud.s:616    .debug_str:000000000000013f .LASF8
+     /tmp/ccJJggud.s:576    .debug_str:000000000000000d .LASF9
+     /tmp/ccJJggud.s:578    .debug_str:000000000000001b .LASF10
+     /tmp/ccJJggud.s:610    .debug_str:0000000000000125 .LASF11
+     /tmp/ccJJggud.s:582    .debug_str:0000000000000031 .LASF12
+     /tmp/ccJJggud.s:608    .debug_str:0000000000000115 .LASF13
+     /tmp/ccJJggud.s:596    .debug_str:00000000000000a9 .LASF14
+     /tmp/ccJJggud.s:602    .debug_str:00000000000000d9 .LASF15
+     /tmp/ccJJggud.s:600    .debug_str:00000000000000c3 .LASF16
+     /tmp/ccJJggud.s:594    .debug_str:00000000000000a0 .LASF22
+     /tmp/ccJJggud.s:65     .text:0000000000000030 .LFB1
+     /tmp/ccJJggud.s:105    .text:000000000000005c .LFE1
+     /tmp/ccJJggud.s:614    .debug_str:0000000000000139 .LASF17
+     /tmp/ccJJggud.s:523    .debug_loc:0000000000000000 .LLST1
+     /tmp/ccJJggud.s:618    .debug_str:000000000000014f .LASF23
+     /tmp/ccJJggud.s:11     .text:0000000000000000 .LFB0
+     /tmp/ccJJggud.s:59     .text:0000000000000030 .LFE0
+     /tmp/ccJJggud.s:612    .debug_str:0000000000000134 .LASF18
+     /tmp/ccJJggud.s:537    .debug_loc:0000000000000039 .LLST0
+     /tmp/ccJJggud.s:68     .text:0000000000000030 .LVL4
+     /tmp/ccJJggud.s:93     .text:000000000000004c .LVL5
+     /tmp/ccJJggud.s:15     .text:0000000000000000 .LVL0
+     /tmp/ccJJggud.s:25     .text:0000000000000010 .LVL1
+     /tmp/ccJJggud.s:48     .text:0000000000000024 .LVL3
+     /tmp/ccJJggud.s:110    .debug_info:0000000000000000 .Ldebug_info0
 
 NO UNDEFINED SYMBOLS

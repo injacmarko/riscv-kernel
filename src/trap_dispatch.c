@@ -1,4 +1,5 @@
 #include "../h/ABI/memory.h"
+#include "../h/ABI/threads.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
 
@@ -17,7 +18,9 @@ struct trap_frame {
 void trap_dispatch(struct trap_frame* tf) {
     uint64 cause = tf->scause & 0x7FFFFFFFFFFFFFFF;
     uint64 sip;
+    uint64 sepc;
     asm volatile("csrr %0, sip" : "=r" (sip));
+    asm volatile("csrr %0, sepc" : "=r" (sepc));
 
     if (tf->scause >> 63 == 0) {
         sip &= ~(1 << 1);
@@ -30,6 +33,9 @@ void trap_dispatch(struct trap_frame* tf) {
                         break;
                     case 0x2:
                         tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+                        break;
+                    case 0x11:
+                        sys_thread_create((void*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3);
                         break;
                 }
                 break;
@@ -44,17 +50,16 @@ void trap_dispatch(struct trap_frame* tf) {
                 __putc('d');
         }
 
-        uint64 sepc;
-        asm volatile("csrr %0, sepc" : "=r" (sepc));
         sepc += 4;
         asm volatile("csrw sepc, %0" : : "r" (sepc));
     } else {
         if (cause == 1) {
             sip &= ~(1 << 1);
         }
-        if (cause == 2) {
-            __putc('s');
+        if (cause == 9) {
             sip &= ~(1 << 9);
+            int id = plic_claim();
+            plic_complete(id);
         }
     }
 

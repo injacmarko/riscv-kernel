@@ -39,13 +39,7 @@ trap_handler:
     sd t0, (sp)
     mv a0, sp
 
-    la t0, kernelvec
-    csrw stvec, t0
-
     call trap_dispatch
-
-    la t0, trap_handler
-    csrw stvec, t0
 
     #load context
     ld tp, 240(sp)

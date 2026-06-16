@@ -3,7 +3,7 @@
 
 void* fm_head = 0;
 
-void init_fm() {
+void init_memory() {
     FreeMem* fm = (FreeMem*)HEAP_START_ADDR;
     fm->size = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR;
     fm_head = fm;

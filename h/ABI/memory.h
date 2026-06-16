@@ -8,7 +8,7 @@ typedef struct freemem {
 
 extern void* fm_head;
 
-void init_fm();
+void init_memory();
 
 void* sys_mem_alloc(size_t size);
 

@@ -2,7 +2,7 @@
 #include "../lib/console.h"
 #include "../h/kernel/MemoryAllocator.h"
 
-void main() {
+extern "C" void main() {
     MemoryAllocator::initMemory();
 
     // ucitavanje prekidne rutine u stvec
@@ -24,7 +24,7 @@ void main() {
     asm volatile("sret");
 }
 
-void userMain() {
+extern "C" void userMain() {
     __putc('h');
     __putc('i');
     __putc('\n');

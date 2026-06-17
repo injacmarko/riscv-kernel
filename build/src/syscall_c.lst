@@ -1,258 +1,260 @@
-GAS LISTING /tmp/ccMeJO7G.s 			page 1
+GAS LISTING /tmp/ccrSTlVp.s 			page 1
 
 
-   1              		.file	"syscall_c.c"
-   2              		.option nopic
+   1              		.file	"syscall_c.cpp"
+   2              		.option pic
    3              		.option norelax
    4              		.text
    5              	.Ltext0:
-   6              		.cfi_sections	.debug_frame
-   7              		.align	2
-   8              		.globl	mem_alloc
-  10              	mem_alloc:
-  11              	.LFB0:
-  12              		.file 1 "src/syscall_c.c"
-   1:src/syscall_c.c **** #include "../h/syscall_c.h"
-   2:src/syscall_c.c **** 
-   3:src/syscall_c.c **** void* mem_alloc(size_t size) {
-  13              		.loc 1 3 30
-  14              		.cfi_startproc
-  15              	.LVL0:
-  16 0000 130101FF 		addi	sp,sp,-16
-  17              		.cfi_def_cfa_offset 16
-  18 0004 23348100 		sd	s0,8(sp)
-  19              		.cfi_offset 8, -8
-  20 0008 13040101 		addi	s0,sp,16
-  21              		.cfi_def_cfa 8, 0
-   4:src/syscall_c.c ****     size += 8; // dodaje se 8 bajtova za header
-  22              		.loc 1 4 5
-  23              		.loc 1 4 10 is_stmt 0
-  24 000c 13058500 		addi	a0,a0,8
-  25              	.LVL1:
-   5:src/syscall_c.c ****     size_t mbsize = (size % MEM_BLOCK_SIZE == 0) ? size / MEM_BLOCK_SIZE : size / MEM_BLOCK_SIZE + 
-  26              		.loc 1 5 5 is_stmt 1
-  27              		.loc 1 5 27 is_stmt 0
-  28 0010 9377F503 		andi	a5,a0,63
-  29              		.loc 1 5 74
-  30 0014 63920702 		bnez	a5,.L2
-  31              		.loc 1 5 74 discriminator 1
-  32 0018 13556500 		srli	a0,a0,6
-  33              	.LVL2:
-  34              	.L3:
-   6:src/syscall_c.c **** 
-   7:src/syscall_c.c ****     asm volatile("mv a1, %0" : : "r"(mbsize));
-  35              		.loc 1 7 5 is_stmt 1 discriminator 4
-  36              	#APP
-  37              	# 7 "src/syscall_c.c" 1
-   8              	    asm volatile("li a0, 1");
-  38              		mv a1, a0
-  39              	# 0 "" 2
-  40              		.loc 1 8 5 discriminator 4
-  41              	# 8 "src/syscall_c.c" 1
-   9              	    asm volatile("ecall");
-  42              		li a0, 1
-  43              	# 0 "" 2
-  44              		.loc 1 9 5 discriminator 4
-  45              	# 9 "src/syscall_c.c" 1
-  10              	    void* ret;
-  46              		ecall
-  47              	# 0 "" 2
-  48              		.loc 1 10 5 discriminator 4
-GAS LISTING /tmp/ccMeJO7G.s 			page 2
+   6              		.align	2
+   7              		.globl	syscall
+   9              	syscall:
+  10              	.LFB0:
+  11              		.file 1 "src/syscall_c.cpp"
+   1:src/syscall_c.cpp **** #include "../h/syscall_c.h"
+   2:src/syscall_c.cpp **** 
+   3:src/syscall_c.cpp **** extern "C" uint64 syscall(uint64 a0, uint64 a1, uint64 a2, uint64 a3, uint64 a4, uint64 a5, uint64 
+  12              		.loc 1 3 115
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   4:src/syscall_c.cpp ****     asm volatile("ecall");
+  21              		.loc 1 4 5
+  22              		.loc 1 4 26 is_stmt 0
+  23              	#APP
+  24              	# 4 "src/syscall_c.cpp" 1
+   5              	
+   6:src/syscall_c.cpp ****     return a0;
+  25              		ecall
+  26              	# 0 "" 2
+  27              		.loc 1 6 5 is_stmt 1
+   7:src/syscall_c.cpp **** }
+  28              		.loc 1 7 1 is_stmt 0
+  29              	#NO_APP
+  30 0010 03348100 		ld	s0,8(sp)
+  31              		.cfi_restore 8
+  32              		.cfi_def_cfa 2, 16
+  33 0014 13010101 		addi	sp,sp,16
+  34              		.cfi_def_cfa_offset 0
+  35 0018 67800000 		jr	ra
+  36              		.cfi_endproc
+  37              	.LFE0:
+  39              		.align	2
+  40              		.globl	mem_alloc
+  42              	mem_alloc:
+  43              	.LFB1:
+   8:src/syscall_c.cpp **** 
+   9:src/syscall_c.cpp **** void* mem_alloc(size_t size) {
+  44              		.loc 1 9 30 is_stmt 1
+  45              		.cfi_startproc
+  46              	.LVL1:
+  47 001c 130101FF 		addi	sp,sp,-16
+  48              		.cfi_def_cfa_offset 16
+  49 0020 23341100 		sd	ra,8(sp)
+  50 0024 23308100 		sd	s0,0(sp)
+  51              		.cfi_offset 1, -8
+GAS LISTING /tmp/ccrSTlVp.s 			page 2
 
 
-  11:src/syscall_c.c ****     asm volatile("mv %0, a0" : "=r"(ret));
-  49              		.loc 1 11 5 discriminator 4
-  50              	# 11 "src/syscall_c.c" 1
-  12              	
-  51              		mv a0, a0
-  52              	# 0 "" 2
-  53              	.LVL3:
-  13:src/syscall_c.c ****     return ret;
-  54              		.loc 1 13 5 discriminator 4
-  14:src/syscall_c.c **** }
-  55              		.loc 1 14 1 is_stmt 0 discriminator 4
-  56              	#NO_APP
-  57 002c 03348100 		ld	s0,8(sp)
-  58              		.cfi_remember_state
-  59              		.cfi_restore 8
-  60              		.cfi_def_cfa 2, 16
-  61 0030 13010101 		addi	sp,sp,16
-  62              		.cfi_def_cfa_offset 0
-  63 0034 67800000 		jr	ra
-  64              	.LVL4:
-  65              	.L2:
-  66              		.cfi_restore_state
-   5:src/syscall_c.c **** 
-  67              		.loc 1 5 81 discriminator 2
-  68 0038 13556500 		srli	a0,a0,6
-  69              	.LVL5:
-   5:src/syscall_c.c **** 
-  70              		.loc 1 5 74 discriminator 2
-  71 003c 13051500 		addi	a0,a0,1
-  72 0040 6FF0DFFD 		j	.L3
-  73              		.cfi_endproc
-  74              	.LFE0:
-  76              		.align	2
-  77              		.globl	mem_free
-  79              	mem_free:
-  80              	.LFB1:
-  15:src/syscall_c.c **** 
-  16:src/syscall_c.c **** int mem_free(void* start) {
-  81              		.loc 1 16 27 is_stmt 1
-  82              		.cfi_startproc
-  83              	.LVL6:
-  84 0044 130101FF 		addi	sp,sp,-16
-  85              		.cfi_def_cfa_offset 16
-  86 0048 23348100 		sd	s0,8(sp)
-  87              		.cfi_offset 8, -8
-  88 004c 13040101 		addi	s0,sp,16
-  89              		.cfi_def_cfa 8, 0
-  17:src/syscall_c.c ****     asm volatile("li a0, 2");
-  90              		.loc 1 17 5
-  91              	#APP
-  92              	# 17 "src/syscall_c.c" 1
-  18              	    asm volatile("mv a1, %0" : : "r"(start));
-  93              		li a0, 2
-  94              	# 0 "" 2
-  95              		.loc 1 18 5
-  96              	# 18 "src/syscall_c.c" 1
-  19              	    asm volatile("ecall");
-GAS LISTING /tmp/ccMeJO7G.s 			page 3
+  52              		.cfi_offset 8, -16
+  53 0028 13040101 		addi	s0,sp,16
+  54              		.cfi_def_cfa 8, 0
+  10:src/syscall_c.cpp ****     size += 8; // dodaje se 8 bajtova za header
+  55              		.loc 1 10 5
+  56              	.LVL2:
+  11:src/syscall_c.cpp ****     size_t mbsize = (size + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE;
+  57              		.loc 1 11 5
+  58              		.loc 1 11 44 is_stmt 0
+  59 002c 93057504 		addi	a1,a0,71
+  60              	.LVL3:
+  12:src/syscall_c.cpp **** 
+  13:src/syscall_c.cpp ****     return (void*)syscall(1, mbsize, 0, 0, 0, 0, 0, 0);
+  61              		.loc 1 13 5 is_stmt 1
+  62              		.loc 1 13 26 is_stmt 0
+  63 0030 93080000 		li	a7,0
+  64 0034 13080000 		li	a6,0
+  65 0038 93070000 		li	a5,0
+  66 003c 13070000 		li	a4,0
+  67 0040 93060000 		li	a3,0
+  68 0044 13060000 		li	a2,0
+  69 0048 93D56500 		srli	a1,a1,6
+  70              	.LVL4:
+  71 004c 13051000 		li	a0,1
+  72              	.LVL5:
+  73 0050 97000000 		call	syscall
+  73      E7800000 
+  74              	.LVL6:
+  14:src/syscall_c.cpp **** }
+  75              		.loc 1 14 1
+  76 0058 83308100 		ld	ra,8(sp)
+  77              		.cfi_restore 1
+  78 005c 03340100 		ld	s0,0(sp)
+  79              		.cfi_restore 8
+  80              		.cfi_def_cfa 2, 16
+  81 0060 13010101 		addi	sp,sp,16
+  82              		.cfi_def_cfa_offset 0
+  83 0064 67800000 		jr	ra
+  84              		.cfi_endproc
+  85              	.LFE1:
+  87              		.align	2
+  88              		.globl	mem_free
+  90              	mem_free:
+  91              	.LFB2:
+  15:src/syscall_c.cpp **** 
+  16:src/syscall_c.cpp **** int mem_free(void* start) {
+  92              		.loc 1 16 27 is_stmt 1
+  93              		.cfi_startproc
+  94              	.LVL7:
+  95 0068 130101FF 		addi	sp,sp,-16
+  96              		.cfi_def_cfa_offset 16
+  97 006c 23341100 		sd	ra,8(sp)
+  98 0070 23308100 		sd	s0,0(sp)
+  99              		.cfi_offset 1, -8
+ 100              		.cfi_offset 8, -16
+ 101 0074 13040101 		addi	s0,sp,16
+ 102              		.cfi_def_cfa 8, 0
+GAS LISTING /tmp/ccrSTlVp.s 			page 3
 
 
-  97              		mv a1, a0
-  98              	# 0 "" 2
-  99              		.loc 1 19 5
- 100              	# 19 "src/syscall_c.c" 1
-  20              	    int ret;
- 101              		ecall
- 102              	# 0 "" 2
- 103              		.loc 1 20 5
-  21:src/syscall_c.c ****     asm volatile("mv %0, a0" : "=r"(ret));
- 104              		.loc 1 21 5
- 105              	# 21 "src/syscall_c.c" 1
-  22              	
- 106              		mv a0, a0
- 107              	# 0 "" 2
- 108              	.LVL7:
-  23:src/syscall_c.c ****     return ret;
- 109              		.loc 1 23 5
-  24:src/syscall_c.c **** }...
- 110              		.loc 1 24 1 is_stmt 0
- 111              	#NO_APP
- 112 0060 1B050500 		sext.w	a0,a0
- 113 0064 03348100 		ld	s0,8(sp)
- 114              		.cfi_restore 8
- 115              		.cfi_def_cfa 2, 16
- 116 0068 13010101 		addi	sp,sp,16
- 117              		.cfi_def_cfa_offset 0
- 118 006c 67800000 		jr	ra
- 119              		.cfi_endproc
- 120              	.LFE1:
- 122              	.Letext0:
- 123              		.file 2 "src/../h/../lib/hw.h"
-GAS LISTING /tmp/ccMeJO7G.s 			page 4
+ 103 0078 93050500 		mv	a1,a0
+  17:src/syscall_c.cpp ****     return (int)syscall(2, (uint64)start, 0, 0, 0, 0, 0, 0);
+ 104              		.loc 1 17 5
+ 105              		.loc 1 17 24 is_stmt 0
+ 106 007c 93080000 		li	a7,0
+ 107 0080 13080000 		li	a6,0
+ 108 0084 93070000 		li	a5,0
+ 109 0088 13070000 		li	a4,0
+ 110 008c 93060000 		li	a3,0
+ 111 0090 13060000 		li	a2,0
+ 112 0094 13052000 		li	a0,2
+ 113              	.LVL8:
+ 114 0098 97000000 		call	syscall
+ 114      E7800000 
+ 115              	.LVL9:
+  18:src/syscall_c.cpp **** }...
+ 116              		.loc 1 18 1
+ 117 00a0 1B050500 		sext.w	a0,a0
+ 118 00a4 83308100 		ld	ra,8(sp)
+ 119              		.cfi_restore 1
+ 120 00a8 03340100 		ld	s0,0(sp)
+ 121              		.cfi_restore 8
+ 122              		.cfi_def_cfa 2, 16
+ 123 00ac 13010101 		addi	sp,sp,16
+ 124              		.cfi_def_cfa_offset 0
+ 125 00b0 67800000 		jr	ra
+ 126              		.cfi_endproc
+ 127              	.LFE2:
+ 129              	.Letext0:
+ 130              		.file 2 "src/../h/../lib/hw.h"
+GAS LISTING /tmp/ccrSTlVp.s 			page 4
 
 
 DEFINED SYMBOLS
-                            *ABS*:0000000000000000 syscall_c.c
-     /tmp/ccMeJO7G.s:10     .text:0000000000000000 mem_alloc
-     /tmp/ccMeJO7G.s:14     .text:0000000000000000 .L0 
-     /tmp/ccMeJO7G.s:16     .text:0000000000000000 .L0 
-     /tmp/ccMeJO7G.s:17     .text:0000000000000004 .L0 
-     /tmp/ccMeJO7G.s:19     .text:0000000000000008 .L0 
-     /tmp/ccMeJO7G.s:21     .text:000000000000000c .L0 
-     /tmp/ccMeJO7G.s:23     .text:000000000000000c .L0 
-     /tmp/ccMeJO7G.s:24     .text:000000000000000c .L0 
-     /tmp/ccMeJO7G.s:27     .text:0000000000000010 .L0 
-     /tmp/ccMeJO7G.s:28     .text:0000000000000010 .L0 
-     /tmp/ccMeJO7G.s:30     .text:0000000000000014 .L0 
-     /tmp/ccMeJO7G.s:32     .text:0000000000000018 .L0 
-     src/syscall_c.c:7      .text:000000000000001c .L0 
-     src/syscall_c.c:8      .text:0000000000000020 .L0 
-     src/syscall_c.c:9      .text:0000000000000024 .L0 
-     /tmp/ccMeJO7G.s:49     .text:0000000000000028 .L0 
-     src/syscall_c.c:11     .text:0000000000000028 .L0 
-     /tmp/ccMeJO7G.s:55     .text:000000000000002c .L0 
-     /tmp/ccMeJO7G.s:57     .text:000000000000002c .L0 
-     /tmp/ccMeJO7G.s:58     .text:0000000000000030 .L0 
-     /tmp/ccMeJO7G.s:59     .text:0000000000000030 .L0 
-     /tmp/ccMeJO7G.s:60     .text:0000000000000030 .L0 
-     /tmp/ccMeJO7G.s:62     .text:0000000000000034 .L0 
-     /tmp/ccMeJO7G.s:66     .text:0000000000000038 .L0 
-     /tmp/ccMeJO7G.s:68     .text:0000000000000038 .L0 
-     /tmp/ccMeJO7G.s:71     .text:000000000000003c .L0 
-     /tmp/ccMeJO7G.s:73     .text:0000000000000044 .L0 
-     /tmp/ccMeJO7G.s:79     .text:0000000000000044 mem_free
-     /tmp/ccMeJO7G.s:82     .text:0000000000000044 .L0 
-     /tmp/ccMeJO7G.s:84     .text:0000000000000044 .L0 
-     /tmp/ccMeJO7G.s:85     .text:0000000000000048 .L0 
-     /tmp/ccMeJO7G.s:87     .text:000000000000004c .L0 
-     /tmp/ccMeJO7G.s:89     .text:0000000000000050 .L0 
-     src/syscall_c.c:17     .text:0000000000000050 .L0 
-     src/syscall_c.c:18     .text:0000000000000054 .L0 
-     src/syscall_c.c:19     .text:0000000000000058 .L0 
-     /tmp/ccMeJO7G.s:104    .text:000000000000005c .L0 
-     src/syscall_c.c:21     .text:000000000000005c .L0 
-     /tmp/ccMeJO7G.s:110    .text:0000000000000060 .L0 
-     /tmp/ccMeJO7G.s:112    .text:0000000000000060 .L0 
-     /tmp/ccMeJO7G.s:114    .text:0000000000000068 .L0 
-     /tmp/ccMeJO7G.s:115    .text:0000000000000068 .L0 
-     /tmp/ccMeJO7G.s:117    .text:000000000000006c .L0 
-     /tmp/ccMeJO7G.s:119    .text:0000000000000070 .L0 
-     /tmp/ccMeJO7G.s:124    .text:0000000000000070 .L0 
-                     .debug_frame:0000000000000000 .L0 
-     /tmp/ccMeJO7G.s:65     .text:0000000000000038 .L2
-     /tmp/ccMeJO7G.s:34     .text:000000000000001c .L3
-     /tmp/ccMeJO7G.s:313    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccMeJO7G.s:702    .debug_str:0000000000000160 .LASF20
-     /tmp/ccMeJO7G.s:664    .debug_str:0000000000000041 .LASF21
-     /tmp/ccMeJO7G.s:668    .debug_str:0000000000000063 .LASF22
-     /tmp/ccMeJO7G.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccMeJO7G.s:122    .text:0000000000000070 .Letext0
-     /tmp/ccMeJO7G.s:652    .debug_line:0000000000000000 .Ldebug_line0
-GAS LISTING /tmp/ccMeJO7G.s 			page 5
+                            *ABS*:0000000000000000 syscall_c.cpp
+     /tmp/ccrSTlVp.s:9      .text:0000000000000000 syscall
+     /tmp/ccrSTlVp.s:13     .text:0000000000000000 .L0 
+     /tmp/ccrSTlVp.s:15     .text:0000000000000000 .L0 
+     /tmp/ccrSTlVp.s:16     .text:0000000000000004 .L0 
+     /tmp/ccrSTlVp.s:18     .text:0000000000000008 .L0 
+     /tmp/ccrSTlVp.s:20     .text:000000000000000c .L0 
+     /tmp/ccrSTlVp.s:22     .text:000000000000000c .L0 
+   src/syscall_c.cpp:4      .text:000000000000000c .L0 
+     /tmp/ccrSTlVp.s:28     .text:0000000000000010 .L0 
+     /tmp/ccrSTlVp.s:30     .text:0000000000000010 .L0 
+     /tmp/ccrSTlVp.s:31     .text:0000000000000014 .L0 
+     /tmp/ccrSTlVp.s:32     .text:0000000000000014 .L0 
+     /tmp/ccrSTlVp.s:34     .text:0000000000000018 .L0 
+     /tmp/ccrSTlVp.s:36     .text:000000000000001c .L0 
+     /tmp/ccrSTlVp.s:42     .text:000000000000001c mem_alloc
+     /tmp/ccrSTlVp.s:45     .text:000000000000001c .L0 
+     /tmp/ccrSTlVp.s:47     .text:000000000000001c .L0 
+     /tmp/ccrSTlVp.s:48     .text:0000000000000020 .L0 
+     /tmp/ccrSTlVp.s:51     .text:0000000000000028 .L0 
+     /tmp/ccrSTlVp.s:52     .text:0000000000000028 .L0 
+     /tmp/ccrSTlVp.s:54     .text:000000000000002c .L0 
+     /tmp/ccrSTlVp.s:57     .text:000000000000002c .L0 
+     /tmp/ccrSTlVp.s:58     .text:000000000000002c .L0 
+     /tmp/ccrSTlVp.s:59     .text:000000000000002c .L0 
+     /tmp/ccrSTlVp.s:62     .text:0000000000000030 .L0 
+     /tmp/ccrSTlVp.s:63     .text:0000000000000030 .L0 
+     /tmp/ccrSTlVp.s:76     .text:0000000000000058 .L0 
+     /tmp/ccrSTlVp.s:77     .text:000000000000005c .L0 
+     /tmp/ccrSTlVp.s:79     .text:0000000000000060 .L0 
+     /tmp/ccrSTlVp.s:80     .text:0000000000000060 .L0 
+     /tmp/ccrSTlVp.s:82     .text:0000000000000064 .L0 
+     /tmp/ccrSTlVp.s:84     .text:0000000000000068 .L0 
+     /tmp/ccrSTlVp.s:90     .text:0000000000000068 mem_free
+     /tmp/ccrSTlVp.s:93     .text:0000000000000068 .L0 
+     /tmp/ccrSTlVp.s:95     .text:0000000000000068 .L0 
+     /tmp/ccrSTlVp.s:96     .text:000000000000006c .L0 
+     /tmp/ccrSTlVp.s:99     .text:0000000000000074 .L0 
+     /tmp/ccrSTlVp.s:100    .text:0000000000000074 .L0 
+     /tmp/ccrSTlVp.s:102    .text:0000000000000078 .L0 
+     /tmp/ccrSTlVp.s:105    .text:000000000000007c .L0 
+     /tmp/ccrSTlVp.s:106    .text:000000000000007c .L0 
+     /tmp/ccrSTlVp.s:117    .text:00000000000000a0 .L0 
+     /tmp/ccrSTlVp.s:119    .text:00000000000000a8 .L0 
+     /tmp/ccrSTlVp.s:121    .text:00000000000000ac .L0 
+     /tmp/ccrSTlVp.s:122    .text:00000000000000ac .L0 
+     /tmp/ccrSTlVp.s:124    .text:00000000000000b0 .L0 
+     /tmp/ccrSTlVp.s:126    .text:00000000000000b4 .L0 
+     /tmp/ccrSTlVp.s:131    .text:00000000000000b4 .L0 
+     /tmp/ccrSTlVp.s:477    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccrSTlVp.s:856    .debug_str:000000000000011f .LASF22
+     /tmp/ccrSTlVp.s:848    .debug_str:00000000000000d1 .LASF23
+     /tmp/ccrSTlVp.s:834    .debug_str:000000000000005b .LASF24
+     /tmp/ccrSTlVp.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccrSTlVp.s:129    .text:00000000000000b4 .Letext0
+     /tmp/ccrSTlVp.s:818    .debug_line:0000000000000000 .Ldebug_line0
+GAS LISTING /tmp/ccrSTlVp.s 			page 5
 
 
-     /tmp/ccMeJO7G.s:654    .debug_str:0000000000000000 .LASF0
-     /tmp/ccMeJO7G.s:686    .debug_str:0000000000000102 .LASF1
-     /tmp/ccMeJO7G.s:678    .debug_str:00000000000000b5 .LASF2
-     /tmp/ccMeJO7G.s:672    .debug_str:0000000000000099 .LASF4
-     /tmp/ccMeJO7G.s:666    .debug_str:0000000000000051 .LASF3
-     /tmp/ccMeJO7G.s:660    .debug_str:000000000000002a .LASF5
-     /tmp/ccMeJO7G.s:670    .debug_str:0000000000000086 .LASF6
-     /tmp/ccMeJO7G.s:684    .debug_str:00000000000000ef .LASF7
-     /tmp/ccMeJO7G.s:698    .debug_str:0000000000000146 .LASF8
-     /tmp/ccMeJO7G.s:656    .debug_str:000000000000000d .LASF9
-     /tmp/ccMeJO7G.s:658    .debug_str:000000000000001b .LASF10
-     /tmp/ccMeJO7G.s:690    .debug_str:0000000000000125 .LASF11
-     /tmp/ccMeJO7G.s:662    .debug_str:0000000000000031 .LASF12
-     /tmp/ccMeJO7G.s:688    .debug_str:0000000000000115 .LASF13
-     /tmp/ccMeJO7G.s:676    .debug_str:00000000000000a9 .LASF14
-     /tmp/ccMeJO7G.s:682    .debug_str:00000000000000d9 .LASF15
-     /tmp/ccMeJO7G.s:680    .debug_str:00000000000000c3 .LASF16
-     /tmp/ccMeJO7G.s:674    .debug_str:00000000000000a0 .LASF23
-     /tmp/ccMeJO7G.s:80     .text:0000000000000044 .LFB1
-     /tmp/ccMeJO7G.s:120    .text:0000000000000070 .LFE1
-     /tmp/ccMeJO7G.s:694    .debug_str:0000000000000139 .LASF17
-     /tmp/ccMeJO7G.s:578    .debug_loc:0000000000000000 .LLST3
-     /tmp/ccMeJO7G.s:700    .debug_str:0000000000000156 .LASF24
-     /tmp/ccMeJO7G.s:11     .text:0000000000000000 .LFB0
-     /tmp/ccMeJO7G.s:74     .text:0000000000000044 .LFE0
-     /tmp/ccMeJO7G.s:692    .debug_str:0000000000000134 .LASF18
-     /tmp/ccMeJO7G.s:592    .debug_loc:0000000000000039 .LLST0
-     /tmp/ccMeJO7G.s:696    .debug_str:000000000000013f .LASF19
-     /tmp/ccMeJO7G.s:625    .debug_loc:00000000000000b2 .LLST1
-     /tmp/ccMeJO7G.s:632    .debug_loc:00000000000000d5 .LLST2
-     /tmp/ccMeJO7G.s:83     .text:0000000000000044 .LVL6
-     /tmp/ccMeJO7G.s:108    .text:0000000000000060 .LVL7
-     /tmp/ccMeJO7G.s:15     .text:0000000000000000 .LVL0
-     /tmp/ccMeJO7G.s:25     .text:0000000000000010 .LVL1
-     /tmp/ccMeJO7G.s:33     .text:000000000000001c .LVL2
-     /tmp/ccMeJO7G.s:64     .text:0000000000000038 .LVL4
-     /tmp/ccMeJO7G.s:69     .text:000000000000003c .LVL5
-     /tmp/ccMeJO7G.s:53     .text:000000000000002c .LVL3
-     /tmp/ccMeJO7G.s:125    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccrSTlVp.s:820    .debug_str:0000000000000000 .LASF0
+     /tmp/ccrSTlVp.s:854    .debug_str:000000000000010c .LASF1
+     /tmp/ccrSTlVp.s:844    .debug_str:00000000000000ad .LASF2
+     /tmp/ccrSTlVp.s:838    .debug_str:0000000000000091 .LASF4
+     /tmp/ccrSTlVp.s:830    .debug_str:0000000000000041 .LASF3
+     /tmp/ccrSTlVp.s:826    .debug_str:000000000000002a .LASF5
+     /tmp/ccrSTlVp.s:836    .debug_str:000000000000007e .LASF6
+     /tmp/ccrSTlVp.s:852    .debug_str:00000000000000f9 .LASF7
+     /tmp/ccrSTlVp.s:866    .debug_str:0000000000000204 .LASF8
+     /tmp/ccrSTlVp.s:822    .debug_str:000000000000000d .LASF9
+     /tmp/ccrSTlVp.s:824    .debug_str:000000000000001b .LASF10
+     /tmp/ccrSTlVp.s:858    .debug_str:00000000000001e3 .LASF11
+     /tmp/ccrSTlVp.s:828    .debug_str:0000000000000031 .LASF12
+     /tmp/ccrSTlVp.s:870    .debug_str:000000000000021e .LASF13
+     /tmp/ccrSTlVp.s:842    .debug_str:00000000000000a1 .LASF14
+     /tmp/ccrSTlVp.s:850    .debug_str:00000000000000e3 .LASF15
+     /tmp/ccrSTlVp.s:846    .debug_str:00000000000000bb .LASF16
+     /tmp/ccrSTlVp.s:840    .debug_str:0000000000000098 .LASF17
+     /tmp/ccrSTlVp.s:91     .text:0000000000000068 .LFB2
+     /tmp/ccrSTlVp.s:127    .text:00000000000000b4 .LFE2
+     /tmp/ccrSTlVp.s:862    .debug_str:00000000000001f7 .LASF19
+     /tmp/ccrSTlVp.s:739    .debug_loc:0000000000000000 .LLST2
+     /tmp/ccrSTlVp.s:115    .text:00000000000000a0 .LVL9
+     /tmp/ccrSTlVp.s:868    .debug_str:0000000000000214 .LASF18
+     /tmp/ccrSTlVp.s:43     .text:000000000000001c .LFB1
+     /tmp/ccrSTlVp.s:85     .text:0000000000000068 .LFE1
+     /tmp/ccrSTlVp.s:860    .debug_str:00000000000001f2 .LASF20
+     /tmp/ccrSTlVp.s:757    .debug_loc:000000000000004c .LLST0
+     /tmp/ccrSTlVp.s:864    .debug_str:00000000000001fd .LASF21
+     /tmp/ccrSTlVp.s:779    .debug_loc:000000000000009c .LLST1
+     /tmp/ccrSTlVp.s:74     .text:0000000000000058 .LVL6
+     /tmp/ccrSTlVp.s:832    .debug_str:0000000000000053 .LASF25
+     /tmp/ccrSTlVp.s:10     .text:0000000000000000 .LFB0
+     /tmp/ccrSTlVp.s:37     .text:000000000000001c .LFE0
+     /tmp/ccrSTlVp.s:94     .text:0000000000000068 .LVL7
+     /tmp/ccrSTlVp.s:113    .text:0000000000000098 .LVL8
+     /tmp/ccrSTlVp.s:46     .text:000000000000001c .LVL1
+     /tmp/ccrSTlVp.s:56     .text:000000000000002c .LVL2
+     /tmp/ccrSTlVp.s:72     .text:0000000000000050 .LVL5
+     /tmp/ccrSTlVp.s:60     .text:0000000000000030 .LVL3
+     /tmp/ccrSTlVp.s:70     .text:000000000000004c .LVL4
+     /tmp/ccrSTlVp.s:132    .debug_info:0000000000000000 .Ldebug_info0
 
 NO UNDEFINED SYMBOLS

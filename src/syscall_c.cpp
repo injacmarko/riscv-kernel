@@ -1,16 +1,14 @@
 #include "../h/syscall_c.h"
 
-uint64 syscall(uint64 a0, uint64 a1, uint64 a2, uint64 a3, uint64 a4, uint64 a5, uint64 a6, uint64 a7) {
+extern "C" uint64 syscall(uint64 a0, uint64 a1, uint64 a2, uint64 a3, uint64 a4, uint64 a5, uint64 a6, uint64 a7) {
     asm volatile("ecall");
-    uint64 ret;
-    asm volatile("mv %0, a0" : "=r"(ret));
 
-    return ret;
+    return a0;
 }
 
 void* mem_alloc(size_t size) {
     size += 8; // dodaje se 8 bajtova za header
-    size_t mbsize = (size % MEM_BLOCK_SIZE == 0) ? size / MEM_BLOCK_SIZE : size / MEM_BLOCK_SIZE + 1;
+    size_t mbsize = (size + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE;
 
     return (void*)syscall(1, mbsize, 0, 0, 0, 0, 0, 0);
 }

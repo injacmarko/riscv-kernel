@@ -19,4 +19,4 @@ public:
 };
 typedef _thread* thread_t;
 
-int sys_thread_create(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);
+extern "C" int sys_thread_create(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);

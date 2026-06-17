@@ -1,10 +1,8 @@
-build/src/main.o: src/main.c src/../h/syscall_c.h src/../h/../lib/hw.h \
- src/../lib/console.h src/../h/ABI/memory.h
+build/src/main.o: src/main.cpp src/../lib/hw.h src/../lib/console.h \
+ src/../h/kernel/MemoryAllocator.h
 
-src/../h/syscall_c.h:
-
-src/../h/../lib/hw.h:
+src/../lib/hw.h:
 
 src/../lib/console.h:
 
-src/../h/ABI/memory.h:
+src/../h/kernel/MemoryAllocator.h:

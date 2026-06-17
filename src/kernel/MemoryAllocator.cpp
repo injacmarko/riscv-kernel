@@ -1,5 +1,7 @@
 #include "../../h/kernel/MemoryAllocator.h"
 
+MemoryAllocator::FreeMem* MemoryAllocator::fmHead = nullptr;
+
 void MemoryAllocator::initMemory() {
     FreeMem* fm = (FreeMem*)HEAP_START_ADDR;
     fm->size = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR;

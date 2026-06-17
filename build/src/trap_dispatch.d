@@ -1,8 +1,11 @@
-build/src/trap_dispatch.o: src/trap_dispatch.c src/../h/ABI/memory.h \
- src/../h/ABI/../../lib/hw.h src/../lib/console.h
+build/src/trap_dispatch.o: src/trap_dispatch.cpp \
+ src/../h/kernel/MemoryAllocator.h src/../h/kernel/../../lib/hw.h \
+ src/../h/kernel/threads.h src/../lib/console.h
 
-src/../h/ABI/memory.h:
+src/../h/kernel/MemoryAllocator.h:
 
-src/../h/ABI/../../lib/hw.h:
+src/../h/kernel/../../lib/hw.h:
+
+src/../h/kernel/threads.h:
 
 src/../lib/console.h:

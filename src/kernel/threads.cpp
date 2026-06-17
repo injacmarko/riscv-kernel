@@ -1,10 +1,14 @@
-#pragma once
 #include "../../h/kernel/threads.h"
 #include "../../h/kernel/Scheduler.h"
-#include "../../h/syscall_c.h"
+#include "../../h/kernel/MemoryAllocator.h"
+
+void _thread::wrapper(_thread *) {
+
+}
 
 int sys_thread_create(thread_t *handle, void (*start_routine)(void *), void *arg, void *stack_space) {
-    (*handle) = (thread_t)mem_alloc(sizeof(_thread));
+    size_t size = (sizeof(_thread) + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE;
+    (*handle) = (thread_t)MemoryAllocator::memAlloc(size);
 
     (*handle)->sp = (uint64)stack_space;
     (*handle)->stack = (uint64)stack_space - (uint64)DEFAULT_STACK_SIZE + 1;
@@ -19,5 +23,6 @@ int sys_thread_create(thread_t *handle, void (*start_routine)(void *), void *arg
     asm volatile("sd s1, (s0)");
     asm volatile("sd s2, 8(s0)");
 
-    Scheduler::put(*handle);
+    //Scheduler::put(*handle);
+    return 0;
 }

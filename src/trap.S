@@ -4,7 +4,7 @@
 trap_handler:
     #save context
     sd sp, -8(sp)
-    addi sp, sp, -256
+    addi sp, sp, -272
     sd tp, 240(sp)
     sd gp, 232(sp)
     sd ra, 224(sp)
@@ -36,12 +36,20 @@ trap_handler:
     sd a1, 16(sp)
     sd a0, 8(sp)
     csrr t0, scause
+    csrr t1, sepc
+    csrr t2, sstatus
     sd t0, (sp)
+    sd t1, 256(sp)
+    sd t2, 248(sp)
     mv a0, sp
 
     call trap_dispatch
 
     #load context
+    ld t1, 256(sp)
+    ld t2, 248(sp)
+    csrw sstatus, t2
+    csrw sepc, t1(sp)
     ld tp, 240(sp)
     ld gp, 232(sp)
     ld ra, 224(sp)
@@ -72,5 +80,5 @@ trap_handler:
     ld a2, 24(sp)
     ld a1, 16(sp)
     ld a0, 8(sp)
-    ld sp, 248(sp)
+    ld sp, 264(sp)
     sret

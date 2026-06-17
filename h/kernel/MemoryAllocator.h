@@ -6,6 +6,8 @@ public:
     static void initMemory();
     static void* memAlloc(size_t size);
     static int memFree(void*);
+    static size_t blockify(size_t size);
+    static void* allocateStack();
 
 private:
     MemoryAllocator() {};

@@ -1,18 +1,20 @@
 #include "../h/syscall_c.h"
+#include "../h/kernel/MemoryAllocator.h"
 
-extern "C" uint64 syscall(uint64 a0, uint64 a1, uint64 a2, uint64 a3, uint64 a4, uint64 a5, uint64 a6, uint64 a7) {
+extern "C" uint64 syscall(uint64 a0, uint64 a1 = 0, uint64 a2 = 0, uint64 a3 = 0, uint64 a4 = 0, uint64 a5 = 0, uint64 a6 = 0, uint64 a7 = 0) {
     asm volatile("ecall");
-
     return a0;
 }
 
 void* mem_alloc(size_t size) {
-    size += 8; // dodaje se 8 bajtova za header
-    size_t mbsize = (size + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE;
-
-    return (void*)syscall(1, mbsize, 0, 0, 0, 0, 0, 0);
+    return (void*)syscall(1, MemoryAllocator::blockify(size + 16)); // +16 se dodaje zbog header-a
 }
 
 int mem_free(void* start) {
-    return (int)syscall(2, (uint64)start, 0, 0, 0, 0, 0, 0);
+    return (int)syscall(2, (uint64)start);
+}
+
+int thread_create(thread_t *handle, void (*start_routine)(void *), void *arg) {
+    void* stack = MemoryAllocator::allocateStack();
+    return (int)syscall(0x11, (uint64)handle, (uint64)start_routine, (uint64)arg, (uint64)stack);
 }

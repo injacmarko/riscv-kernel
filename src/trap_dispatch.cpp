@@ -1,5 +1,5 @@
 #include "../h/kernel/MemoryAllocator.h"
-#include "../h/kernel/threads.h"
+#include "../h/kernel/KThread.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
 
@@ -32,8 +32,8 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                 case 0x2:
                         tf->a0 = (uint64)MemoryAllocator::memFree((void*)tf->a1);
                         break;
-                    case 0x11:
-                        tf->a0 = sys_thread_create((thread_t*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3, (void*)tf->a4);
+                case 0x11:
+                        tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3, (void*)tf->a4);
                         break;
                 }
                 break;

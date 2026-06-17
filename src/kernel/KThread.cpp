@@ -1,0 +1,42 @@
+#include "../../h/kernel/KThread.h"
+#include "../../h/kernel/Scheduler.h"
+#include "../../h/kernel/MemoryAllocator.h"
+
+KThread* KThread::running = nullptr;
+
+void KThread::wrapper(KThread* t) {
+    t->startRoutine(t->arg);
+
+    //thread_exit kada implementiras
+}
+
+int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void *arg, void *stack_space) {
+    (*handle) = (thread_t)MemoryAllocator::memAlloc(MemoryAllocator::blockify(sizeof(KThread)));
+    if (*handle == nullptr) return -1;
+
+    KThread* t = (KThread*)(*handle);
+
+    t->sp = (uint64)stack_space;
+    t->stackStart = (uint64)stack_space - (uint64)DEFAULT_STACK_SIZE;
+    t->startRoutine = start_routine;
+    t->arg = arg;
+    t->timeSlice = DEFAULT_TIME_SLICE;
+    t->nextReady = nullptr;
+
+    uint64 sstatus = (1 << 5);
+
+    // kreiranje novog konteksta
+    asm volatile("mv s0, %0" : : "r" (t->sp));
+    asm volatile("mv s1, %0" : : "r" (wrapper)); // sepc
+    asm volatile("mv s2, %0" : : "r"(sstatus));
+    asm volatile("mv s3, %0" : : "r" (t));
+    asm volatile("sd s0, -8(s0)\n"
+                 "addi s0, s0, -272\n"
+                 "sd s1, 256(s0)\n"
+                 "sd s2, 248(s0)\n"
+                 "sd s3, 8(s0)");
+    asm volatile("mv %0, s0" : "=r"(t->sp));
+
+    Scheduler::put(t);
+    return 0;
+}

@@ -1,6 +1,14 @@
-#include "../lib/hw.h"
-#include "../lib/console.h"
+#include "../h/kernel/KThread.h"
 #include "../h/kernel/MemoryAllocator.h"
+#include "../lib/console.h"
+
+extern "C" void user_entry(void*) {
+    __putc('h');
+    __putc('i');
+    __putc('\n');
+
+    //userMain();
+}
 
 extern "C" void main() {
     MemoryAllocator::initMemory();
@@ -9,23 +17,10 @@ extern "C" void main() {
     asm volatile("la t0, trap_handler");
     asm volatile("csrw stvec, t0");
 
-    // prelazenje u korisnicki rezim
-    asm volatile("la t0, userMain");
-    asm volatile("csrw sepc, t0");
+    // prelazak u korisnicki rezim
+    thread_t t;
+    void* stack = MemoryAllocator::allocateStack();
+    while (!KThread::threadCreate(&t, &user_entry, nullptr, stack));
 
-    uint64 sstatus;
-    asm volatile("csrr %0, sstatus" : "=r"(sstatus));
-    sstatus &= ~(1 << 8);
-    sstatus |= 1 << 5;
-    asm volatile("csrw sstatus, %0" : : "r"(sstatus));
-
-    asm volatile("ld ra, 8(sp)");
-
-    asm volatile("sret");
-}
-
-extern "C" void userMain() {
-    __putc('h');
-    __putc('i');
-    __putc('\n');
+    // poziv za promenu konteksta
 }

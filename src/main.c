@@ -1,21 +1,15 @@
-#include "../h/syscall_c.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
-#include "../h/ABI/memory.h"
+#include "../h/kernel/MemoryAllocator.h"
 
 void main() {
-    init_memory();
+    MemoryAllocator::initMemory();
 
     // ucitavanje prekidne rutine u stvec
     asm volatile("la t0, trap_handler");
     asm volatile("csrw stvec, t0");
 
     // prelazenje u korisnicki rezim
-    /*void* stack = mem_alloc(DEFAULT_STACK_SIZE);
-    stack = (char*)stack + DEFAULT_STACK_SIZE;
-    stack = (void*)(((uint64)stack/16) * 16);
-    asm volatile("mv sp, %0" : : "r"(stack));*/
-
     asm volatile("la t0, userMain");
     asm volatile("csrw sepc, t0");
 

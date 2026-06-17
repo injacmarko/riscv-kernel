@@ -11,7 +11,7 @@ public:
     void (*start_routine)(void*);
     void* arg;
 
-    _thread* next;
+    _thread* nextS;
 
     static _thread* running;
 

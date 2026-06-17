@@ -1,5 +1,5 @@
-#include "../h/ABI/memory.h"
-#include "../h/ABI/threads.h"
+#include "../h/kernel/MemoryAllocator.h"
+#include "../h/kernel/threads.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
 
@@ -28,11 +28,11 @@ void trap_dispatch(struct trap_frame* tf) {
             case 9:
             case 8:
                 switch (tf->a0) {
-                    case 0x1:
-                        tf->a0 = (uint64)sys_mem_alloc(tf->a1);
+                case 0x1:
+                        tf->a0 = (uint64)MemoryAllocator::memAlloc(tf->a1);
                         break;
-                    case 0x2:
-                        tf->a0 = (uint64)sys_mem_free((void*)tf->a1);
+                case 0x2:
+                        tf->a0 = (uint64)MemoryAllocator::memFree((void*)tf->a1);
                         break;
                     case 0x11:
                         sys_thread_create((void*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3);

@@ -1,12 +1,7 @@
 #pragma once
-#include "../../h/ABI/threads.h"
-
-#include "../../h/Scheduler.h"
+#include "../../h/kernel/threads.h"
+#include "../../h/kernel/Scheduler.h"
 #include "../../h/syscall_c.h"
-
-void yield(_thread* oldt, _thread* newt) {
-
-}
 
 int sys_thread_create(thread_t *handle, void (*start_routine)(void *), void *arg, void *stack_space) {
     (*handle) = (thread_t)mem_alloc(sizeof(_thread));

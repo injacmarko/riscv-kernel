@@ -1,6 +1,7 @@
 #include "../h/kernel/KThread.h"
 #include "../h/kernel/MemoryAllocator.h"
 #include "../lib/console.h"
+#include "../h/kernel/Scheduler.h"
 
 extern "C" void user_entry(void*) {
     __putc('h');
@@ -20,7 +21,10 @@ extern "C" void main() {
     // prelazak u korisnicki rezim
     thread_t t;
     void* stack = MemoryAllocator::allocateStack();
-    while (!KThread::threadCreate(&t, &user_entry, nullptr, stack));
+    while (KThread::threadCreate(&t, &user_entry, nullptr, stack) != 0);
 
     // poziv za promenu konteksta
+    asm volatile("mv %0, sp": "=r"(Scheduler::bootSp));
+    Scheduler::bootSp -= 272;
+    thread_dispatch();
 }

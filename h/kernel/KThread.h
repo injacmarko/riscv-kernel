@@ -6,6 +6,7 @@
 class KThread {
 public:
     static int threadCreate(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);
+    static int threadExit();
     static KThread* running;
     friend class Scheduler;
 

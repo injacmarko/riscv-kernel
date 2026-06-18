@@ -6,15 +6,17 @@ public:
     static void initMemory();
     static void* memAlloc(size_t size);
     static int memFree(void*);
+    // za pretvaranje size u bajtovima u size u blokovima
     static size_t blockify(size_t size);
+    // korisna operacija pa je nudim kao vec upakovanu metodu
     static void* allocateStack();
 
 private:
     MemoryAllocator() {};
-    typedef struct freemem {
+    struct FreeMem {
         size_t size;
-        struct freemem* next;
-    } FreeMem;
+        FreeMem* next;
+    };
     static void tryMerge(FreeMem* fm1, FreeMem* fm2);
     static FreeMem* fmHead;
 };

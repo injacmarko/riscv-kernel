@@ -7,14 +7,22 @@ extern "C" uint64 syscall(uint64 a0, uint64 a1 = 0, uint64 a2 = 0, uint64 a3 = 0
 }
 
 void* mem_alloc(size_t size) {
-    return (void*)syscall(1, MemoryAllocator::blockify(size + 16)); // +16 se dodaje zbog header-a
+    return (void*)syscall(0x1, MemoryAllocator::blockify(size + 16)); // +16 se dodaje zbog header-a
 }
 
 int mem_free(void* start) {
-    return (int)syscall(2, (uint64)start);
+    return (int)syscall(0x2, (uint64)start);
 }
 
 int thread_create(thread_t *handle, void (*start_routine)(void *), void *arg) {
     void* stack = MemoryAllocator::allocateStack();
     return (int)syscall(0x11, (uint64)handle, (uint64)start_routine, (uint64)arg, (uint64)stack);
+}
+
+int thread_exit() {
+    return (int)syscall(0x12);
+}
+
+void thread_dispatch() {
+    syscall(0x13);
 }

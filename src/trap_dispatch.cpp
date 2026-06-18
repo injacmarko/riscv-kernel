@@ -1,5 +1,6 @@
 #include "../h/kernel/MemoryAllocator.h"
 #include "../h/kernel/KThread.h"
+#include "../h/kernel/Scheduler.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
 
@@ -22,6 +23,11 @@ extern "C" void trap_dispatch(trap_frame* tf) {
 
     if (tf->scause >> 63 == 0) {
         sip &= ~(1 << 1);
+        uint64 sepc;
+        asm volatile("ld %0, 256(sp)" : "=r" (sepc));
+        sepc += 4;
+        asm volatile("sd %0, 256(sp)" : : "r" (sepc));
+
         switch (cause) {
             case 9:
             case 8:
@@ -35,6 +41,12 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                 case 0x11:
                         tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3, (void*)tf->a4);
                         break;
+                case 0x12:
+                        tf->a0 = KThread::threadExit();
+                        break;
+                case 0x13:
+                        Scheduler::yield();
+                        break;
                 }
                 break;
             case 2:
@@ -47,11 +59,6 @@ extern "C" void trap_dispatch(trap_frame* tf) {
             default:
                 __putc('d');
         }
-
-        uint64 sepc;
-        asm volatile("csrr %0, sepc" : "=r" (sepc));
-        sepc += 4;
-        asm volatile("csrw sepc, %0" : : "r" (sepc));
     } else {
         if (cause == 1) {
             sip &= ~(1 << 1);

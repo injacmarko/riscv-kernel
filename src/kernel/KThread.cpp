@@ -6,8 +6,17 @@ KThread* KThread::running = nullptr;
 
 void KThread::wrapper(KThread* t) {
     t->startRoutine(t->arg);
+    threadExit();
+}
 
-    //thread_exit kada implementiras
+int KThread::threadExit() {
+    if (MemoryAllocator::memFree((void*)running->stackStart) != 0) return -1;
+    if (MemoryAllocator::memFree((void*)running) != 0) return -2;
+
+    running = nullptr;
+
+    Scheduler::yield();
+    return 0;
 }
 
 int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void *arg, void *stack_space) {

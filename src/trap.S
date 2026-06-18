@@ -42,14 +42,16 @@ trap_handler:
     sd t1, 256(sp)
     sd t2, 248(sp)
     mv a0, sp
+    mv t6, sp
 
     call trap_dispatch
 
     #load context
+    mv sp, t6
     ld t1, 256(sp)
     ld t2, 248(sp)
     csrw sstatus, t2
-    csrw sepc, t1(sp)
+    csrw sepc, t1
     ld tp, 240(sp)
     ld gp, 232(sp)
     ld ra, 224(sp)

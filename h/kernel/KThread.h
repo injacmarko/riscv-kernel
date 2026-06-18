@@ -8,6 +8,8 @@ public:
     static int threadCreate(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);
     static int threadExit();
     static KThread* running;
+    uint64 getSp() { return sp; }
+    void setSp(uint64 new_sp) {sp = new_sp; }
     friend class Scheduler;
 
 private:

@@ -4,9 +4,7 @@
 trap_handler:
     #save context
     sd sp, -8(sp)
-    addi sp, sp, -272
-    sd tp, 240(sp)
-    sd gp, 232(sp)
+    addi sp, sp, -256
     sd ra, 224(sp)
     sd s11, 216(sp)
     sd s10, 208(sp)
@@ -39,21 +37,24 @@ trap_handler:
     csrr t1, sepc
     csrr t2, sstatus
     sd t0, (sp)
-    sd t1, 256(sp)
-    sd t2, 248(sp)
+    sd t1, 240(sp)
+    sd t2, 232(sp)
+
+    #azuriraj sp u trenutnoj niti
     mv a0, sp
-    mv t6, sp
+    call set_sp
 
     call trap_dispatch
 
+    #uzmi sp iz trenutne niti za slucaj da se promenila
+    call get_sp
+    mv sp, a0
+
     #load context
-    mv sp, t6
-    ld t1, 256(sp)
-    ld t2, 248(sp)
+    ld t1, 240(sp)
+    ld t2, 232(sp)
     csrw sstatus, t2
     csrw sepc, t1
-    ld tp, 240(sp)
-    ld gp, 232(sp)
     ld ra, 224(sp)
     ld s11, 216(sp)
     ld s10, 208(sp)
@@ -82,5 +83,5 @@ trap_handler:
     ld a2, 24(sp)
     ld a1, 16(sp)
     ld a0, 8(sp)
-    ld sp, 264(sp)
+    addi sp, sp, 256
     sret

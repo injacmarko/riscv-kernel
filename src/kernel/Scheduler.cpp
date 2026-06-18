@@ -6,8 +6,7 @@ uint64 Scheduler::bootSp = 0;
 
 void Scheduler::yield() {
     put(KThread::running);
-    if (!(KThread::running = get())) asm volatile("mv t6, %0" : : "r"(bootSp));
-    else asm volatile("mv t6, %0" : : "r"(KThread::running->sp));
+    KThread::running = get();
 }
 
 void Scheduler::put(KThread* t) {

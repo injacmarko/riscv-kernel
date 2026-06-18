@@ -40,9 +40,9 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     asm volatile("mv s2, %0" : : "r"(sstatus));
     asm volatile("mv s3, %0" : : "r" (t));
     asm volatile("sd s0, -8(s0)\n"
-                 "addi s0, s0, -272\n"
-                 "sd s1, 256(s0)\n"
-                 "sd s2, 248(s0)\n"
+                 "addi s0, s0, -256\n"
+                 "sd s1, 240(s0)\n"
+                 "sd s2, 232(s0)\n"
                  "sd s3, 8(s0)");
     asm volatile("mv %0, s0" : "=r"(t->sp));
 

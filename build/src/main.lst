@@ -1,4 +1,4 @@
-GAS LISTING /tmp/cccIRfsX.s 			page 1
+GAS LISTING /tmp/cczX0R0s.s 			page 1
 
 
    1              		.file	"main.cpp"
@@ -9,7 +9,7 @@ GAS LISTING /tmp/cccIRfsX.s 			page 1
    6              		.align	2
    7              		.globl	user_entry
    9              	user_entry:
-  10              	.LFB6:
+  10              	.LFB8:
   11              		.file 1 "src/main.cpp"
    1:src/main.cpp  **** #include "../h/kernel/KThread.h"
    2:src/main.cpp  **** #include "../h/kernel/MemoryAllocator.h"
@@ -58,17 +58,17 @@ GAS LISTING /tmp/cccIRfsX.s 			page 1
   41              		.cfi_restore 8
   42              		.cfi_def_cfa 2, 16
   43 003c 13010101 		addi	sp,sp,16
-GAS LISTING /tmp/cccIRfsX.s 			page 2
+GAS LISTING /tmp/cczX0R0s.s 			page 2
 
 
   44              		.cfi_def_cfa_offset 0
   45 0040 67800000 		jr	ra
   46              		.cfi_endproc
-  47              	.LFE6:
+  47              	.LFE8:
   49              		.align	2
   50              		.globl	main
   52              	main:
-  53              	.LFB7:
+  53              	.LFB9:
   13:src/main.cpp  **** 
   14:src/main.cpp  **** extern "C" void main() {
   54              		.loc 1 14 24 is_stmt 1
@@ -118,7 +118,7 @@ GAS LISTING /tmp/cccIRfsX.s 			page 1
   87 0074 93040500 		mv	s1,a0
   88              	.L4:
   24:src/main.cpp  ****     while (KThread::threadCreate(&t, &user_entry, nullptr, stack) != 0);
-GAS LISTING /tmp/cccIRfsX.s 			page 3
+GAS LISTING /tmp/cczX0R0s.s 			page 3
 
 
   89              		.loc 1 24 5 is_stmt 1
@@ -141,13 +141,13 @@ GAS LISTING /tmp/cccIRfsX.s 			page 1
  101              		.loc 1 27 55 is_stmt 0
  102              	#APP
  103              	# 27 "src/main.cpp" 1
-  28              	    Scheduler::bootSp -= 272;
+  28              	    Scheduler::bootSp -= 256;
  104              		mv a5, sp
  105              	# 0 "" 2
  106              		.loc 1 28 5 is_stmt 1
  107              		.loc 1 28 23 is_stmt 0
  108              	#NO_APP
- 109 009c 938707EF 		addi	a5,a5,-272
+ 109 009c 938707F0 		addi	a5,a5,-256
  110 00a0 17070000 		la	a4,_ZN9Scheduler6bootSpE
  110      03370700 
  111 00a8 2330F700 		sd	a5,0(a4)
@@ -170,157 +170,161 @@ GAS LISTING /tmp/cccIRfsX.s 			page 1
  125              		.cfi_def_cfa_offset 0
  126 00c4 67800000 		jr	ra
  127              		.cfi_endproc
- 128              	.LFE7:
+ 128              	.LFE9:
  130              	.Letext0:
  131              		.file 2 "src/../h/kernel/../../lib/hw.h"
  132              		.file 3 "src/../h/kernel/../syscall_c.h"
  133              		.file 4 "src/../h/kernel/KThread.h"
  134              		.file 5 "src/../h/kernel/MemoryAllocator.h"
  135              		.file 6 "src/../lib/console.h"
-GAS LISTING /tmp/cccIRfsX.s 			page 4
+GAS LISTING /tmp/cczX0R0s.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 main.cpp
-     /tmp/cccIRfsX.s:9      .text:0000000000000000 user_entry
-     /tmp/cccIRfsX.s:13     .text:0000000000000000 .L0 
-     /tmp/cccIRfsX.s:14     .text:0000000000000000 .L0 
-     /tmp/cccIRfsX.s:15     .text:0000000000000004 .L0 
-     /tmp/cccIRfsX.s:18     .text:000000000000000c .L0 
-     /tmp/cccIRfsX.s:19     .text:000000000000000c .L0 
-     /tmp/cccIRfsX.s:21     .text:0000000000000010 .L0 
-     /tmp/cccIRfsX.s:23     .text:0000000000000010 .L0 
-     /tmp/cccIRfsX.s:24     .text:0000000000000010 .L0 
-     /tmp/cccIRfsX.s:28     .text:000000000000001c .L0 
-     /tmp/cccIRfsX.s:29     .text:000000000000001c .L0 
-     /tmp/cccIRfsX.s:33     .text:0000000000000028 .L0 
-     /tmp/cccIRfsX.s:34     .text:0000000000000028 .L0 
-     /tmp/cccIRfsX.s:38     .text:0000000000000034 .L0 
-     /tmp/cccIRfsX.s:39     .text:0000000000000038 .L0 
-     /tmp/cccIRfsX.s:41     .text:000000000000003c .L0 
-     /tmp/cccIRfsX.s:42     .text:000000000000003c .L0 
-     /tmp/cccIRfsX.s:44     .text:0000000000000040 .L0 
-     /tmp/cccIRfsX.s:46     .text:0000000000000044 .L0 
-     /tmp/cccIRfsX.s:52     .text:0000000000000044 main
-     /tmp/cccIRfsX.s:55     .text:0000000000000044 .L0 
-     /tmp/cccIRfsX.s:56     .text:0000000000000044 .L0 
-     /tmp/cccIRfsX.s:57     .text:0000000000000048 .L0 
-     /tmp/cccIRfsX.s:61     .text:0000000000000054 .L0 
-     /tmp/cccIRfsX.s:62     .text:0000000000000054 .L0 
-     /tmp/cccIRfsX.s:63     .text:0000000000000054 .L0 
-     /tmp/cccIRfsX.s:65     .text:0000000000000058 .L0 
-     /tmp/cccIRfsX.s:67     .text:0000000000000058 .L0 
-     /tmp/cccIRfsX.s:68     .text:0000000000000058 .L0 
-     /tmp/cccIRfsX.s:71     .text:0000000000000060 .L0 
+     /tmp/cczX0R0s.s:9      .text:0000000000000000 user_entry
+     /tmp/cczX0R0s.s:13     .text:0000000000000000 .L0 
+     /tmp/cczX0R0s.s:14     .text:0000000000000000 .L0 
+     /tmp/cczX0R0s.s:15     .text:0000000000000004 .L0 
+     /tmp/cczX0R0s.s:18     .text:000000000000000c .L0 
+     /tmp/cczX0R0s.s:19     .text:000000000000000c .L0 
+     /tmp/cczX0R0s.s:21     .text:0000000000000010 .L0 
+     /tmp/cczX0R0s.s:23     .text:0000000000000010 .L0 
+     /tmp/cczX0R0s.s:24     .text:0000000000000010 .L0 
+     /tmp/cczX0R0s.s:28     .text:000000000000001c .L0 
+     /tmp/cczX0R0s.s:29     .text:000000000000001c .L0 
+     /tmp/cczX0R0s.s:33     .text:0000000000000028 .L0 
+     /tmp/cczX0R0s.s:34     .text:0000000000000028 .L0 
+     /tmp/cczX0R0s.s:38     .text:0000000000000034 .L0 
+     /tmp/cczX0R0s.s:39     .text:0000000000000038 .L0 
+     /tmp/cczX0R0s.s:41     .text:000000000000003c .L0 
+     /tmp/cczX0R0s.s:42     .text:000000000000003c .L0 
+     /tmp/cczX0R0s.s:44     .text:0000000000000040 .L0 
+     /tmp/cczX0R0s.s:46     .text:0000000000000044 .L0 
+     /tmp/cczX0R0s.s:52     .text:0000000000000044 main
+     /tmp/cczX0R0s.s:55     .text:0000000000000044 .L0 
+     /tmp/cczX0R0s.s:56     .text:0000000000000044 .L0 
+     /tmp/cczX0R0s.s:57     .text:0000000000000048 .L0 
+     /tmp/cczX0R0s.s:61     .text:0000000000000054 .L0 
+     /tmp/cczX0R0s.s:62     .text:0000000000000054 .L0 
+     /tmp/cczX0R0s.s:63     .text:0000000000000054 .L0 
+     /tmp/cczX0R0s.s:65     .text:0000000000000058 .L0 
+     /tmp/cczX0R0s.s:67     .text:0000000000000058 .L0 
+     /tmp/cczX0R0s.s:68     .text:0000000000000058 .L0 
+     /tmp/cczX0R0s.s:71     .text:0000000000000060 .L0 
         src/main.cpp:18     .text:0000000000000060 .L0 
-     /tmp/cccIRfsX.s:77     .text:0000000000000068 .L0 
+     /tmp/cczX0R0s.s:77     .text:0000000000000068 .L0 
         src/main.cpp:19     .text:0000000000000068 .L0 
-     /tmp/cccIRfsX.s:82     .text:000000000000006c .L0 
-     /tmp/cccIRfsX.s:83     .text:000000000000006c .L0 
-     /tmp/cccIRfsX.s:85     .text:000000000000006c .L0 
-     /tmp/cccIRfsX.s:90     .text:0000000000000078 .L0 
-     /tmp/cccIRfsX.s:91     .text:0000000000000078 .L0 
-     /tmp/cccIRfsX.s:92     .text:0000000000000078 .L0 
-     /tmp/cccIRfsX.s:99     .text:0000000000000094 .L0 
-     /tmp/cccIRfsX.s:101    .text:0000000000000098 .L0 
+     /tmp/cczX0R0s.s:82     .text:000000000000006c .L0 
+     /tmp/cczX0R0s.s:83     .text:000000000000006c .L0 
+     /tmp/cczX0R0s.s:85     .text:000000000000006c .L0 
+     /tmp/cczX0R0s.s:90     .text:0000000000000078 .L0 
+     /tmp/cczX0R0s.s:91     .text:0000000000000078 .L0 
+     /tmp/cczX0R0s.s:92     .text:0000000000000078 .L0 
+     /tmp/cczX0R0s.s:99     .text:0000000000000094 .L0 
+     /tmp/cczX0R0s.s:101    .text:0000000000000098 .L0 
         src/main.cpp:27     .text:0000000000000098 .L0 
-     /tmp/cccIRfsX.s:107    .text:000000000000009c .L0 
-     /tmp/cccIRfsX.s:109    .text:000000000000009c .L0 
-     /tmp/cccIRfsX.s:113    .text:00000000000000ac .L0 
-     /tmp/cccIRfsX.s:114    .text:00000000000000ac .L0 
-     /tmp/cccIRfsX.s:117    .text:00000000000000b4 .L0 
-     /tmp/cccIRfsX.s:118    .text:00000000000000b8 .L0 
-     /tmp/cccIRfsX.s:120    .text:00000000000000bc .L0 
-     /tmp/cccIRfsX.s:121    .text:00000000000000bc .L0 
-     /tmp/cccIRfsX.s:123    .text:00000000000000c0 .L0 
-     /tmp/cccIRfsX.s:125    .text:00000000000000c4 .L0 
-     /tmp/cccIRfsX.s:127    .text:00000000000000c8 .L0 
-     /tmp/cccIRfsX.s:136    .text:00000000000000c8 .L0 
+     /tmp/cczX0R0s.s:107    .text:000000000000009c .L0 
+     /tmp/cczX0R0s.s:109    .text:000000000000009c .L0 
+     /tmp/cczX0R0s.s:113    .text:00000000000000ac .L0 
+     /tmp/cczX0R0s.s:114    .text:00000000000000ac .L0 
+     /tmp/cczX0R0s.s:117    .text:00000000000000b4 .L0 
+     /tmp/cczX0R0s.s:118    .text:00000000000000b8 .L0 
+     /tmp/cczX0R0s.s:120    .text:00000000000000bc .L0 
+     /tmp/cczX0R0s.s:121    .text:00000000000000bc .L0 
+     /tmp/cczX0R0s.s:123    .text:00000000000000c0 .L0 
+     /tmp/cczX0R0s.s:125    .text:00000000000000c4 .L0 
+     /tmp/cczX0R0s.s:127    .text:00000000000000c8 .L0 
+     /tmp/cczX0R0s.s:136    .text:00000000000000c8 .L0 
         src/main.cpp:18     .text:0000000000000060 .L0 
-GAS LISTING /tmp/cccIRfsX.s 			page 5
+GAS LISTING /tmp/cczX0R0s.s 			page 5
 
 
-     /tmp/cccIRfsX.s:94     .text:0000000000000080 .L0 
-     /tmp/cccIRfsX.s:110    .text:00000000000000a0 .L0 
-     /tmp/cccIRfsX.s:88     .text:0000000000000078 .L4
-     /tmp/cccIRfsX.s:638    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/cccIRfsX.s:1220   .debug_str:000000000000018c .LASF49
-     /tmp/cccIRfsX.s:1230   .debug_str:0000000000000291 .LASF50
-     /tmp/cccIRfsX.s:1252   .debug_str:000000000000036b .LASF51
-     /tmp/cccIRfsX.s:5      .text:0000000000000000 .Ltext0
-     /tmp/cccIRfsX.s:130    .text:00000000000000c8 .Letext0
-     /tmp/cccIRfsX.s:1166   .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/cccIRfsX.s:1232   .debug_str:000000000000029e .LASF0
-     /tmp/cccIRfsX.s:1210   .debug_str:000000000000014e .LASF1
-     /tmp/cccIRfsX.s:1200   .debug_str:00000000000000f9 .LASF2
-     /tmp/cccIRfsX.s:1176   .debug_str:0000000000000032 .LASF4
-     /tmp/cccIRfsX.s:1208   .debug_str:000000000000013c .LASF3
-     /tmp/cccIRfsX.s:1172   .debug_str:000000000000001d .LASF5
-     /tmp/cccIRfsX.s:1240   .debug_str:00000000000002f6 .LASF6
-     /tmp/cccIRfsX.s:1168   .debug_str:0000000000000000 .LASF7
-     /tmp/cccIRfsX.s:1190   .debug_str:0000000000000078 .LASF8
-     /tmp/cccIRfsX.s:1242   .debug_str:00000000000002fd .LASF9
-     /tmp/cccIRfsX.s:1174   .debug_str:0000000000000024 .LASF10
-     /tmp/cccIRfsX.s:1284   .debug_str:0000000000000457 .LASF11
-     /tmp/cccIRfsX.s:1194   .debug_str:0000000000000093 .LASF12
-     /tmp/cccIRfsX.s:1270   .debug_str:0000000000000409 .LASF13
-     /tmp/cccIRfsX.s:1248   .debug_str:000000000000032c .LASF14
-     /tmp/cccIRfsX.s:1214   .debug_str:000000000000016c .LASF15
-     /tmp/cccIRfsX.s:1184   .debug_str:000000000000004f .LASF16
-     /tmp/cccIRfsX.s:1244   .debug_str:000000000000030d .LASF17
-     /tmp/cccIRfsX.s:1246   .debug_str:0000000000000323 .LASF18
-     /tmp/cccIRfsX.s:1260   .debug_str:00000000000003c9 .LASF52
-     /tmp/cccIRfsX.s:1282   .debug_str:000000000000044f .LASF23
-     /tmp/cccIRfsX.s:1216   .debug_str:0000000000000178 .LASF27
-     /tmp/cccIRfsX.s:1198   .debug_str:00000000000000c8 .LASF29
-     /tmp/cccIRfsX.s:1278   .debug_str:0000000000000437 .LASF35
-     /tmp/cccIRfsX.s:1226   .debug_str:000000000000026e .LASF37
-     /tmp/cccIRfsX.s:1234   .debug_str:00000000000002ab .LASF53
-     /tmp/cccIRfsX.s:1268   .debug_str:00000000000003f9 .LASF39
-     /tmp/cccIRfsX.s:1256   .debug_str:000000000000039e .LASF19
-     /tmp/cccIRfsX.s:1170   .debug_str:0000000000000013 .LASF20
-     /tmp/cccIRfsX.s:1280   .debug_str:0000000000000442 .LASF21
-     /tmp/cccIRfsX.s:1178   .debug_str:0000000000000039 .LASF41
-     /tmp/cccIRfsX.s:1264   .debug_str:00000000000003d8 .LASF43
-     /tmp/cccIRfsX.s:1202   .debug_str:0000000000000107 .LASF22
-     /tmp/cccIRfsX.s:1274   .debug_str:0000000000000422 .LASF24
-     /tmp/cccIRfsX.s:1192   .debug_str:000000000000008b .LASF54
-     /tmp/cccIRfsX.s:1188   .debug_str:0000000000000073 .LASF25
-     /tmp/cccIRfsX.s:1276   .debug_str:0000000000000432 .LASF26
-     /tmp/cccIRfsX.s:1206   .debug_str:0000000000000131 .LASF55
-     /tmp/cccIRfsX.s:1238   .debug_str:00000000000002d3 .LASF56
-     /tmp/cccIRfsX.s:1266   .debug_str:00000000000003f0 .LASF28
-     /tmp/cccIRfsX.s:1204   .debug_str:0000000000000111 .LASF30
-     /tmp/cccIRfsX.s:1182   .debug_str:0000000000000047 .LASF31
-     /tmp/cccIRfsX.s:1236   .debug_str:00000000000002b3 .LASF32
-     /tmp/cccIRfsX.s:1228   .debug_str:0000000000000288 .LASF33
-     /tmp/cccIRfsX.s:1258   .debug_str:00000000000003a9 .LASF34
-     /tmp/cccIRfsX.s:1186   .debug_str:0000000000000065 .LASF36
-     /tmp/cccIRfsX.s:1196   .debug_str:00000000000000a2 .LASF38
-GAS LISTING /tmp/cccIRfsX.s 			page 6
+     /tmp/cczX0R0s.s:94     .text:0000000000000080 .L0 
+     /tmp/cczX0R0s.s:110    .text:00000000000000a0 .L0 
+     /tmp/cczX0R0s.s:88     .text:0000000000000078 .L4
+     /tmp/cczX0R0s.s:665    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cczX0R0s.s:1303   .debug_str:00000000000001a0 .LASF51
+     /tmp/cczX0R0s.s:1315   .debug_str:00000000000002b9 .LASF52
+     /tmp/cczX0R0s.s:1339   .debug_str:000000000000039e .LASF53
+     /tmp/cczX0R0s.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cczX0R0s.s:130    .text:00000000000000c8 .Letext0
+     /tmp/cczX0R0s.s:1245   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cczX0R0s.s:1317   .debug_str:00000000000002c6 .LASF0
+     /tmp/cczX0R0s.s:1291   .debug_str:000000000000014e .LASF1
+     /tmp/cczX0R0s.s:1281   .debug_str:00000000000000fe .LASF2
+     /tmp/cczX0R0s.s:1257   .debug_str:0000000000000039 .LASF4
+     /tmp/cczX0R0s.s:1289   .debug_str:000000000000013c .LASF3
+     /tmp/cczX0R0s.s:1251   .debug_str:000000000000001d .LASF5
+     /tmp/cczX0R0s.s:1325   .debug_str:000000000000031e .LASF6
+     /tmp/cczX0R0s.s:1247   .debug_str:0000000000000000 .LASF7
+     /tmp/cczX0R0s.s:1271   .debug_str:000000000000007d .LASF8
+     /tmp/cczX0R0s.s:1327   .debug_str:0000000000000325 .LASF9
+     /tmp/cczX0R0s.s:1255   .debug_str:000000000000002b .LASF10
+     /tmp/cczX0R0s.s:1371   .debug_str:000000000000048b .LASF11
+     /tmp/cczX0R0s.s:1275   .debug_str:0000000000000098 .LASF12
+     /tmp/cczX0R0s.s:1357   .debug_str:000000000000043d .LASF13
+     /tmp/cczX0R0s.s:1333   .debug_str:0000000000000354 .LASF14
+     /tmp/cczX0R0s.s:1295   .debug_str:000000000000016c .LASF15
+     /tmp/cczX0R0s.s:1265   .debug_str:0000000000000054 .LASF16
+     /tmp/cczX0R0s.s:1329   .debug_str:0000000000000335 .LASF17
+     /tmp/cczX0R0s.s:1331   .debug_str:000000000000034b .LASF18
+     /tmp/cczX0R0s.s:1347   .debug_str:00000000000003fc .LASF54
+     /tmp/cczX0R0s.s:1369   .debug_str:0000000000000483 .LASF27
+     /tmp/cczX0R0s.s:1297   .debug_str:0000000000000178 .LASF19
+     /tmp/cczX0R0s.s:1279   .debug_str:00000000000000cd .LASF21
+     /tmp/cczX0R0s.s:1365   .debug_str:000000000000046b .LASF37
+     /tmp/cczX0R0s.s:1311   .debug_str:0000000000000296 .LASF39
+     /tmp/cczX0R0s.s:1319   .debug_str:00000000000002d3 .LASF55
+     /tmp/cczX0R0s.s:1287   .debug_str:0000000000000136 .LASF56
+     /tmp/cczX0R0s.s:1299   .debug_str:0000000000000185 .LASF57
+     /tmp/cczX0R0s.s:1259   .debug_str:0000000000000040 .LASF20
+     /tmp/cczX0R0s.s:1305   .debug_str:0000000000000264 .LASF22
+     /tmp/cczX0R0s.s:1355   .debug_str:000000000000042d .LASF41
+     /tmp/cczX0R0s.s:1343   .debug_str:00000000000003d1 .LASF23
+     /tmp/cczX0R0s.s:1249   .debug_str:0000000000000013 .LASF24
+     /tmp/cczX0R0s.s:1367   .debug_str:0000000000000476 .LASF25
+     /tmp/cczX0R0s.s:1349   .debug_str:0000000000000404 .LASF43
+     /tmp/cczX0R0s.s:1351   .debug_str:000000000000040c .LASF45
+     /tmp/cczX0R0s.s:1283   .debug_str:000000000000010c .LASF26
+     /tmp/cczX0R0s.s:1361   .debug_str:0000000000000456 .LASF28
+     /tmp/cczX0R0s.s:1273   .debug_str:0000000000000090 .LASF58
+     /tmp/cczX0R0s.s:1269   .debug_str:0000000000000078 .LASF29
+     /tmp/cczX0R0s.s:1363   .debug_str:0000000000000466 .LASF30
+     /tmp/cczX0R0s.s:1337   .debug_str:0000000000000393 .LASF59
+     /tmp/cczX0R0s.s:1323   .debug_str:00000000000002fb .LASF60
+     /tmp/cczX0R0s.s:1353   .debug_str:0000000000000424 .LASF31
+     /tmp/cczX0R0s.s:1285   .debug_str:0000000000000116 .LASF32
+     /tmp/cczX0R0s.s:1263   .debug_str:000000000000004c .LASF33
+     /tmp/cczX0R0s.s:1321   .debug_str:00000000000002db .LASF34
+GAS LISTING /tmp/cczX0R0s.s 			page 6
 
 
-     /tmp/cccIRfsX.s:1224   .debug_str:0000000000000255 .LASF40
-     /tmp/cccIRfsX.s:1272   .debug_str:0000000000000419 .LASF42
-     /tmp/cccIRfsX.s:1250   .debug_str:000000000000033c .LASF44
-     /tmp/cccIRfsX.s:1262   .debug_str:00000000000003d1 .LASF57
-     /tmp/cccIRfsX.s:1222   .debug_str:0000000000000250 .LASF45
-     /tmp/cccIRfsX.s:53     .text:0000000000000044 .LFB7
-     /tmp/cccIRfsX.s:128    .text:00000000000000c8 .LFE7
-     /tmp/cccIRfsX.s:1180   .debug_str:0000000000000041 .LASF58
-     /tmp/cccIRfsX.s:69     .text:0000000000000060 .LVL3
-     /tmp/cccIRfsX.s:86     .text:0000000000000074 .LVL4
-     /tmp/cccIRfsX.s:97     .text:0000000000000094 .LVL5
-     /tmp/cccIRfsX.s:115    .text:00000000000000b4 .LVL6
-     /tmp/cccIRfsX.s:1212   .debug_str:0000000000000161 .LASF46
-     /tmp/cccIRfsX.s:10     .text:0000000000000000 .LFB6
-     /tmp/cccIRfsX.s:47     .text:0000000000000044 .LFE6
-     /tmp/cccIRfsX.s:26     .text:000000000000001c .LVL0
-     /tmp/cccIRfsX.s:31     .text:0000000000000028 .LVL1
-     /tmp/cccIRfsX.s:36     .text:0000000000000034 .LVL2
-     /tmp/cccIRfsX.s:1254   .debug_str:000000000000038e .LASF47
-     /tmp/cccIRfsX.s:1218   .debug_str:0000000000000185 .LASF48
-     /tmp/cccIRfsX.s:137    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/cczX0R0s.s:1313   .debug_str:00000000000002b0 .LASF35
+     /tmp/cczX0R0s.s:1345   .debug_str:00000000000003dc .LASF36
+     /tmp/cczX0R0s.s:1267   .debug_str:000000000000006a .LASF38
+     /tmp/cczX0R0s.s:1277   .debug_str:00000000000000a7 .LASF40
+     /tmp/cczX0R0s.s:1309   .debug_str:000000000000027d .LASF42
+     /tmp/cczX0R0s.s:1359   .debug_str:000000000000044d .LASF44
+     /tmp/cczX0R0s.s:1335   .debug_str:0000000000000364 .LASF46
+     /tmp/cczX0R0s.s:1253   .debug_str:0000000000000024 .LASF61
+     /tmp/cczX0R0s.s:1307   .debug_str:0000000000000278 .LASF47
+     /tmp/cczX0R0s.s:53     .text:0000000000000044 .LFB9
+     /tmp/cczX0R0s.s:128    .text:00000000000000c8 .LFE9
+     /tmp/cczX0R0s.s:1261   .debug_str:0000000000000046 .LASF62
+     /tmp/cczX0R0s.s:69     .text:0000000000000060 .LVL3
+     /tmp/cczX0R0s.s:86     .text:0000000000000074 .LVL4
+     /tmp/cczX0R0s.s:97     .text:0000000000000094 .LVL5
+     /tmp/cczX0R0s.s:115    .text:00000000000000b4 .LVL6
+     /tmp/cczX0R0s.s:1293   .debug_str:0000000000000161 .LASF48
+     /tmp/cczX0R0s.s:10     .text:0000000000000000 .LFB8
+     /tmp/cczX0R0s.s:47     .text:0000000000000044 .LFE8
+     /tmp/cczX0R0s.s:26     .text:000000000000001c .LVL0
+     /tmp/cczX0R0s.s:31     .text:0000000000000028 .LVL1
+     /tmp/cczX0R0s.s:36     .text:0000000000000034 .LVL2
+     /tmp/cczX0R0s.s:1341   .debug_str:00000000000003c1 .LASF49
+     /tmp/cczX0R0s.s:1301   .debug_str:0000000000000199 .LASF50
+     /tmp/cczX0R0s.s:137    .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
 __putc

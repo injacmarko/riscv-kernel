@@ -16,6 +16,14 @@ struct trap_frame {
     uint64 a7;
 };
 
+extern "C" uint64 get_sp() {
+    return KThread::running->getSp();
+}
+
+extern "C" void set_sp(uint64 new_sp) {
+    if (KThread::running) KThread::running->setSp(new_sp);
+}
+
 extern "C" void trap_dispatch(trap_frame* tf) {
     uint64 cause = tf->scause & 0x7FFFFFFFFFFFFFFF;
     uint64 sip;

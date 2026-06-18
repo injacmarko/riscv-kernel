@@ -25,6 +25,6 @@ extern "C" void main() {
 
     // poziv za promenu konteksta
     asm volatile("mv %0, sp": "=r"(Scheduler::bootSp));
-    Scheduler::bootSp -= 272;
+    Scheduler::bootSp -= 256;
     thread_dispatch();
 }

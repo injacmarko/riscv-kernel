@@ -6,7 +6,7 @@ KThread* KThread::running = nullptr;
 
 void KThread::wrapper(KThread* t) {
     t->startRoutine(t->arg);
-    threadExit();
+    thread_exit();
 }
 
 int KThread::threadExit() {
@@ -26,7 +26,7 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     KThread* t = (KThread*)(*handle);
 
     t->sp = (uint64)stack_space;
-    t->stackStart = (uint64)stack_space - (uint64)DEFAULT_STACK_SIZE;
+    t->stackStart = (uint64)stack_space - DEFAULT_STACK_SIZE - MEM_BLOCK_SIZE + 16;
     t->startRoutine = start_routine;
     t->arg = arg;
     t->timeSlice = DEFAULT_TIME_SLICE;

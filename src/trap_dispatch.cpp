@@ -17,11 +17,13 @@ struct trap_frame {
 };
 
 extern "C" uint64 get_sp() {
-    return KThread::running->getSp();
+    if (KThread::running) return KThread::running->getSp();
+    else return Scheduler::bootSp;
 }
 
 extern "C" void set_sp(uint64 new_sp) {
     if (KThread::running) KThread::running->setSp(new_sp);
+    else Scheduler::bootSp = new_sp;
 }
 
 extern "C" void trap_dispatch(trap_frame* tf) {
@@ -32,9 +34,10 @@ extern "C" void trap_dispatch(trap_frame* tf) {
     if (tf->scause >> 63 == 0) {
         sip &= ~(1 << 1);
         uint64 sepc;
-        asm volatile("ld %0, 256(sp)" : "=r" (sepc));
+        asm volatile("mv s0, %0" : : "r"(Scheduler::bootSp));
+        asm volatile("ld %0, 240(s0)" : "=r" (sepc));
         sepc += 4;
-        asm volatile("sd %0, 256(sp)" : : "r" (sepc));
+        asm volatile("sd %0, 240(s0)" : : "r" (sepc));
 
         switch (cause) {
             case 9:

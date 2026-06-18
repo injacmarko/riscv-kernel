@@ -24,7 +24,5 @@ extern "C" void main() {
     while (KThread::threadCreate(&t, &user_entry, nullptr, stack) != 0);
 
     // poziv za promenu konteksta
-    asm volatile("mv %0, sp": "=r"(Scheduler::bootSp));
-    Scheduler::bootSp -= 256;
     thread_dispatch();
 }

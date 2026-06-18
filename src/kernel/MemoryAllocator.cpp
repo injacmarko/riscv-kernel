@@ -9,7 +9,7 @@ size_t MemoryAllocator::blockify(size_t size) {
 void* MemoryAllocator::allocateStack() {
     size_t stack_size = blockify(DEFAULT_STACK_SIZE + 16);
     void* stack_start = memAlloc(stack_size);
-    return (void*)((size_t)stack_start + *((uint64*)stack_start-2));
+    return (void*)((size_t)stack_start + *((uint64*)stack_start-2) - 16);
 }
 
 void MemoryAllocator::initMemory() {
@@ -63,12 +63,16 @@ void* MemoryAllocator::memAlloc(size_t size) {
         tryMerge(remainder, remainder->next);
     }
     *(size_t*)alloc = bsize;
-    alloc = (size_t*)alloc + 2;
+    alloc = (size_t*)alloc + 1;
+    *(uint64*)alloc = headerId;
+    alloc = (uint64*)alloc + 1;
     return alloc;
 }
 
 int MemoryAllocator::memFree(void* start) {
     if (!start) return -1;
+    start = (uint64*)start - 1;
+    if (*(uint64*)start != headerId) return -2;
     start = (size_t*)start - 1;
     size_t size = *(size_t*)start;
 
@@ -79,7 +83,7 @@ int MemoryAllocator::memFree(void* start) {
         fm_prev = fm;
         fm = fm->next;
     }
-    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -2;
+    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -3;
 
     FreeMem* new_fm = (FreeMem*)start;
     new_fm->size = size;
@@ -88,8 +92,8 @@ int MemoryAllocator::memFree(void* start) {
     else fmHead = new_fm;
     new_fm->next = fm;
 
-    tryMerge(fm_prev, new_fm);
     tryMerge(new_fm, fm);
+    tryMerge(fm_prev, new_fm);
 
     return 0;
 }

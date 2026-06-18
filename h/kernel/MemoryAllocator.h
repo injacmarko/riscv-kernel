@@ -19,4 +19,5 @@ private:
     };
     static void tryMerge(FreeMem* fm1, FreeMem* fm2);
     static FreeMem* fmHead;
+    static const uint64 headerId = 0xDEADDEADDEADDEAD;
 };

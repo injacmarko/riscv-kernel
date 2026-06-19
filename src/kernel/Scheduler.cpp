@@ -7,6 +7,7 @@ uint64 Scheduler::bootSp = 0;
 void Scheduler::yield() {
     put(KThread::running);
     KThread::running = get();
+    KThread::timeLeft = DEFAULT_TIME_SLICE;
 }
 
 void Scheduler::put(KThread* t) {
@@ -25,5 +26,6 @@ KThread *Scheduler::get() {
 
     KThread* ret = readyHead;
     readyHead = readyHead->nextReady;
+    ret->nextReady = nullptr;
     return ret;
 }

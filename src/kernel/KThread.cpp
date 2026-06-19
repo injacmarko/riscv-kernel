@@ -3,6 +3,7 @@
 #include "../../h/kernel/MemoryAllocator.h"
 
 KThread* KThread::running = nullptr;
+time_t KThread::timeLeft = 0;
 
 void KThread::wrapper(KThread* t) {
     t->startRoutine(t->arg);
@@ -29,7 +30,6 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     t->stackStart = (uint64)stack_space - DEFAULT_STACK_SIZE - MEM_BLOCK_SIZE + 16;
     t->startRoutine = start_routine;
     t->arg = arg;
-    t->timeSlice = DEFAULT_TIME_SLICE;
     t->nextReady = nullptr;
 
     uint64 sstatus = (1 << 5);

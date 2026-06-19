@@ -34,7 +34,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
     if (tf->scause >> 63 == 0) {
         sip &= ~(1 << 1);
         uint64 sepc;
-        asm volatile("mv s0, %0" : : "r"(Scheduler::bootSp));
+        asm volatile("mv s0, %0" : : "r"(get_sp()));
         asm volatile("ld %0, 240(s0)" : "=r" (sepc));
         sepc += 4;
         asm volatile("sd %0, 240(s0)" : : "r" (sepc));
@@ -73,6 +73,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
     } else {
         if (cause == 1) {
             sip &= ~(1 << 1);
+            if (--KThread::timeLeft == 0) Scheduler::yield();
         }
         if (cause == 9) {
             sip &= ~(1 << 9);

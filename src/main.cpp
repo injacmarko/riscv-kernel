@@ -3,12 +3,14 @@
 #include "../lib/console.h"
 #include "../h/kernel/Scheduler.h"
 
+extern "C" void userMain();
+
 extern "C" void user_entry(void*) {
     __putc('h');
     __putc('i');
     __putc('\n');
 
-    //userMain();
+    userMain();
 }
 
 extern "C" void main() {

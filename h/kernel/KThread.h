@@ -8,7 +8,7 @@ public:
     static int threadCreate(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);
     static int threadExit();
     uint64 getSp() { return sp; }
-    void setSp(uint64 new_sp) {sp = new_sp; }
+    void setSp(uint64 new_sp) { sp = new_sp; }
 
     static KThread* running;
     static time_t timeLeft;
@@ -23,6 +23,7 @@ private:
     void* arg;
     KThread* nextReady;
     KThread* nextBlocked;
+    unsigned blockedWaiting = 0;
 
     static void wrapper(KThread* t);
     static int lockLevel;

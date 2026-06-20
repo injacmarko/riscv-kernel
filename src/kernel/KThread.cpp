@@ -33,6 +33,7 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     t->startRoutine = start_routine;
     t->arg = arg;
     t->nextReady = nullptr;
+    t->nextBlocked = nullptr;
 
     uint64 sstatus = (1 << 5);
 

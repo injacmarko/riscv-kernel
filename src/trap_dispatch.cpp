@@ -1,3 +1,4 @@
+#include "../h/kernel/KSemaphore.h"
 #include "../h/kernel/MemoryAllocator.h"
 #include "../h/kernel/KThread.h"
 #include "../h/kernel/Scheduler.h"
@@ -56,6 +57,44 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                         break;
                 case 0x13:
                         Scheduler::yield();
+                        break;
+                case 0x21:
+                        tf->a0 = KSemaphore::semOpen((sem_t*)tf->a1, (unsigned)tf->a2);
+                        break;
+                case 0x22:
+                        tf->a0 = KSemaphore::semClose((sem_t)tf->a1);
+                        break;
+                case 0x23:
+                        if (*(uint64*)tf->a1 == 0xDEAD) tf->a0 = -1;
+                        else {
+                            KSemaphore* sem = (KSemaphore*)tf->a1;
+                            tf->a0 = sem->wait();
+                            tf->a7 = sem->val;
+                            tf->a7 = sem->val;
+                        }
+                        break;
+                case 0x24:
+                        if (*(uint64*)tf->a1 == 0xDEAD) tf->a0 = -1;
+                        else {
+                            KSemaphore* sem = (KSemaphore*)tf->a1;
+                            tf->a0 = sem->signal();
+                            tf->a7 = sem->val;
+                            tf->a7 = sem->val;
+                        }
+                        break;
+                case 0x25:
+                        if (*(uint64*)tf->a1 == 0xDEAD) tf->a0 = -1;
+                        else {
+                            KSemaphore* sem = (KSemaphore*)tf->a1;
+                            tf->a0 = sem->waitN(tf->a2);
+                        }
+                        break;
+                case 0x26:
+                        if (*(uint64*)tf->a1 == 0xDEAD) tf->a0 = -1;
+                        else {
+                            KSemaphore* sem = (KSemaphore*)tf->a1;
+                            tf->a0 = sem->signalN(tf->a2);
+                        }
                         break;
                 }
                 break;

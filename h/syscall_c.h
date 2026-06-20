@@ -18,3 +18,13 @@ class _sem;
 typedef _sem* sem_t;
 
 extern "C" int sem_open(sem_t* handle, unsigned init);
+
+extern "C" int sem_close(sem_t handle);
+
+extern "C" int sem_wait(sem_t id);
+
+extern "C" int sem_signal(sem_t id);
+
+extern "C" int sem_wait_n(sem_t id, unsigned n);
+
+extern "C" int sem_signal_n(sem_t id, unsigned n);

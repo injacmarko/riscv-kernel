@@ -7,16 +7,19 @@
 class KSemaphore {
 public:
     static int semOpen(sem_t* handle, unsigned init);
-    static int semClose(sem_t* handle);
+    static int semClose(sem_t handle);
 
     int wait();
     int signal();
 
+    int waitN(unsigned n);
+    int signalN(unsigned n);
+
+    int val = 0;
+
 private:
     void block();
     void unblock();
-
-    int val = 0;
-    KThread* blockedHead = nullptr;
-    KThread* blockedTail = nullptr;
+    KThread* blockedHead;
+    KThread* blockedTail;
 };

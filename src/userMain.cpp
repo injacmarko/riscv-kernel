@@ -5,7 +5,7 @@ static int x, y, z;
 static sem_t mutex, xyReady, zReady, finished;
 
 void a(void*) {
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 20; i++) {
         sem_wait(zReady);
         sem_wait(mutex);
         x = i;
@@ -16,11 +16,11 @@ void a(void*) {
         sem_signal(mutex);
         sem_signal(xyReady);
     }
-    sem_signal(finished);
+    sem_signal_n(finished, 2);
 }
 
 void b(void*) {
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 20; i++) {
         sem_wait(xyReady);
         sem_wait(mutex);
         z = x + y;
@@ -34,7 +34,7 @@ void b(void*) {
         sem_signal(mutex);
         sem_signal(zReady);
     }
-    sem_signal(finished);
+    sem_signal_n(finished, 2);
 }
 
 extern "C" void userMain() {
@@ -47,7 +47,7 @@ extern "C" void userMain() {
     thread_create(&t1, &a, 0);
     thread_create(&t2, &b, 0);
 
-    sem_wait_n(finished, 2);
+    sem_wait_n(finished, 4);
     __putc('f');
     __putc('i');
     __putc('n');

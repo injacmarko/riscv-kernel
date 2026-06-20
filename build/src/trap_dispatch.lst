@@ -1,0 +1,947 @@
+GAS LISTING /tmp/ccvMLNy2.s 			page 1
+
+
+   1              		.file	"trap_dispatch.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	get_sp
+   9              	get_sp:
+  10              	.LFB8:
+  11              		.file 1 "src/trap_dispatch.cpp"
+   1:src/trap_dispatch.cpp **** #include "../h/kernel/MemoryAllocator.h"
+   2:src/trap_dispatch.cpp **** #include "../h/kernel/KThread.h"
+   3:src/trap_dispatch.cpp **** #include "../h/kernel/Scheduler.h"
+   4:src/trap_dispatch.cpp **** #include "../lib/hw.h"
+   5:src/trap_dispatch.cpp **** #include "../lib/console.h"
+   6:src/trap_dispatch.cpp **** 
+   7:src/trap_dispatch.cpp **** struct trap_frame {
+   8:src/trap_dispatch.cpp ****     uint64 scause;
+   9:src/trap_dispatch.cpp ****     uint64 a0;
+  10:src/trap_dispatch.cpp ****     uint64 a1;
+  11:src/trap_dispatch.cpp ****     uint64 a2;
+  12:src/trap_dispatch.cpp ****     uint64 a3;
+  13:src/trap_dispatch.cpp ****     uint64 a4;
+  14:src/trap_dispatch.cpp ****     uint64 a5;
+  15:src/trap_dispatch.cpp ****     uint64 a6;
+  16:src/trap_dispatch.cpp ****     uint64 a7;
+  17:src/trap_dispatch.cpp **** };
+  18:src/trap_dispatch.cpp **** 
+  19:src/trap_dispatch.cpp **** extern "C" uint64 get_sp() {
+  12              		.loc 1 19 28
+  13              		.cfi_startproc
+  14 0000 130101FF 		addi	sp,sp,-16
+  15              		.cfi_def_cfa_offset 16
+  16 0004 23348100 		sd	s0,8(sp)
+  17              		.cfi_offset 8, -8
+  18 0008 13040101 		addi	s0,sp,16
+  19              		.cfi_def_cfa 8, 0
+  20:src/trap_dispatch.cpp ****     if (KThread::running) return KThread::running->getSp();
+  20              		.loc 1 20 5
+  21              		.loc 1 20 25 is_stmt 0
+  22 000c 97070000 		la	a5,_ZN7KThread7runningE
+  22      83B70700 
+  23 0014 83B70700 		ld	a5,0(a5)
+  24              		.loc 1 20 5
+  25 0018 638A0700 		beqz	a5,.L2
+  26              		.loc 1 20 27 is_stmt 1 discriminator 1
+  27              	.LVL0:
+  28              	.LBB6:
+  29              	.LBB7:
+  30              		.file 2 "src/../h/kernel/KThread.h"
+   1:src/../h/kernel/KThread.h **** #pragma once
+   2:src/../h/kernel/KThread.h **** #include "../../lib/hw.h"
+   3:src/../h/kernel/KThread.h **** #include "../syscall_c.h"
+   4:src/../h/kernel/KThread.h **** 
+   5:src/../h/kernel/KThread.h **** 
+   6:src/../h/kernel/KThread.h **** class KThread {
+   7:src/../h/kernel/KThread.h **** public:
+GAS LISTING /tmp/ccvMLNy2.s 			page 2
+
+
+   8:src/../h/kernel/KThread.h ****     static int threadCreate(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_
+   9:src/../h/kernel/KThread.h ****     static int threadExit();
+  10:src/../h/kernel/KThread.h ****     uint64 getSp() { return sp; }
+  31              		.loc 2 10 22 discriminator 1
+  32              		.loc 2 10 29 is_stmt 0 discriminator 1
+  33 001c 03B50700 		ld	a0,0(a5)
+  34              	.LVL1:
+  35              	.L1:
+  36              	.LBE7:
+  37              	.LBE6:
+  21:src/trap_dispatch.cpp ****     else return Scheduler::bootSp;
+  22:src/trap_dispatch.cpp **** }
+  38              		.loc 1 22 1
+  39 0020 03348100 		ld	s0,8(sp)
+  40              		.cfi_remember_state
+  41              		.cfi_restore 8
+  42              		.cfi_def_cfa 2, 16
+  43 0024 13010101 		addi	sp,sp,16
+  44              		.cfi_def_cfa_offset 0
+  45 0028 67800000 		jr	ra
+  46              	.L2:
+  47              		.cfi_restore_state
+  21:src/trap_dispatch.cpp ****     else return Scheduler::bootSp;
+  48              		.loc 1 21 10 is_stmt 1
+  21:src/trap_dispatch.cpp ****     else return Scheduler::bootSp;
+  49              		.loc 1 21 28 is_stmt 0
+  50 002c 97070000 		la	a5,_ZN9Scheduler6bootSpE
+  50      83B70700 
+  51 0034 03B50700 		ld	a0,0(a5)
+  52 0038 6FF09FFE 		j	.L1
+  53              		.cfi_endproc
+  54              	.LFE8:
+  56              		.align	2
+  57              		.globl	set_sp
+  59              	set_sp:
+  60              	.LFB9:
+  23:src/trap_dispatch.cpp **** 
+  24:src/trap_dispatch.cpp **** extern "C" void set_sp(uint64 new_sp) {
+  61              		.loc 1 24 39 is_stmt 1
+  62              		.cfi_startproc
+  63              	.LVL2:
+  64 003c 130101FF 		addi	sp,sp,-16
+  65              		.cfi_def_cfa_offset 16
+  66 0040 23348100 		sd	s0,8(sp)
+  67              		.cfi_offset 8, -8
+  68 0044 13040101 		addi	s0,sp,16
+  69              		.cfi_def_cfa 8, 0
+  25:src/trap_dispatch.cpp ****     if (KThread::running) KThread::running->setSp(new_sp);
+  70              		.loc 1 25 5
+  71              		.loc 1 25 25 is_stmt 0
+  72 0048 97070000 		la	a5,_ZN7KThread7runningE
+  72      83B70700 
+  73 0050 83B70700 		ld	a5,0(a5)
+  74              		.loc 1 25 5
+  75 0054 638A0700 		beqz	a5,.L6
+  76              		.loc 1 25 27 is_stmt 1 discriminator 1
+  77              	.LVL3:
+GAS LISTING /tmp/ccvMLNy2.s 			page 3
+
+
+  78              	.LBB8:
+  79              	.LBB9:
+  11:src/../h/kernel/KThread.h ****     void setSp(uint64 new_sp) {sp = new_sp; }
+  80              		.loc 2 11 32 discriminator 1
+  81              		.loc 2 11 35 is_stmt 0 discriminator 1
+  82 0058 23B0A700 		sd	a0,0(a5)
+  83              	.LVL4:
+  84              	.L5:
+  85              	.LBE9:
+  86              	.LBE8:
+  26:src/trap_dispatch.cpp ****     else Scheduler::bootSp = new_sp;
+  27:src/trap_dispatch.cpp **** }
+  87              		.loc 1 27 1
+  88 005c 03348100 		ld	s0,8(sp)
+  89              		.cfi_remember_state
+  90              		.cfi_restore 8
+  91              		.cfi_def_cfa 2, 16
+  92 0060 13010101 		addi	sp,sp,16
+  93              		.cfi_def_cfa_offset 0
+  94 0064 67800000 		jr	ra
+  95              	.L6:
+  96              		.cfi_restore_state
+  26:src/trap_dispatch.cpp ****     else Scheduler::bootSp = new_sp;
+  97              		.loc 1 26 10 is_stmt 1
+  26:src/trap_dispatch.cpp ****     else Scheduler::bootSp = new_sp;
+  98              		.loc 1 26 28 is_stmt 0
+  99 0068 97070000 		la	a5,_ZN9Scheduler6bootSpE
+  99      83B70700 
+ 100 0070 23B0A700 		sd	a0,0(a5)
+ 101              		.loc 1 27 1
+ 102 0074 6FF09FFE 		j	.L5
+ 103              		.cfi_endproc
+ 104              	.LFE9:
+ 106              		.align	2
+ 107              		.globl	trap_dispatch
+ 109              	trap_dispatch:
+ 110              	.LFB10:
+  28:src/trap_dispatch.cpp **** 
+  29:src/trap_dispatch.cpp **** extern "C" void trap_dispatch(trap_frame* tf) {
+ 111              		.loc 1 29 47 is_stmt 1
+ 112              		.cfi_startproc
+ 113              	.LVL5:
+ 114 0078 130101FE 		addi	sp,sp,-32
+ 115              		.cfi_def_cfa_offset 32
+ 116 007c 233C1100 		sd	ra,24(sp)
+ 117 0080 23388100 		sd	s0,16(sp)
+ 118 0084 23349100 		sd	s1,8(sp)
+ 119 0088 23302101 		sd	s2,0(sp)
+ 120              		.cfi_offset 1, -8
+ 121              		.cfi_offset 8, -16
+ 122              		.cfi_offset 9, -24
+ 123              		.cfi_offset 18, -32
+ 124 008c 13040102 		addi	s0,sp,32
+ 125              		.cfi_def_cfa 8, 0
+  30:src/trap_dispatch.cpp ****     uint64 cause = tf->scause & 0x7FFFFFFFFFFFFFFF;
+ 126              		.loc 1 30 5
+ 127              		.loc 1 30 24 is_stmt 0
+GAS LISTING /tmp/ccvMLNy2.s 			page 4
+
+
+ 128 0090 83370500 		ld	a5,0(a0)
+ 129              		.loc 1 30 12
+ 130 0094 9304F0FF 		li	s1,-1
+ 131 0098 93D41400 		srli	s1,s1,1
+ 132 009c B3F49700 		and	s1,a5,s1
+ 133              	.LVL6:
+  31:src/trap_dispatch.cpp **** 
+  32:src/trap_dispatch.cpp ****     if (tf->scause >> 63 == 0) {
+ 134              		.loc 1 32 5 is_stmt 1
+ 135              	.LBB10:
+ 136 00a0 63C60710 		bltz	a5,.L10
+ 137 00a4 13090500 		mv	s2,a0
+ 138              	.LBB11:
+  33:src/trap_dispatch.cpp ****         asm volatile("li t0, 0x200");
+ 139              		.loc 1 33 9
+ 140              		.loc 1 33 37 is_stmt 0
+ 141              	#APP
+ 142              	# 33 "src/trap_dispatch.cpp" 1
+  34              	        asm volatile("csrc sip, t0");
+ 143              		li t0, 0x200
+ 144              	# 0 "" 2
+ 145              		.loc 1 34 9 is_stmt 1
+ 146              		.loc 1 34 37 is_stmt 0
+ 147              	# 34 "src/trap_dispatch.cpp" 1
+  35              	        uint64 sepc;
+ 148              		csrc sip, t0
+ 149              	# 0 "" 2
+ 150              		.loc 1 35 9 is_stmt 1
+  36:src/trap_dispatch.cpp ****         asm volatile("mv s0, %0" : : "r"(get_sp()));
+ 151              		.loc 1 36 9
+ 152              		.loc 1 36 48 is_stmt 0
+ 153              	#NO_APP
+ 154 00b0 97000000 		call	get_sp
+ 154      E7800000 
+ 155              	.LVL7:
+ 156              		.loc 1 36 52
+ 157              	#APP
+ 158              	# 36 "src/trap_dispatch.cpp" 1
+  37              	        asm volatile("ld %0, 240(s0)" : "=r" (sepc));
+ 159              		mv s0, a0
+ 160              	# 0 "" 2
+ 161              		.loc 1 37 9 is_stmt 1
+ 162              		.loc 1 37 53 is_stmt 0
+ 163              	# 37 "src/trap_dispatch.cpp" 1
+  38              	        sepc += 4;
+ 164              		ld a5, 240(s0)
+ 165              	# 0 "" 2
+ 166              	.LVL8:
+ 167              		.loc 1 38 9 is_stmt 1
+ 168              		.loc 1 38 14 is_stmt 0
+ 169              	#NO_APP
+ 170 00c0 93874700 		addi	a5,a5,4
+ 171              	.LVL9:
+  39:src/trap_dispatch.cpp ****         asm volatile("sd %0, 240(s0)" : : "r" (sepc));
+ 172              		.loc 1 39 9 is_stmt 1
+ 173              		.loc 1 39 54 is_stmt 0
+ 174              	#APP
+GAS LISTING /tmp/ccvMLNy2.s 			page 5
+
+
+ 175              	# 39 "src/trap_dispatch.cpp" 1
+  40              	
+  41:src/trap_dispatch.cpp ****         switch (cause) {
+ 176              		sd a5, 240(s0)
+ 177              	# 0 "" 2
+ 178              		.loc 1 41 9 is_stmt 1
+ 179              	#NO_APP
+ 180 00c8 93077000 		li	a5,7
+ 181              	.LVL10:
+ 182 00cc 638CF400 		beq	s1,a5,.L11
+ 183 00d0 63E29702 		bgtu	s1,a5,.L12
+ 184 00d4 93072000 		li	a5,2
+ 185 00d8 638AF40A 		beq	s1,a5,.L13
+ 186 00dc 93075000 		li	a5,5
+ 187 00e0 639EF40A 		bne	s1,a5,.L14
+ 188              	.L11:
+  42:src/trap_dispatch.cpp ****             case 9:
+  43:src/trap_dispatch.cpp ****             case 8:
+  44:src/trap_dispatch.cpp ****                 switch (tf->a0) {
+  45:src/trap_dispatch.cpp ****                 case 0x1:
+  46:src/trap_dispatch.cpp ****                         tf->a0 = (uint64)MemoryAllocator::memAlloc(tf->a1);
+  47:src/trap_dispatch.cpp ****                         break;
+  48:src/trap_dispatch.cpp ****                 case 0x2:
+  49:src/trap_dispatch.cpp ****                         tf->a0 = (uint64)MemoryAllocator::memFree((void*)tf->a1);
+  50:src/trap_dispatch.cpp ****                         break;
+  51:src/trap_dispatch.cpp ****                 case 0x11:
+  52:src/trap_dispatch.cpp ****                         tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (
+  53:src/trap_dispatch.cpp ****                         break;
+  54:src/trap_dispatch.cpp ****                 case 0x12:
+  55:src/trap_dispatch.cpp ****                         tf->a0 = KThread::threadExit();
+  56:src/trap_dispatch.cpp ****                         break;
+  57:src/trap_dispatch.cpp ****                 case 0x13:
+  58:src/trap_dispatch.cpp ****                         Scheduler::yield();
+  59:src/trap_dispatch.cpp ****                         break;
+  60:src/trap_dispatch.cpp ****                 }
+  61:src/trap_dispatch.cpp ****                 break;
+  62:src/trap_dispatch.cpp ****             case 2:
+  63:src/trap_dispatch.cpp ****                 __putc('f');
+  64:src/trap_dispatch.cpp ****                 break;
+  65:src/trap_dispatch.cpp ****             case 5:
+ 189              		.loc 1 65 13
+  66:src/trap_dispatch.cpp ****             case 7:
+ 190              		.loc 1 66 13
+  67:src/trap_dispatch.cpp ****                 __putc('n');
+ 191              		.loc 1 67 17
+ 192              		.loc 1 67 23 is_stmt 0
+ 193 00e4 1305E006 		li	a0,110
+ 194 00e8 97000000 		call	__putc@plt
+ 194      E7800000 
+ 195              	.LVL11:
+  68:src/trap_dispatch.cpp ****                 break;
+ 196              		.loc 1 68 17 is_stmt 1
+ 197 00f0 6F00C00C 		j	.L9
+ 198              	.L12:
+  41:src/trap_dispatch.cpp ****             case 9:
+ 199              		.loc 1 41 9 is_stmt 0
+ 200 00f4 938484FF 		addi	s1,s1,-8
+GAS LISTING /tmp/ccvMLNy2.s 			page 6
+
+
+ 201              	.LVL12:
+ 202 00f8 93071000 		li	a5,1
+ 203 00fc 63E0970A 		bgtu	s1,a5,.L14
+  42:src/trap_dispatch.cpp ****             case 8:
+ 204              		.loc 1 42 13 is_stmt 1
+  43:src/trap_dispatch.cpp ****                 switch (tf->a0) {
+ 205              		.loc 1 43 13
+  44:src/trap_dispatch.cpp ****                 case 0x1:
+ 206              		.loc 1 44 17
+  44:src/trap_dispatch.cpp ****                 case 0x1:
+ 207              		.loc 1 44 29 is_stmt 0
+ 208 0100 83378900 		ld	a5,8(s2)
+ 209 0104 13073001 		li	a4,19
+ 210 0108 636AF70A 		bgtu	a5,a4,.L9
+ 211 010c 93972700 		slli	a5,a5,2
+ 212 0110 17070000 		lla	a4,.L17
+ 212      13070700 
+ 213 0118 B387E700 		add	a5,a5,a4
+ 214 011c 83A70700 		lw	a5,0(a5)
+ 215 0120 B387E700 		add	a5,a5,a4
+ 216 0124 67800700 		jr	a5
+ 217              		.section	.rodata
+ 218              		.align	2
+ 219              		.align	2
+ 220              	.L17:
+ 221 0000 00000000 		.word	.L9-.L17
+ 222 0004 00000000 		.word	.L21-.L17
+ 223 0008 00000000 		.word	.L20-.L17
+ 224 000c 00000000 		.word	.L9-.L17
+ 225 0010 00000000 		.word	.L9-.L17
+ 226 0014 00000000 		.word	.L9-.L17
+ 227 0018 00000000 		.word	.L9-.L17
+ 228 001c 00000000 		.word	.L9-.L17
+ 229 0020 00000000 		.word	.L9-.L17
+ 230 0024 00000000 		.word	.L9-.L17
+ 231 0028 00000000 		.word	.L9-.L17
+ 232 002c 00000000 		.word	.L9-.L17
+ 233 0030 00000000 		.word	.L9-.L17
+ 234 0034 00000000 		.word	.L9-.L17
+ 235 0038 00000000 		.word	.L9-.L17
+ 236 003c 00000000 		.word	.L9-.L17
+ 237 0040 00000000 		.word	.L9-.L17
+ 238 0044 00000000 		.word	.L19-.L17
+ 239 0048 00000000 		.word	.L18-.L17
+ 240 004c 00000000 		.word	.L16-.L17
+ 241              		.text
+ 242              	.L21:
+  45:src/trap_dispatch.cpp ****                         tf->a0 = (uint64)MemoryAllocator::memAlloc(tf->a1);
+ 243              		.loc 1 45 17 is_stmt 1
+  46:src/trap_dispatch.cpp ****                         break;
+ 244              		.loc 1 46 25
+  46:src/trap_dispatch.cpp ****                         break;
+ 245              		.loc 1 46 67 is_stmt 0
+ 246 0128 03350901 		ld	a0,16(s2)
+ 247 012c 97000000 		call	_ZN15MemoryAllocator8memAllocEm@plt
+ 247      E7800000 
+ 248              	.LVL13:
+GAS LISTING /tmp/ccvMLNy2.s 			page 7
+
+
+  46:src/trap_dispatch.cpp ****                         break;
+ 249              		.loc 1 46 32
+ 250 0134 2334A900 		sd	a0,8(s2)
+  47:src/trap_dispatch.cpp ****                 case 0x2:
+ 251              		.loc 1 47 25 is_stmt 1
+ 252 0138 6F004008 		j	.L9
+ 253              	.L20:
+  48:src/trap_dispatch.cpp ****                         tf->a0 = (uint64)MemoryAllocator::memFree((void*)tf->a1);
+ 254              		.loc 1 48 17
+  49:src/trap_dispatch.cpp ****                         break;
+ 255              		.loc 1 49 25
+  49:src/trap_dispatch.cpp ****                         break;
+ 256              		.loc 1 49 66 is_stmt 0
+ 257 013c 03350901 		ld	a0,16(s2)
+ 258 0140 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+ 258      E7800000 
+ 259              	.LVL14:
+  49:src/trap_dispatch.cpp ****                         break;
+ 260              		.loc 1 49 32
+ 261 0148 2334A900 		sd	a0,8(s2)
+  50:src/trap_dispatch.cpp ****                 case 0x11:
+ 262              		.loc 1 50 25 is_stmt 1
+ 263 014c 6F000007 		j	.L9
+ 264              	.L19:
+  51:src/trap_dispatch.cpp ****                         tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (
+ 265              		.loc 1 51 17
+  52:src/trap_dispatch.cpp ****                         break;
+ 266              		.loc 1 52 25
+  52:src/trap_dispatch.cpp ****                         break;
+ 267              		.loc 1 52 55 is_stmt 0
+ 268 0150 83368902 		ld	a3,40(s2)
+ 269 0154 03360902 		ld	a2,32(s2)
+ 270 0158 83358901 		ld	a1,24(s2)
+ 271 015c 03350901 		ld	a0,16(s2)
+ 272 0160 97000000 		call	_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_@plt
+ 272      E7800000 
+ 273              	.LVL15:
+  52:src/trap_dispatch.cpp ****                         break;
+ 274              		.loc 1 52 32
+ 275 0168 2334A900 		sd	a0,8(s2)
+  53:src/trap_dispatch.cpp ****                 case 0x12:
+ 276              		.loc 1 53 25 is_stmt 1
+ 277 016c 6F000005 		j	.L9
+ 278              	.L18:
+  54:src/trap_dispatch.cpp ****                         tf->a0 = KThread::threadExit();
+ 279              		.loc 1 54 17
+  55:src/trap_dispatch.cpp ****                         break;
+ 280              		.loc 1 55 25
+  55:src/trap_dispatch.cpp ****                         break;
+ 281              		.loc 1 55 53 is_stmt 0
+ 282 0170 97000000 		call	_ZN7KThread10threadExitEv@plt
+ 282      E7800000 
+ 283              	.LVL16:
+  55:src/trap_dispatch.cpp ****                         break;
+ 284              		.loc 1 55 32
+ 285 0178 2334A900 		sd	a0,8(s2)
+  56:src/trap_dispatch.cpp ****                 case 0x13:
+GAS LISTING /tmp/ccvMLNy2.s 			page 8
+
+
+ 286              		.loc 1 56 25 is_stmt 1
+ 287 017c 6F000004 		j	.L9
+ 288              	.L16:
+  57:src/trap_dispatch.cpp ****                         Scheduler::yield();
+ 289              		.loc 1 57 17
+  58:src/trap_dispatch.cpp ****                         break;
+ 290              		.loc 1 58 25
+  58:src/trap_dispatch.cpp ****                         break;
+ 291              		.loc 1 58 41 is_stmt 0
+ 292 0180 97000000 		call	_ZN9Scheduler5yieldEv@plt
+ 292      E7800000 
+ 293              	.LVL17:
+  59:src/trap_dispatch.cpp ****                 }
+ 294              		.loc 1 59 25 is_stmt 1
+ 295 0188 6F004003 		j	.L9
+ 296              	.LVL18:
+ 297              	.L13:
+  62:src/trap_dispatch.cpp ****                 __putc('f');
+ 298              		.loc 1 62 13
+  63:src/trap_dispatch.cpp ****                 break;
+ 299              		.loc 1 63 17
+  63:src/trap_dispatch.cpp ****                 break;
+ 300              		.loc 1 63 23 is_stmt 0
+ 301 018c 13056006 		li	a0,102
+ 302 0190 97000000 		call	__putc@plt
+ 302      E7800000 
+ 303              	.LVL19:
+  64:src/trap_dispatch.cpp ****             case 5:
+ 304              		.loc 1 64 17 is_stmt 1
+ 305 0198 6F004002 		j	.L9
+ 306              	.LVL20:
+ 307              	.L14:
+  69:src/trap_dispatch.cpp ****             default:
+ 308              		.loc 1 69 13
+  70:src/trap_dispatch.cpp ****                 __putc('d');
+ 309              		.loc 1 70 17
+ 310              		.loc 1 70 23 is_stmt 0
+ 311 019c 13054006 		li	a0,100
+ 312 01a0 97000000 		call	__putc@plt
+ 312      E7800000 
+ 313              	.LVL21:
+ 314 01a8 6F004001 		j	.L9
+ 315              	.LVL22:
+ 316              	.L10:
+ 317              	.LBE11:
+ 318              	.LBB12:
+  71:src/trap_dispatch.cpp ****         }
+  72:src/trap_dispatch.cpp ****     } else {
+  73:src/trap_dispatch.cpp ****         if (cause == 1) {
+ 319              		.loc 1 73 9 is_stmt 1
+ 320 01ac 93071000 		li	a5,1
+ 321 01b0 6382F402 		beq	s1,a5,.L24
+ 322              	.LVL23:
+ 323              	.L22:
+  74:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x2");
+  75:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+GAS LISTING /tmp/ccvMLNy2.s 			page 9
+
+
+  77:src/trap_dispatch.cpp ****         }
+  78:src/trap_dispatch.cpp ****         if (cause == 9) {
+ 324              		.loc 1 78 9
+ 325              	.LBB13:
+ 326 01b4 93079000 		li	a5,9
+ 327 01b8 6384F404 		beq	s1,a5,.L25
+ 328              	.LVL24:
+ 329              	.L9:
+ 330              	.LBE13:
+ 331              	.LBE12:
+ 332              	.LBE10:
+  79:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x200");
+  80:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+  81:src/trap_dispatch.cpp ****             int id = plic_claim();
+  82:src/trap_dispatch.cpp ****             plic_complete(id);
+  83:src/trap_dispatch.cpp ****         }
+  84:src/trap_dispatch.cpp ****     }
+  85:src/trap_dispatch.cpp **** }...
+ 333              		.loc 1 85 1 is_stmt 0
+ 334 01bc 83308101 		ld	ra,24(sp)
+ 335              		.cfi_remember_state
+ 336              		.cfi_restore 1
+ 337 01c0 03340101 		ld	s0,16(sp)
+ 338              		.cfi_restore 8
+ 339              		.cfi_def_cfa 2, 32
+ 340 01c4 83348100 		ld	s1,8(sp)
+ 341              		.cfi_restore 9
+ 342 01c8 03390100 		ld	s2,0(sp)
+ 343              		.cfi_restore 18
+ 344 01cc 13010102 		addi	sp,sp,32
+ 345              		.cfi_def_cfa_offset 0
+ 346 01d0 67800000 		jr	ra
+ 347              	.LVL25:
+ 348              	.L24:
+ 349              		.cfi_restore_state
+ 350              	.LBB17:
+ 351              	.LBB16:
+  74:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x2");
+ 352              		.loc 1 74 13 is_stmt 1
+  74:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x2");
+ 353              		.loc 1 74 39 is_stmt 0
+ 354              	#APP
+ 355              	# 74 "src/trap_dispatch.cpp" 1
+  75:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+ 356              		li t0, 0x2
+ 357              	# 0 "" 2
+ 358              		.loc 1 75 13 is_stmt 1
+  75:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+ 359              		.loc 1 75 41 is_stmt 0
+ 360              	# 75 "src/trap_dispatch.cpp" 1
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 361              		csrc sip, t0
+ 362              	# 0 "" 2
+ 363              		.loc 1 76 13 is_stmt 1
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 364              		.loc 1 76 17 is_stmt 0
+ 365              	#NO_APP
+GAS LISTING /tmp/ccvMLNy2.s 			page 10
+
+
+ 366 01dc 17070000 		la	a4,_ZN7KThread8timeLeftE
+ 366      03370700 
+ 367 01e4 83370700 		ld	a5,0(a4)
+ 368 01e8 9387F7FF 		addi	a5,a5,-1
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 369              		.loc 1 76 37
+ 370 01ec 2330F700 		sd	a5,0(a4)
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 371              		.loc 1 76 13
+ 372 01f0 E39207FC 		bnez	a5,.L22
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 373              		.loc 1 76 43 is_stmt 1 discriminator 1
+  76:src/trap_dispatch.cpp ****             if (--KThread::timeLeft == 0) Scheduler::yield();
+ 374              		.loc 1 76 59 is_stmt 0 discriminator 1
+ 375 01f4 97000000 		call	_ZN9Scheduler5yieldEv@plt
+ 375      E7800000 
+ 376              	.LVL26:
+ 377 01fc 6FF09FFB 		j	.L22
+ 378              	.L25:
+ 379              	.LBB15:
+ 380              	.LBB14:
+  79:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x200");
+ 381              		.loc 1 79 13 is_stmt 1
+  79:src/trap_dispatch.cpp ****             asm volatile("li t0, 0x200");
+ 382              		.loc 1 79 41 is_stmt 0
+ 383              	#APP
+ 384              	# 79 "src/trap_dispatch.cpp" 1
+  80:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+ 385              		li t0, 0x200
+ 386              	# 0 "" 2
+ 387              		.loc 1 80 13 is_stmt 1
+  80:src/trap_dispatch.cpp ****             asm volatile("csrc sip, t0");
+ 388              		.loc 1 80 41 is_stmt 0
+ 389              	# 80 "src/trap_dispatch.cpp" 1
+  81:src/trap_dispatch.cpp ****             int id = plic_claim();
+ 390              		csrc sip, t0
+ 391              	# 0 "" 2
+ 392              		.loc 1 81 13 is_stmt 1
+  81:src/trap_dispatch.cpp ****             int id = plic_claim();
+ 393              		.loc 1 81 32 is_stmt 0
+ 394              	#NO_APP
+ 395 0208 97000000 		call	plic_claim@plt
+ 395      E7800000 
+ 396              	.LVL27:
+  82:src/trap_dispatch.cpp ****             plic_complete(id);
+ 397              		.loc 1 82 13 is_stmt 1
+  82:src/trap_dispatch.cpp ****             plic_complete(id);
+ 398              		.loc 1 82 26 is_stmt 0
+ 399 0210 97000000 		call	plic_complete@plt
+ 399      E7800000 
+ 400              	.LVL28:
+ 401              	.LBE14:
+ 402              	.LBE15:
+ 403              	.LBE16:
+ 404              	.LBE17:
+ 405              		.loc 1 85 1
+ 406 0218 6FF05FFA 		j	.L9
+GAS LISTING /tmp/ccvMLNy2.s 			page 11
+
+
+ 407              		.cfi_endproc
+ 408              	.LFE10:
+ 410              	.Letext0:
+ 411              		.file 3 "src/../h/kernel/../../lib/hw.h"
+ 412              		.file 4 "src/../h/kernel/MemoryAllocator.h"
+ 413              		.file 5 "src/../h/kernel/../syscall_c.h"
+ 414              		.file 6 "src/../h/kernel/Scheduler.h"
+ 415              		.file 7 "src/../lib/console.h"
+GAS LISTING /tmp/ccvMLNy2.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 trap_dispatch.cpp
+     /tmp/ccvMLNy2.s:9      .text:0000000000000000 get_sp
+     /tmp/ccvMLNy2.s:13     .text:0000000000000000 .L0 
+     /tmp/ccvMLNy2.s:14     .text:0000000000000000 .L0 
+     /tmp/ccvMLNy2.s:15     .text:0000000000000004 .L0 
+     /tmp/ccvMLNy2.s:17     .text:0000000000000008 .L0 
+     /tmp/ccvMLNy2.s:19     .text:000000000000000c .L0 
+     /tmp/ccvMLNy2.s:21     .text:000000000000000c .L0 
+     /tmp/ccvMLNy2.s:22     .text:000000000000000c .L0 
+     /tmp/ccvMLNy2.s:25     .text:0000000000000018 .L0 
+     /tmp/ccvMLNy2.s:31     .text:000000000000001c .L0 
+     /tmp/ccvMLNy2.s:32     .text:000000000000001c .L0 
+     /tmp/ccvMLNy2.s:33     .text:000000000000001c .L0 
+     /tmp/ccvMLNy2.s:39     .text:0000000000000020 .L0 
+     /tmp/ccvMLNy2.s:40     .text:0000000000000024 .L0 
+     /tmp/ccvMLNy2.s:41     .text:0000000000000024 .L0 
+     /tmp/ccvMLNy2.s:42     .text:0000000000000024 .L0 
+     /tmp/ccvMLNy2.s:44     .text:0000000000000028 .L0 
+     /tmp/ccvMLNy2.s:47     .text:000000000000002c .L0 
+     /tmp/ccvMLNy2.s:49     .text:000000000000002c .L0 
+     /tmp/ccvMLNy2.s:50     .text:000000000000002c .L0 
+     /tmp/ccvMLNy2.s:53     .text:000000000000003c .L0 
+     /tmp/ccvMLNy2.s:59     .text:000000000000003c set_sp
+     /tmp/ccvMLNy2.s:62     .text:000000000000003c .L0 
+     /tmp/ccvMLNy2.s:64     .text:000000000000003c .L0 
+     /tmp/ccvMLNy2.s:65     .text:0000000000000040 .L0 
+     /tmp/ccvMLNy2.s:67     .text:0000000000000044 .L0 
+     /tmp/ccvMLNy2.s:69     .text:0000000000000048 .L0 
+     /tmp/ccvMLNy2.s:71     .text:0000000000000048 .L0 
+     /tmp/ccvMLNy2.s:72     .text:0000000000000048 .L0 
+     /tmp/ccvMLNy2.s:75     .text:0000000000000054 .L0 
+     /tmp/ccvMLNy2.s:80     .text:0000000000000058 .L0 
+     /tmp/ccvMLNy2.s:81     .text:0000000000000058 .L0 
+     /tmp/ccvMLNy2.s:82     .text:0000000000000058 .L0 
+     /tmp/ccvMLNy2.s:88     .text:000000000000005c .L0 
+     /tmp/ccvMLNy2.s:89     .text:0000000000000060 .L0 
+     /tmp/ccvMLNy2.s:90     .text:0000000000000060 .L0 
+     /tmp/ccvMLNy2.s:91     .text:0000000000000060 .L0 
+     /tmp/ccvMLNy2.s:93     .text:0000000000000064 .L0 
+     /tmp/ccvMLNy2.s:96     .text:0000000000000068 .L0 
+     /tmp/ccvMLNy2.s:98     .text:0000000000000068 .L0 
+     /tmp/ccvMLNy2.s:99     .text:0000000000000068 .L0 
+     /tmp/ccvMLNy2.s:102    .text:0000000000000074 .L0 
+     /tmp/ccvMLNy2.s:103    .text:0000000000000078 .L0 
+     /tmp/ccvMLNy2.s:109    .text:0000000000000078 trap_dispatch
+     /tmp/ccvMLNy2.s:112    .text:0000000000000078 .L0 
+     /tmp/ccvMLNy2.s:114    .text:0000000000000078 .L0 
+     /tmp/ccvMLNy2.s:115    .text:000000000000007c .L0 
+     /tmp/ccvMLNy2.s:120    .text:000000000000008c .L0 
+     /tmp/ccvMLNy2.s:121    .text:000000000000008c .L0 
+     /tmp/ccvMLNy2.s:122    .text:000000000000008c .L0 
+     /tmp/ccvMLNy2.s:123    .text:000000000000008c .L0 
+     /tmp/ccvMLNy2.s:125    .text:0000000000000090 .L0 
+     /tmp/ccvMLNy2.s:127    .text:0000000000000090 .L0 
+     /tmp/ccvMLNy2.s:128    .text:0000000000000090 .L0 
+     /tmp/ccvMLNy2.s:130    .text:0000000000000094 .L0 
+GAS LISTING /tmp/ccvMLNy2.s 			page 13
+
+
+     /tmp/ccvMLNy2.s:136    .text:00000000000000a0 .L0 
+     /tmp/ccvMLNy2.s:140    .text:00000000000000a8 .L0 
+src/trap_dispatch.cpp:33     .text:00000000000000a8 .L0 
+     /tmp/ccvMLNy2.s:146    .text:00000000000000ac .L0 
+src/trap_dispatch.cpp:34     .text:00000000000000ac .L0 
+     /tmp/ccvMLNy2.s:151    .text:00000000000000b0 .L0 
+     /tmp/ccvMLNy2.s:152    .text:00000000000000b0 .L0 
+     /tmp/ccvMLNy2.s:154    .text:00000000000000b0 .L0 
+src/trap_dispatch.cpp:36     .text:00000000000000b8 .L0 
+     /tmp/ccvMLNy2.s:162    .text:00000000000000bc .L0 
+src/trap_dispatch.cpp:37     .text:00000000000000bc .L0 
+     /tmp/ccvMLNy2.s:168    .text:00000000000000c0 .L0 
+     /tmp/ccvMLNy2.s:170    .text:00000000000000c0 .L0 
+     /tmp/ccvMLNy2.s:173    .text:00000000000000c4 .L0 
+src/trap_dispatch.cpp:39     .text:00000000000000c4 .L0 
+     /tmp/ccvMLNy2.s:180    .text:00000000000000c8 .L0 
+     /tmp/ccvMLNy2.s:190    .text:00000000000000e4 .L0 
+     /tmp/ccvMLNy2.s:191    .text:00000000000000e4 .L0 
+     /tmp/ccvMLNy2.s:192    .text:00000000000000e4 .L0 
+     /tmp/ccvMLNy2.s:193    .text:00000000000000e4 .L0 
+     /tmp/ccvMLNy2.s:197    .text:00000000000000f0 .L0 
+     /tmp/ccvMLNy2.s:200    .text:00000000000000f4 .L0 
+     /tmp/ccvMLNy2.s:205    .text:0000000000000100 .L0 
+     /tmp/ccvMLNy2.s:206    .text:0000000000000100 .L0 
+     /tmp/ccvMLNy2.s:207    .text:0000000000000100 .L0 
+     /tmp/ccvMLNy2.s:208    .text:0000000000000100 .L0 
+     /tmp/ccvMLNy2.s:244    .text:0000000000000128 .L0 
+     /tmp/ccvMLNy2.s:245    .text:0000000000000128 .L0 
+     /tmp/ccvMLNy2.s:246    .text:0000000000000128 .L0 
+     /tmp/ccvMLNy2.s:250    .text:0000000000000134 .L0 
+     /tmp/ccvMLNy2.s:252    .text:0000000000000138 .L0 
+     /tmp/ccvMLNy2.s:255    .text:000000000000013c .L0 
+     /tmp/ccvMLNy2.s:256    .text:000000000000013c .L0 
+     /tmp/ccvMLNy2.s:257    .text:000000000000013c .L0 
+     /tmp/ccvMLNy2.s:261    .text:0000000000000148 .L0 
+     /tmp/ccvMLNy2.s:263    .text:000000000000014c .L0 
+     /tmp/ccvMLNy2.s:266    .text:0000000000000150 .L0 
+     /tmp/ccvMLNy2.s:267    .text:0000000000000150 .L0 
+     /tmp/ccvMLNy2.s:268    .text:0000000000000150 .L0 
+     /tmp/ccvMLNy2.s:275    .text:0000000000000168 .L0 
+     /tmp/ccvMLNy2.s:277    .text:000000000000016c .L0 
+     /tmp/ccvMLNy2.s:280    .text:0000000000000170 .L0 
+     /tmp/ccvMLNy2.s:281    .text:0000000000000170 .L0 
+     /tmp/ccvMLNy2.s:282    .text:0000000000000170 .L0 
+     /tmp/ccvMLNy2.s:285    .text:0000000000000178 .L0 
+     /tmp/ccvMLNy2.s:287    .text:000000000000017c .L0 
+     /tmp/ccvMLNy2.s:290    .text:0000000000000180 .L0 
+     /tmp/ccvMLNy2.s:291    .text:0000000000000180 .L0 
+     /tmp/ccvMLNy2.s:292    .text:0000000000000180 .L0 
+     /tmp/ccvMLNy2.s:295    .text:0000000000000188 .L0 
+     /tmp/ccvMLNy2.s:299    .text:000000000000018c .L0 
+     /tmp/ccvMLNy2.s:300    .text:000000000000018c .L0 
+     /tmp/ccvMLNy2.s:301    .text:000000000000018c .L0 
+     /tmp/ccvMLNy2.s:305    .text:0000000000000198 .L0 
+     /tmp/ccvMLNy2.s:309    .text:000000000000019c .L0 
+     /tmp/ccvMLNy2.s:310    .text:000000000000019c .L0 
+     /tmp/ccvMLNy2.s:311    .text:000000000000019c .L0 
+GAS LISTING /tmp/ccvMLNy2.s 			page 14
+
+
+     /tmp/ccvMLNy2.s:320    .text:00000000000001ac .L0 
+     /tmp/ccvMLNy2.s:326    .text:00000000000001b4 .L0 
+     /tmp/ccvMLNy2.s:334    .text:00000000000001bc .L0 
+     /tmp/ccvMLNy2.s:335    .text:00000000000001c0 .L0 
+     /tmp/ccvMLNy2.s:336    .text:00000000000001c0 .L0 
+     /tmp/ccvMLNy2.s:338    .text:00000000000001c4 .L0 
+     /tmp/ccvMLNy2.s:339    .text:00000000000001c4 .L0 
+     /tmp/ccvMLNy2.s:341    .text:00000000000001c8 .L0 
+     /tmp/ccvMLNy2.s:343    .text:00000000000001cc .L0 
+     /tmp/ccvMLNy2.s:345    .text:00000000000001d0 .L0 
+     /tmp/ccvMLNy2.s:349    .text:00000000000001d4 .L0 
+     /tmp/ccvMLNy2.s:353    .text:00000000000001d4 .L0 
+src/trap_dispatch.cpp:74     .text:00000000000001d4 .L0 
+     /tmp/ccvMLNy2.s:359    .text:00000000000001d8 .L0 
+src/trap_dispatch.cpp:75     .text:00000000000001d8 .L0 
+     /tmp/ccvMLNy2.s:364    .text:00000000000001dc .L0 
+     /tmp/ccvMLNy2.s:366    .text:00000000000001dc .L0 
+     /tmp/ccvMLNy2.s:370    .text:00000000000001ec .L0 
+     /tmp/ccvMLNy2.s:372    .text:00000000000001f0 .L0 
+     /tmp/ccvMLNy2.s:374    .text:00000000000001f4 .L0 
+     /tmp/ccvMLNy2.s:375    .text:00000000000001f4 .L0 
+     /tmp/ccvMLNy2.s:382    .text:0000000000000200 .L0 
+src/trap_dispatch.cpp:79     .text:0000000000000200 .L0 
+     /tmp/ccvMLNy2.s:388    .text:0000000000000204 .L0 
+src/trap_dispatch.cpp:80     .text:0000000000000204 .L0 
+     /tmp/ccvMLNy2.s:393    .text:0000000000000208 .L0 
+     /tmp/ccvMLNy2.s:395    .text:0000000000000208 .L0 
+     /tmp/ccvMLNy2.s:398    .text:0000000000000210 .L0 
+     /tmp/ccvMLNy2.s:399    .text:0000000000000210 .L0 
+     /tmp/ccvMLNy2.s:406    .text:0000000000000218 .L0 
+     /tmp/ccvMLNy2.s:407    .text:000000000000021c .L0 
+     /tmp/ccvMLNy2.s:416    .text:000000000000021c .L0 
+     /tmp/ccvMLNy2.s:22     .text:000000000000000c .L0 
+     /tmp/ccvMLNy2.s:50     .text:000000000000002c .L0 
+     /tmp/ccvMLNy2.s:72     .text:0000000000000048 .L0 
+     /tmp/ccvMLNy2.s:99     .text:0000000000000068 .L0 
+     /tmp/ccvMLNy2.s:220    .rodata:0000000000000000 .L17
+     /tmp/ccvMLNy2.s:212    .text:0000000000000110 .L0 
+     /tmp/ccvMLNy2.s:366    .text:00000000000001dc .L0 
+     /tmp/ccvMLNy2.s:46     .text:000000000000002c .L2
+     /tmp/ccvMLNy2.s:35     .text:0000000000000020 .L1
+     /tmp/ccvMLNy2.s:95     .text:0000000000000068 .L6
+     /tmp/ccvMLNy2.s:84     .text:000000000000005c .L5
+     /tmp/ccvMLNy2.s:316    .text:00000000000001ac .L10
+     /tmp/ccvMLNy2.s:188    .text:00000000000000e4 .L11
+     /tmp/ccvMLNy2.s:198    .text:00000000000000f4 .L12
+     /tmp/ccvMLNy2.s:297    .text:000000000000018c .L13
+     /tmp/ccvMLNy2.s:307    .text:000000000000019c .L14
+     /tmp/ccvMLNy2.s:329    .text:00000000000001bc .L9
+     /tmp/ccvMLNy2.s:348    .text:00000000000001d4 .L24
+     /tmp/ccvMLNy2.s:378    .text:0000000000000200 .L25
+     /tmp/ccvMLNy2.s:323    .text:00000000000001b4 .L22
+     /tmp/ccvMLNy2.s:242    .text:0000000000000128 .L21
+     /tmp/ccvMLNy2.s:253    .text:000000000000013c .L20
+     /tmp/ccvMLNy2.s:264    .text:0000000000000150 .L19
+     /tmp/ccvMLNy2.s:278    .text:0000000000000170 .L18
+     /tmp/ccvMLNy2.s:288    .text:0000000000000180 .L16
+GAS LISTING /tmp/ccvMLNy2.s 			page 15
+
+
+     /tmp/ccvMLNy2.s:1187   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccvMLNy2.s:2195   .debug_str:00000000000003ee .LASF74
+     /tmp/ccvMLNy2.s:2187   .debug_str:00000000000003bd .LASF75
+     /tmp/ccvMLNy2.s:2091   .debug_str:00000000000000f5 .LASF76
+     /tmp/ccvMLNy2.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccvMLNy2.s:410    .text:000000000000021c .Letext0
+     /tmp/ccvMLNy2.s:2059   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccvMLNy2.s:2153   .debug_str:000000000000028d .LASF0
+     /tmp/ccvMLNy2.s:2157   .debug_str:000000000000029f .LASF1
+     /tmp/ccvMLNy2.s:2137   .debug_str:0000000000000231 .LASF2
+     /tmp/ccvMLNy2.s:2123   .debug_str:00000000000001e5 .LASF4
+     /tmp/ccvMLNy2.s:2183   .debug_str:0000000000000399 .LASF3
+     /tmp/ccvMLNy2.s:2079   .debug_str:000000000000008d .LASF5
+     /tmp/ccvMLNy2.s:2095   .debug_str:000000000000012e .LASF6
+     /tmp/ccvMLNy2.s:2161   .debug_str:00000000000002b9 .LASF7
+     /tmp/ccvMLNy2.s:2151   .debug_str:000000000000027a .LASF8
+     /tmp/ccvMLNy2.s:2201   .debug_str:00000000000004c8 .LASF9
+     /tmp/ccvMLNy2.s:2115   .debug_str:0000000000000191 .LASF10
+     /tmp/ccvMLNy2.s:2167   .debug_str:0000000000000315 .LASF11
+     /tmp/ccvMLNy2.s:2197   .debug_str:00000000000004b2 .LASF12
+     /tmp/ccvMLNy2.s:2081   .debug_str:0000000000000094 .LASF13
+     /tmp/ccvMLNy2.s:2065   .debug_str:000000000000001d .LASF14
+     /tmp/ccvMLNy2.s:2085   .debug_str:00000000000000b8 .LASF15
+     /tmp/ccvMLNy2.s:2175   .debug_str:0000000000000353 .LASF16
+     /tmp/ccvMLNy2.s:2093   .debug_str:0000000000000118 .LASF17
+     /tmp/ccvMLNy2.s:2135   .debug_str:0000000000000221 .LASF27
+     /tmp/ccvMLNy2.s:2109   .debug_str:0000000000000171 .LASF60
+     /tmp/ccvMLNy2.s:2193   .debug_str:00000000000003e9 .LASF18
+     /tmp/ccvMLNy2.s:2221   .debug_str:000000000000056d .LASF19
+     /tmp/ccvMLNy2.s:2075   .debug_str:000000000000006c .LASF51
+     /tmp/ccvMLNy2.s:2171   .debug_str:0000000000000329 .LASF53
+     /tmp/ccvMLNy2.s:2145   .debug_str:0000000000000264 .LASF20
+     /tmp/ccvMLNy2.s:2207   .debug_str:00000000000004f0 .LASF22
+     /tmp/ccvMLNy2.s:2143   .debug_str:000000000000025c .LASF21
+     /tmp/ccvMLNy2.s:2073   .debug_str:000000000000004c .LASF23
+     /tmp/ccvMLNy2.s:2177   .debug_str:0000000000000369 .LASF24
+     /tmp/ccvMLNy2.s:2217   .debug_str:0000000000000543 .LASF25
+     /tmp/ccvMLNy2.s:2111   .debug_str:0000000000000179 .LASF31
+     /tmp/ccvMLNy2.s:2087   .debug_str:00000000000000c4 .LASF33
+     /tmp/ccvMLNy2.s:2101   .debug_str:0000000000000142 .LASF40
+     /tmp/ccvMLNy2.s:2213   .debug_str:0000000000000533 .LASF44
+     /tmp/ccvMLNy2.s:2163   .debug_str:00000000000002cc .LASF46
+     /tmp/ccvMLNy2.s:2159   .debug_str:00000000000002b2 .LASF57
+     /tmp/ccvMLNy2.s:2141   .debug_str:0000000000000253 .LASF37
+     /tmp/ccvMLNy2.s:2061   .debug_str:0000000000000000 .LASF26
+     /tmp/ccvMLNy2.s:2121   .debug_str:00000000000001dd .LASF77
+     /tmp/ccvMLNy2.s:2103   .debug_str:000000000000015b .LASF28
+     /tmp/ccvMLNy2.s:2071   .debug_str:000000000000003f .LASF29
+     /tmp/ccvMLNy2.s:2117   .debug_str:000000000000019f .LASF30
+     /tmp/ccvMLNy2.s:2211   .debug_str:0000000000000528 .LASF32
+     /tmp/ccvMLNy2.s:2165   .debug_str:00000000000002fb .LASF34
+     /tmp/ccvMLNy2.s:2147   .debug_str:000000000000026d .LASF68
+     /tmp/ccvMLNy2.s:2063   .debug_str:0000000000000009 .LASF78
+     /tmp/ccvMLNy2.s:2097   .debug_str:0000000000000135 .LASF35
+     /tmp/ccvMLNy2.s:2139   .debug_str:000000000000023f .LASF36
+     /tmp/ccvMLNy2.s:2105   .debug_str:0000000000000163 .LASF38
+     /tmp/ccvMLNy2.s:2125   .debug_str:00000000000001ec .LASF39
+GAS LISTING /tmp/ccvMLNy2.s 			page 16
+
+
+     /tmp/ccvMLNy2.s:2131   .debug_str:000000000000020b .LASF41
+     /tmp/ccvMLNy2.s:2181   .debug_str:000000000000038e .LASF42
+     /tmp/ccvMLNy2.s:2119   .debug_str:00000000000001d0 .LASF43
+     /tmp/ccvMLNy2.s:2189   .debug_str:00000000000003d3 .LASF45
+     /tmp/ccvMLNy2.s:2209   .debug_str:0000000000000510 .LASF47
+     /tmp/ccvMLNy2.s:2219   .debug_str:0000000000000563 .LASF48
+     /tmp/ccvMLNy2.s:2127   .debug_str:00000000000001f5 .LASF49
+     /tmp/ccvMLNy2.s:2203   .debug_str:00000000000004d8 .LASF50
+     /tmp/ccvMLNy2.s:2083   .debug_str:00000000000000a4 .LASF79
+     /tmp/ccvMLNy2.s:2179   .debug_str:0000000000000372 .LASF80
+     /tmp/ccvMLNy2.s:2107   .debug_str:000000000000016b .LASF52
+     /tmp/ccvMLNy2.s:2077   .debug_str:0000000000000077 .LASF54
+     /tmp/ccvMLNy2.s:2149   .debug_str:0000000000000273 .LASF55
+     /tmp/ccvMLNy2.s:2185   .debug_str:00000000000003ab .LASF56
+     /tmp/ccvMLNy2.s:2129   .debug_str:0000000000000201 .LASF58
+     /tmp/ccvMLNy2.s:2113   .debug_str:0000000000000187 .LASF59
+     /tmp/ccvMLNy2.s:2067   .debug_str:000000000000002d .LASF61
+     /tmp/ccvMLNy2.s:2215   .debug_str:000000000000053c .LASF62
+     /tmp/ccvMLNy2.s:2205   .debug_str:00000000000004e2 .LASF63
+     /tmp/ccvMLNy2.s:110    .text:0000000000000078 .LFB10
+     /tmp/ccvMLNy2.s:408    .text:000000000000021c .LFE10
+     /tmp/ccvMLNy2.s:1953   .debug_loc:0000000000000000 .LLST3
+     /tmp/ccvMLNy2.s:2133   .debug_str:000000000000021b .LASF64
+     /tmp/ccvMLNy2.s:1986   .debug_loc:0000000000000088 .LLST4
+     /tmp/ccvMLNy2.s:138    .text:00000000000000a8 .LBB11
+     /tmp/ccvMLNy2.s:317    .text:00000000000001ac .LBE11
+     /tmp/ccvMLNy2.s:2155   .debug_str:000000000000029a .LASF65
+     /tmp/ccvMLNy2.s:2011   .debug_loc:00000000000000f9 .LLST5
+     /tmp/ccvMLNy2.s:155    .text:00000000000000b8 .LVL7
+     /tmp/ccvMLNy2.s:195    .text:00000000000000f0 .LVL11
+     /tmp/ccvMLNy2.s:248    .text:0000000000000134 .LVL13
+     /tmp/ccvMLNy2.s:259    .text:0000000000000148 .LVL14
+     /tmp/ccvMLNy2.s:273    .text:0000000000000168 .LVL15
+     /tmp/ccvMLNy2.s:283    .text:0000000000000178 .LVL16
+     /tmp/ccvMLNy2.s:293    .text:0000000000000188 .LVL17
+     /tmp/ccvMLNy2.s:303    .text:0000000000000198 .LVL19
+     /tmp/ccvMLNy2.s:313    .text:00000000000001a8 .LVL21
+     /tmp/ccvMLNy2.s:380    .text:0000000000000200 .LBB14
+     /tmp/ccvMLNy2.s:401    .text:0000000000000218 .LBE14
+     /tmp/ccvMLNy2.s:2018   .debug_loc:000000000000011c .LLST6
+     /tmp/ccvMLNy2.s:396    .text:0000000000000210 .LVL27
+     /tmp/ccvMLNy2.s:400    .text:0000000000000218 .LVL28
+     /tmp/ccvMLNy2.s:376    .text:00000000000001fc .LVL26
+     /tmp/ccvMLNy2.s:2199   .debug_str:00000000000004c1 .LASF66
+     /tmp/ccvMLNy2.s:60     .text:000000000000003c .LFB9
+     /tmp/ccvMLNy2.s:104    .text:0000000000000078 .LFE9
+     /tmp/ccvMLNy2.s:2069   .debug_str:0000000000000038 .LASF67
+     /tmp/ccvMLNy2.s:78     .text:0000000000000058 .LBB8
+     /tmp/ccvMLNy2.s:86     .text:000000000000005c .LBE8
+     /tmp/ccvMLNy2.s:2025   .debug_loc:000000000000013f .LLST1
+     /tmp/ccvMLNy2.s:2032   .debug_loc:0000000000000162 .LLST2
+     /tmp/ccvMLNy2.s:2099   .debug_str:000000000000013b .LASF69
+     /tmp/ccvMLNy2.s:10     .text:0000000000000000 .LFB8
+     /tmp/ccvMLNy2.s:54     .text:000000000000003c .LFE8
+     /tmp/ccvMLNy2.s:28     .text:000000000000001c .LBB6
+     /tmp/ccvMLNy2.s:37     .text:0000000000000020 .LBE6
+     /tmp/ccvMLNy2.s:2039   .debug_loc:0000000000000185 .LLST0
+GAS LISTING /tmp/ccvMLNy2.s 			page 17
+
+
+     /tmp/ccvMLNy2.s:2169   .debug_str:0000000000000324 .LASF70
+     /tmp/ccvMLNy2.s:2173   .debug_str:000000000000034c .LASF71
+     /tmp/ccvMLNy2.s:2089   .debug_str:00000000000000ea .LASF72
+     /tmp/ccvMLNy2.s:2191   .debug_str:00000000000003db .LASF73
+     /tmp/ccvMLNy2.s:113    .text:0000000000000078 .LVL5
+     /tmp/ccvMLNy2.s:315    .text:00000000000001ac .LVL22
+     /tmp/ccvMLNy2.s:322    .text:00000000000001b4 .LVL23
+     /tmp/ccvMLNy2.s:347    .text:00000000000001d4 .LVL25
+     /tmp/ccvMLNy2.s:133    .text:00000000000000a0 .LVL6
+     /tmp/ccvMLNy2.s:201    .text:00000000000000f8 .LVL12
+     /tmp/ccvMLNy2.s:296    .text:000000000000018c .LVL18
+     /tmp/ccvMLNy2.s:306    .text:000000000000019c .LVL20
+     /tmp/ccvMLNy2.s:328    .text:00000000000001bc .LVL24
+     /tmp/ccvMLNy2.s:166    .text:00000000000000c0 .LVL8
+     /tmp/ccvMLNy2.s:181    .text:00000000000000cc .LVL10
+     /tmp/ccvMLNy2.s:77     .text:0000000000000058 .LVL3
+     /tmp/ccvMLNy2.s:83     .text:000000000000005c .LVL4
+     /tmp/ccvMLNy2.s:27     .text:000000000000001c .LVL0
+     /tmp/ccvMLNy2.s:34     .text:0000000000000020 .LVL1
+     /tmp/ccvMLNy2.s:417    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+_ZN7KThread7runningE
+_ZN9Scheduler6bootSpE
+__putc
+_ZN15MemoryAllocator8memAllocEm
+_ZN15MemoryAllocator7memFreeEPv
+_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_
+_ZN7KThread10threadExitEv
+_ZN9Scheduler5yieldEv
+_ZN7KThread8timeLeftE
+plic_claim
+plic_complete

@@ -5,6 +5,8 @@
 KThread* KThread::running = nullptr;
 time_t KThread::timeLeft = 0;
 
+int KThread::lockLevel = 0;
+
 void KThread::wrapper(KThread* t) {
     t->startRoutine(t->arg);
     thread_exit();
@@ -48,4 +50,14 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
 
     Scheduler::put(t);
     return 0;
+}
+
+void KThread::lock() {
+    // Maskiranje prekida omogucava atomicnost operacije
+    lockLevel++;
+    asm volatile("csrci sstatus, 2");
+}
+
+void KThread::unlock() {
+    if (--lockLevel) asm volatile("csrsi sstatus, 2");
 }

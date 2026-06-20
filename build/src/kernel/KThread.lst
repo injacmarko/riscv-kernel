@@ -1,0 +1,762 @@
+GAS LISTING /tmp/ccb2JqYY.s 			page 1
+
+
+   1              		.file	"KThread.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_ZN7KThread7wrapperEPS_
+   9              	_ZN7KThread7wrapperEPS_:
+  10              	.LFB8:
+  11              		.file 1 "src/kernel/KThread.cpp"
+   1:src/kernel/KThread.cpp **** #include "../../h/kernel/KThread.h"
+   2:src/kernel/KThread.cpp **** #include "../../h/kernel/Scheduler.h"
+   3:src/kernel/KThread.cpp **** #include "../../h/kernel/MemoryAllocator.h"
+   4:src/kernel/KThread.cpp **** 
+   5:src/kernel/KThread.cpp **** KThread* KThread::running = nullptr;
+   6:src/kernel/KThread.cpp **** time_t KThread::timeLeft = 0;
+   7:src/kernel/KThread.cpp **** 
+   8:src/kernel/KThread.cpp **** int KThread::lockLevel = 0;
+   9:src/kernel/KThread.cpp **** 
+  10:src/kernel/KThread.cpp **** void KThread::wrapper(KThread* t) {
+  12              		.loc 1 10 35
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23341100 		sd	ra,8(sp)
+  18 0008 23308100 		sd	s0,0(sp)
+  19              		.cfi_offset 1, -8
+  20              		.cfi_offset 8, -16
+  21 000c 13040101 		addi	s0,sp,16
+  22              		.cfi_def_cfa 8, 0
+  11:src/kernel/KThread.cpp ****     t->startRoutine(t->arg);
+  23              		.loc 1 11 5
+  24              		.loc 1 11 8 is_stmt 0
+  25 0010 83370501 		ld	a5,16(a0)
+  26              		.loc 1 11 20
+  27 0014 03358501 		ld	a0,24(a0)
+  28              	.LVL1:
+  29 0018 E7800700 		jalr	a5
+  30              	.LVL2:
+  12:src/kernel/KThread.cpp ****     thread_exit();
+  31              		.loc 1 12 5 is_stmt 1
+  32              		.loc 1 12 16 is_stmt 0
+  33 001c 97000000 		call	thread_exit@plt
+  33      E7800000 
+  34              	.LVL3:
+  13:src/kernel/KThread.cpp **** }
+  35              		.loc 1 13 1
+  36 0024 83308100 		ld	ra,8(sp)
+  37              		.cfi_restore 1
+  38 0028 03340100 		ld	s0,0(sp)
+  39              		.cfi_restore 8
+  40              		.cfi_def_cfa 2, 16
+  41 002c 13010101 		addi	sp,sp,16
+  42              		.cfi_def_cfa_offset 0
+  43 0030 67800000 		jr	ra
+  44              		.cfi_endproc
+GAS LISTING /tmp/ccb2JqYY.s 			page 2
+
+
+  45              	.LFE8:
+  47              		.align	2
+  48              		.globl	_ZN7KThread10threadExitEv
+  50              	_ZN7KThread10threadExitEv:
+  51              	.LFB9:
+  14:src/kernel/KThread.cpp **** 
+  15:src/kernel/KThread.cpp **** int KThread::threadExit() {
+  52              		.loc 1 15 27 is_stmt 1
+  53              		.cfi_startproc
+  54 0034 130101FE 		addi	sp,sp,-32
+  55              		.cfi_def_cfa_offset 32
+  56 0038 233C1100 		sd	ra,24(sp)
+  57 003c 23388100 		sd	s0,16(sp)
+  58 0040 23349100 		sd	s1,8(sp)
+  59              		.cfi_offset 1, -8
+  60              		.cfi_offset 8, -16
+  61              		.cfi_offset 9, -24
+  62 0044 13040102 		addi	s0,sp,32
+  63              		.cfi_def_cfa 8, 0
+  16:src/kernel/KThread.cpp ****     if (MemoryAllocator::memFree((void*)running->stackStart) != 0) return -1;
+  64              		.loc 1 16 5
+  65              		.loc 1 16 33 is_stmt 0
+  66 0048 97070000 		ld	a5,.LANCHOR0
+  66      83B70700 
+  67 0050 03B58700 		ld	a0,8(a5)
+  68 0054 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+  68      E7800000 
+  69              	.LVL4:
+  70              		.loc 1 16 5
+  71 005c 63120504 		bnez	a0,.L5
+  17:src/kernel/KThread.cpp ****     if (MemoryAllocator::memFree((void*)running) != 0) return -2;
+  72              		.loc 1 17 5 is_stmt 1
+  73              		.loc 1 17 33 is_stmt 0
+  74 0060 17050000 		ld	a0,.LANCHOR0
+  74      03350500 
+  75 0068 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+  75      E7800000 
+  76              	.LVL5:
+  77 0070 93040500 		mv	s1,a0
+  78              		.loc 1 17 5
+  79 0074 631A0502 		bnez	a0,.L6
+  18:src/kernel/KThread.cpp **** 
+  19:src/kernel/KThread.cpp ****     running = nullptr;
+  80              		.loc 1 19 5 is_stmt 1
+  81              		.loc 1 19 13 is_stmt 0
+  82 0078 97070000 		sd	zero,.LANCHOR0,a5
+  82      23B00700 
+  20:src/kernel/KThread.cpp **** 
+  21:src/kernel/KThread.cpp ****     Scheduler::yield();
+  83              		.loc 1 21 5 is_stmt 1
+  84              		.loc 1 21 21 is_stmt 0
+  85 0080 97000000 		call	_ZN9Scheduler5yieldEv@plt
+  85      E7800000 
+  86              	.LVL6:
+  22:src/kernel/KThread.cpp ****     return 0;
+  87              		.loc 1 22 5 is_stmt 1
+  88              	.L4:
+GAS LISTING /tmp/ccb2JqYY.s 			page 3
+
+
+  23:src/kernel/KThread.cpp **** }
+  89              		.loc 1 23 1 is_stmt 0
+  90 0088 13850400 		mv	a0,s1
+  91 008c 83308101 		ld	ra,24(sp)
+  92              		.cfi_remember_state
+  93              		.cfi_restore 1
+  94 0090 03340101 		ld	s0,16(sp)
+  95              		.cfi_restore 8
+  96              		.cfi_def_cfa 2, 32
+  97 0094 83348100 		ld	s1,8(sp)
+  98              		.cfi_restore 9
+  99 0098 13010102 		addi	sp,sp,32
+ 100              		.cfi_def_cfa_offset 0
+ 101 009c 67800000 		jr	ra
+ 102              	.L5:
+ 103              		.cfi_restore_state
+  16:src/kernel/KThread.cpp ****     if (MemoryAllocator::memFree((void*)running) != 0) return -2;
+ 104              		.loc 1 16 76
+ 105 00a0 9304F0FF 		li	s1,-1
+ 106 00a4 6FF05FFE 		j	.L4
+ 107              	.L6:
+  17:src/kernel/KThread.cpp **** 
+ 108              		.loc 1 17 64
+ 109 00a8 9304E0FF 		li	s1,-2
+ 110 00ac 6FF0DFFD 		j	.L4
+ 111              		.cfi_endproc
+ 112              	.LFE9:
+ 114              		.align	2
+ 115              		.globl	_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_
+ 117              	_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_:
+ 118              	.LFB10:
+  24:src/kernel/KThread.cpp **** 
+  25:src/kernel/KThread.cpp **** int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void *arg, void *stack_s
+ 119              		.loc 1 25 106 is_stmt 1
+ 120              		.cfi_startproc
+ 121              	.LVL7:
+ 122 00b0 130101FD 		addi	sp,sp,-48
+ 123              		.cfi_def_cfa_offset 48
+ 124 00b4 23341102 		sd	ra,40(sp)
+ 125 00b8 23308102 		sd	s0,32(sp)
+ 126 00bc 233C9100 		sd	s1,24(sp)
+ 127 00c0 23382101 		sd	s2,16(sp)
+ 128 00c4 23343101 		sd	s3,8(sp)
+ 129 00c8 23304101 		sd	s4,0(sp)
+ 130              		.cfi_offset 1, -8
+ 131              		.cfi_offset 8, -16
+ 132              		.cfi_offset 9, -24
+ 133              		.cfi_offset 18, -32
+ 134              		.cfi_offset 19, -40
+ 135              		.cfi_offset 20, -48
+ 136 00cc 13040103 		addi	s0,sp,48
+ 137              		.cfi_def_cfa 8, 0
+ 138 00d0 13090500 		mv	s2,a0
+ 139 00d4 138A0500 		mv	s4,a1
+ 140 00d8 93090600 		mv	s3,a2
+ 141 00dc 93840600 		mv	s1,a3
+  26:src/kernel/KThread.cpp ****     (*handle) = (thread_t)MemoryAllocator::memAlloc(MemoryAllocator::blockify(sizeof(KThread)));
+GAS LISTING /tmp/ccb2JqYY.s 			page 4
+
+
+ 142              		.loc 1 26 5
+ 143              		.loc 1 26 52 is_stmt 0
+ 144 00e0 13050003 		li	a0,48
+ 145              	.LVL8:
+ 146 00e4 97000000 		call	_ZN15MemoryAllocator8blockifyEm@plt
+ 146      E7800000 
+ 147              	.LVL9:
+ 148 00ec 97000000 		call	_ZN15MemoryAllocator8memAllocEm@plt
+ 148      E7800000 
+ 149              	.LVL10:
+ 150              		.loc 1 26 15
+ 151 00f4 2330A900 		sd	a0,0(s2)
+  27:src/kernel/KThread.cpp ****     if (*handle == nullptr) return -1;
+ 152              		.loc 1 27 5 is_stmt 1
+ 153 00f8 63040508 		beqz	a0,.L10
+  28:src/kernel/KThread.cpp **** 
+  29:src/kernel/KThread.cpp ****     KThread* t = (KThread*)(*handle);
+ 154              		.loc 1 29 5
+ 155              	.LVL11:
+  30:src/kernel/KThread.cpp **** 
+  31:src/kernel/KThread.cpp ****     t->sp = (uint64)stack_space;
+ 156              		.loc 1 31 5
+ 157              		.loc 1 31 11 is_stmt 0
+ 158 00fc 23309500 		sd	s1,0(a0)
+  32:src/kernel/KThread.cpp ****     t->stackStart = (uint64)stack_space - DEFAULT_STACK_SIZE - MEM_BLOCK_SIZE + 16;
+ 159              		.loc 1 32 5 is_stmt 1
+ 160              		.loc 1 32 79 is_stmt 0
+ 161 0100 B7F7FFFF 		li	a5,-4096
+ 162 0104 938707FD 		addi	a5,a5,-48
+ 163 0108 B387F400 		add	a5,s1,a5
+ 164              		.loc 1 32 19
+ 165 010c 2334F500 		sd	a5,8(a0)
+  33:src/kernel/KThread.cpp ****     t->startRoutine = start_routine;
+ 166              		.loc 1 33 5 is_stmt 1
+ 167              		.loc 1 33 21 is_stmt 0
+ 168 0110 23384501 		sd	s4,16(a0)
+  34:src/kernel/KThread.cpp ****     t->arg = arg;
+ 169              		.loc 1 34 5 is_stmt 1
+ 170              		.loc 1 34 12 is_stmt 0
+ 171 0114 233C3501 		sd	s3,24(a0)
+  35:src/kernel/KThread.cpp ****     t->nextReady = nullptr;
+ 172              		.loc 1 35 5 is_stmt 1
+ 173              		.loc 1 35 18 is_stmt 0
+ 174 0118 23300502 		sd	zero,32(a0)
+  36:src/kernel/KThread.cpp **** 
+  37:src/kernel/KThread.cpp ****     uint64 sstatus = (1 << 5);
+ 175              		.loc 1 37 5 is_stmt 1
+ 176              	.LVL12:
+  38:src/kernel/KThread.cpp **** 
+  39:src/kernel/KThread.cpp ****     // kreiranje novog konteksta
+  40:src/kernel/KThread.cpp ****     asm volatile("mv s0, %0" : : "r" (t->sp));
+ 177              		.loc 1 40 5
+ 178              		.loc 1 40 46 is_stmt 0
+ 179              	#APP
+ 180              	# 40 "src/kernel/KThread.cpp" 1
+  41              	    asm volatile("mv s1, %0" : : "r" (wrapper)); // sepc
+ 181              		mv s0, s1
+GAS LISTING /tmp/ccb2JqYY.s 			page 5
+
+
+ 182              	# 0 "" 2
+ 183              		.loc 1 41 5 is_stmt 1
+ 184              		.loc 1 41 48 is_stmt 0
+ 185              	#NO_APP
+ 186 0120 97070000 		lla	a5,_ZN7KThread7wrapperEPS_
+ 186      93870700 
+ 187              	#APP
+ 188              	# 41 "src/kernel/KThread.cpp" 1
+  42              	    asm volatile("mv s2, %0" : : "r"(sstatus));
+ 189              		mv s1, a5
+ 190              	# 0 "" 2
+ 191              		.loc 1 42 5 is_stmt 1
+ 192              		.loc 1 42 47 is_stmt 0
+ 193              	#NO_APP
+ 194 012c 93070002 		li	a5,32
+ 195              	#APP
+ 196              	# 42 "src/kernel/KThread.cpp" 1
+  43              	    asm volatile("mv s3, %0" : : "r" (t));
+ 197              		mv s2, a5
+ 198              	# 0 "" 2
+ 199              		.loc 1 43 5 is_stmt 1
+ 200              		.loc 1 43 42 is_stmt 0
+ 201              	# 43 "src/kernel/KThread.cpp" 1
+  44              	    asm volatile("sd s0, -8(s0)\n"
+ 202              		mv s3, a0
+ 203              	# 0 "" 2
+ 204              		.loc 1 44 5 is_stmt 1
+  45:src/kernel/KThread.cpp ****                  "addi s0, s0, -256\n"
+  46:src/kernel/KThread.cpp ****                  "sd s1, 240(s0)\n"
+  47:src/kernel/KThread.cpp ****                  "sd s2, 232(s0)\n"
+  48:src/kernel/KThread.cpp ****                  "sd s3, 8(s0)");
+ 205              		.loc 1 48 33 is_stmt 0
+ 206              	# 48 "src/kernel/KThread.cpp" 1
+  49 013c 130404F0 	    asm volatile("mv %0, s0" : "=r"(t->sp));
+  50 0140 2338940E 	
+  51 0144 2334240F 	    Scheduler::put(t);
+  52 0148 23343401 	    return 0;
+  53              	}
+  49:src/kernel/KThread.cpp **** 
+ 207              		sd s0, -8(s0)
+ 208              	addi s0, s0, -256
+ 209              	sd s1, 240(s0)
+ 210              	sd s2, 232(s0)
+ 211              	sd s3, 8(s0)
+ 212              	# 0 "" 2
+ 213              		.loc 1 49 5 is_stmt 1
+  49:src/kernel/KThread.cpp **** 
+ 214              		.loc 1 49 44 is_stmt 0
+ 215              	# 49 "src/kernel/KThread.cpp" 1
+ 216              		mv a5, s0
+ 217              	# 0 "" 2
+ 218              	#NO_APP
+ 219 0150 2330F500 		sd	a5,0(a0)
+  51:src/kernel/KThread.cpp ****     return 0;
+ 220              		.loc 1 51 5 is_stmt 1
+  51:src/kernel/KThread.cpp ****     return 0;
+ 221              		.loc 1 51 19 is_stmt 0
+GAS LISTING /tmp/ccb2JqYY.s 			page 6
+
+
+ 222 0154 97000000 		call	_ZN9Scheduler3putEP7KThread@plt
+ 222      E7800000 
+ 223              	.LVL13:
+  52:src/kernel/KThread.cpp **** }
+ 224              		.loc 1 52 5 is_stmt 1
+  52:src/kernel/KThread.cpp **** }
+ 225              		.loc 1 52 12 is_stmt 0
+ 226 015c 13050000 		li	a0,0
+ 227              	.LVL14:
+ 228              	.L9:
+ 229              		.loc 1 53 1
+ 230 0160 83308102 		ld	ra,40(sp)
+ 231              		.cfi_remember_state
+ 232              		.cfi_restore 1
+ 233 0164 03340102 		ld	s0,32(sp)
+ 234              		.cfi_restore 8
+ 235              		.cfi_def_cfa 2, 48
+ 236 0168 83348101 		ld	s1,24(sp)
+ 237              		.cfi_restore 9
+ 238              	.LVL15:
+ 239 016c 03390101 		ld	s2,16(sp)
+ 240              		.cfi_restore 18
+ 241              	.LVL16:
+ 242 0170 83398100 		ld	s3,8(sp)
+ 243              		.cfi_restore 19
+ 244              	.LVL17:
+ 245 0174 033A0100 		ld	s4,0(sp)
+ 246              		.cfi_restore 20
+ 247              	.LVL18:
+ 248 0178 13010103 		addi	sp,sp,48
+ 249              		.cfi_def_cfa_offset 0
+ 250 017c 67800000 		jr	ra
+ 251              	.LVL19:
+ 252              	.L10:
+ 253              		.cfi_restore_state
+  27:src/kernel/KThread.cpp **** 
+ 254              		.loc 1 27 37
+ 255 0180 1305F0FF 		li	a0,-1
+ 256 0184 6FF0DFFD 		j	.L9
+ 257              		.cfi_endproc
+ 258              	.LFE10:
+ 260              		.align	2
+ 261              		.globl	_ZN7KThread4lockEv
+ 263              	_ZN7KThread4lockEv:
+ 264              	.LFB11:
+  54:src/kernel/KThread.cpp **** 
+  55:src/kernel/KThread.cpp **** void KThread::lock() {
+ 265              		.loc 1 55 22 is_stmt 1
+ 266              		.cfi_startproc
+ 267 0188 130101FF 		addi	sp,sp,-16
+ 268              		.cfi_def_cfa_offset 16
+ 269 018c 23348100 		sd	s0,8(sp)
+ 270              		.cfi_offset 8, -8
+ 271 0190 13040101 		addi	s0,sp,16
+ 272              		.cfi_def_cfa 8, 0
+  56:src/kernel/KThread.cpp ****     // Maskiranje prekida omogucava atomicnost operacije
+  57:src/kernel/KThread.cpp ****     lockLevel++;
+GAS LISTING /tmp/ccb2JqYY.s 			page 7
+
+
+ 273              		.loc 1 57 5
+ 274              		.loc 1 57 14 is_stmt 0
+ 275 0194 17070000 		lla	a4,.LANCHOR0
+ 275      13070700 
+ 276 019c 83278700 		lw	a5,8(a4)
+ 277 01a0 9B871700 		addiw	a5,a5,1
+ 278 01a4 2324F700 		sw	a5,8(a4)
+  58:src/kernel/KThread.cpp ****     asm volatile("csrci sstatus, 2");
+ 279              		.loc 1 58 5 is_stmt 1
+ 280              		.loc 1 58 37 is_stmt 0
+ 281              	#APP
+ 282              	# 58 "src/kernel/KThread.cpp" 1
+  59              	}
+ 283              		csrci sstatus, 2
+ 284              	# 0 "" 2
+ 285              		.loc 1 59 1
+ 286              	#NO_APP
+ 287 01ac 03348100 		ld	s0,8(sp)
+ 288              		.cfi_restore 8
+ 289              		.cfi_def_cfa 2, 16
+ 290 01b0 13010101 		addi	sp,sp,16
+ 291              		.cfi_def_cfa_offset 0
+ 292 01b4 67800000 		jr	ra
+ 293              		.cfi_endproc
+ 294              	.LFE11:
+ 296              		.align	2
+ 297              		.globl	_ZN7KThread6unlockEv
+ 299              	_ZN7KThread6unlockEv:
+ 300              	.LFB12:
+  60:src/kernel/KThread.cpp **** 
+  61:src/kernel/KThread.cpp **** void KThread::unlock() {
+ 301              		.loc 1 61 24 is_stmt 1
+ 302              		.cfi_startproc
+ 303 01b8 130101FF 		addi	sp,sp,-16
+ 304              		.cfi_def_cfa_offset 16
+ 305 01bc 23348100 		sd	s0,8(sp)
+ 306              		.cfi_offset 8, -8
+ 307 01c0 13040101 		addi	s0,sp,16
+ 308              		.cfi_def_cfa 8, 0
+  62:src/kernel/KThread.cpp ****     if (--lockLevel) asm volatile("csrsi sstatus, 2");
+ 309              		.loc 1 62 5
+ 310              		.loc 1 62 9 is_stmt 0
+ 311 01c4 17070000 		lla	a4,.LANCHOR0
+ 311      13070700 
+ 312 01cc 83278700 		lw	a5,8(a4)
+ 313 01d0 9B87F7FF 		addiw	a5,a5,-1
+ 314 01d4 9B860700 		sext.w	a3,a5
+ 315              		.loc 1 62 20
+ 316 01d8 2324F700 		sw	a5,8(a4)
+ 317              		.loc 1 62 5
+ 318 01dc 63840600 		beqz	a3,.L14
+ 319              		.loc 1 62 22 is_stmt 1 discriminator 1
+ 320              		.loc 1 62 54 is_stmt 0 discriminator 1
+ 321              	#APP
+ 322              	# 62 "src/kernel/KThread.cpp" 1
+  63              	}...
+ 323              		csrsi sstatus, 2
+GAS LISTING /tmp/ccb2JqYY.s 			page 8
+
+
+ 324              	# 0 "" 2
+ 325              	#NO_APP
+ 326              	.L14:
+ 327              		.loc 1 63 1
+ 328 01e4 03348100 		ld	s0,8(sp)
+ 329              		.cfi_restore 8
+ 330              		.cfi_def_cfa 2, 16
+ 331 01e8 13010101 		addi	sp,sp,16
+ 332              		.cfi_def_cfa_offset 0
+ 333 01ec 67800000 		jr	ra
+ 334              		.cfi_endproc
+ 335              	.LFE12:
+ 337              		.globl	_ZN7KThread9lockLevelE
+ 338              		.globl	_ZN7KThread8timeLeftE
+ 339              		.globl	_ZN7KThread7runningE
+ 340              		.bss
+ 341              		.align	3
+ 342              		.set	.LANCHOR0,. + 0
+ 345              	_ZN7KThread7runningE:
+ 346 0000 00000000 		.zero	8
+ 346      00000000 
+ 349              	_ZN7KThread9lockLevelE:
+ 350 0008 00000000 		.zero	4
+ 351 000c 00000000 		.zero	4
+ 354              	_ZN7KThread8timeLeftE:
+ 355 0010 00000000 		.zero	8
+ 355      00000000 
+ 356              		.text
+ 357              	.Letext0:
+ 358              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
+ 359              		.file 3 "src/kernel/../../h/kernel/../syscall_c.h"
+ 360              		.file 4 "src/kernel/../../h/kernel/KThread.h"
+ 361              		.file 5 "src/kernel/../../h/kernel/Scheduler.h"
+ 362              		.file 6 "src/kernel/../../h/kernel/MemoryAllocator.h"
+GAS LISTING /tmp/ccb2JqYY.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 KThread.cpp
+     /tmp/ccb2JqYY.s:9      .text:0000000000000000 _ZN7KThread7wrapperEPS_
+     /tmp/ccb2JqYY.s:13     .text:0000000000000000 .L0 
+     /tmp/ccb2JqYY.s:15     .text:0000000000000000 .L0 
+     /tmp/ccb2JqYY.s:16     .text:0000000000000004 .L0 
+     /tmp/ccb2JqYY.s:19     .text:000000000000000c .L0 
+     /tmp/ccb2JqYY.s:20     .text:000000000000000c .L0 
+     /tmp/ccb2JqYY.s:22     .text:0000000000000010 .L0 
+     /tmp/ccb2JqYY.s:24     .text:0000000000000010 .L0 
+     /tmp/ccb2JqYY.s:25     .text:0000000000000010 .L0 
+     /tmp/ccb2JqYY.s:27     .text:0000000000000014 .L0 
+     /tmp/ccb2JqYY.s:32     .text:000000000000001c .L0 
+     /tmp/ccb2JqYY.s:33     .text:000000000000001c .L0 
+     /tmp/ccb2JqYY.s:36     .text:0000000000000024 .L0 
+     /tmp/ccb2JqYY.s:37     .text:0000000000000028 .L0 
+     /tmp/ccb2JqYY.s:39     .text:000000000000002c .L0 
+     /tmp/ccb2JqYY.s:40     .text:000000000000002c .L0 
+     /tmp/ccb2JqYY.s:42     .text:0000000000000030 .L0 
+     /tmp/ccb2JqYY.s:44     .text:0000000000000034 .L0 
+     /tmp/ccb2JqYY.s:50     .text:0000000000000034 _ZN7KThread10threadExitEv
+     /tmp/ccb2JqYY.s:53     .text:0000000000000034 .L0 
+     /tmp/ccb2JqYY.s:54     .text:0000000000000034 .L0 
+     /tmp/ccb2JqYY.s:55     .text:0000000000000038 .L0 
+     /tmp/ccb2JqYY.s:59     .text:0000000000000044 .L0 
+     /tmp/ccb2JqYY.s:60     .text:0000000000000044 .L0 
+     /tmp/ccb2JqYY.s:61     .text:0000000000000044 .L0 
+     /tmp/ccb2JqYY.s:63     .text:0000000000000048 .L0 
+     /tmp/ccb2JqYY.s:65     .text:0000000000000048 .L0 
+     /tmp/ccb2JqYY.s:66     .text:0000000000000048 .L0 
+     /tmp/ccb2JqYY.s:71     .text:000000000000005c .L0 
+     /tmp/ccb2JqYY.s:73     .text:0000000000000060 .L0 
+     /tmp/ccb2JqYY.s:74     .text:0000000000000060 .L0 
+     /tmp/ccb2JqYY.s:79     .text:0000000000000074 .L0 
+     /tmp/ccb2JqYY.s:81     .text:0000000000000078 .L0 
+     /tmp/ccb2JqYY.s:82     .text:0000000000000078 .L0 
+     /tmp/ccb2JqYY.s:84     .text:0000000000000080 .L0 
+     /tmp/ccb2JqYY.s:85     .text:0000000000000080 .L0 
+     /tmp/ccb2JqYY.s:89     .text:0000000000000088 .L0 
+     /tmp/ccb2JqYY.s:90     .text:0000000000000088 .L0 
+     /tmp/ccb2JqYY.s:92     .text:0000000000000090 .L0 
+     /tmp/ccb2JqYY.s:93     .text:0000000000000090 .L0 
+     /tmp/ccb2JqYY.s:95     .text:0000000000000094 .L0 
+     /tmp/ccb2JqYY.s:96     .text:0000000000000094 .L0 
+     /tmp/ccb2JqYY.s:98     .text:0000000000000098 .L0 
+     /tmp/ccb2JqYY.s:100    .text:000000000000009c .L0 
+     /tmp/ccb2JqYY.s:103    .text:00000000000000a0 .L0 
+     /tmp/ccb2JqYY.s:105    .text:00000000000000a0 .L0 
+     /tmp/ccb2JqYY.s:109    .text:00000000000000a8 .L0 
+     /tmp/ccb2JqYY.s:111    .text:00000000000000b0 .L0 
+     /tmp/ccb2JqYY.s:117    .text:00000000000000b0 _ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_
+     /tmp/ccb2JqYY.s:120    .text:00000000000000b0 .L0 
+     /tmp/ccb2JqYY.s:122    .text:00000000000000b0 .L0 
+     /tmp/ccb2JqYY.s:123    .text:00000000000000b4 .L0 
+     /tmp/ccb2JqYY.s:130    .text:00000000000000cc .L0 
+     /tmp/ccb2JqYY.s:131    .text:00000000000000cc .L0 
+     /tmp/ccb2JqYY.s:132    .text:00000000000000cc .L0 
+GAS LISTING /tmp/ccb2JqYY.s 			page 10
+
+
+     /tmp/ccb2JqYY.s:133    .text:00000000000000cc .L0 
+     /tmp/ccb2JqYY.s:134    .text:00000000000000cc .L0 
+     /tmp/ccb2JqYY.s:135    .text:00000000000000cc .L0 
+     /tmp/ccb2JqYY.s:137    .text:00000000000000d0 .L0 
+     /tmp/ccb2JqYY.s:143    .text:00000000000000e0 .L0 
+     /tmp/ccb2JqYY.s:144    .text:00000000000000e0 .L0 
+     /tmp/ccb2JqYY.s:151    .text:00000000000000f4 .L0 
+     /tmp/ccb2JqYY.s:153    .text:00000000000000f8 .L0 
+     /tmp/ccb2JqYY.s:156    .text:00000000000000fc .L0 
+     /tmp/ccb2JqYY.s:157    .text:00000000000000fc .L0 
+     /tmp/ccb2JqYY.s:158    .text:00000000000000fc .L0 
+     /tmp/ccb2JqYY.s:160    .text:0000000000000100 .L0 
+     /tmp/ccb2JqYY.s:161    .text:0000000000000100 .L0 
+     /tmp/ccb2JqYY.s:165    .text:000000000000010c .L0 
+     /tmp/ccb2JqYY.s:167    .text:0000000000000110 .L0 
+     /tmp/ccb2JqYY.s:168    .text:0000000000000110 .L0 
+     /tmp/ccb2JqYY.s:170    .text:0000000000000114 .L0 
+     /tmp/ccb2JqYY.s:171    .text:0000000000000114 .L0 
+     /tmp/ccb2JqYY.s:173    .text:0000000000000118 .L0 
+     /tmp/ccb2JqYY.s:174    .text:0000000000000118 .L0 
+     /tmp/ccb2JqYY.s:177    .text:000000000000011c .L0 
+     /tmp/ccb2JqYY.s:178    .text:000000000000011c .L0 
+src/kernel/KThread.cpp:40     .text:000000000000011c .L0 
+     /tmp/ccb2JqYY.s:184    .text:0000000000000120 .L0 
+     /tmp/ccb2JqYY.s:186    .text:0000000000000120 .L0 
+     /tmp/ccb2JqYY.s:192    .text:000000000000012c .L0 
+     /tmp/ccb2JqYY.s:194    .text:000000000000012c .L0 
+     /tmp/ccb2JqYY.s:200    .text:0000000000000134 .L0 
+src/kernel/KThread.cpp:43     .text:0000000000000134 .L0 
+     /tmp/ccb2JqYY.s:205    .text:0000000000000138 .L0 
+src/kernel/KThread.cpp:48     .text:0000000000000138 .L0 
+     /tmp/ccb2JqYY.s:214    .text:000000000000014c .L0 
+src/kernel/KThread.cpp:49     .text:000000000000014c .L0 
+     /tmp/ccb2JqYY.s:221    .text:0000000000000154 .L0 
+     /tmp/ccb2JqYY.s:222    .text:0000000000000154 .L0 
+     /tmp/ccb2JqYY.s:225    .text:000000000000015c .L0 
+     /tmp/ccb2JqYY.s:226    .text:000000000000015c .L0 
+     /tmp/ccb2JqYY.s:230    .text:0000000000000160 .L0 
+     /tmp/ccb2JqYY.s:231    .text:0000000000000164 .L0 
+     /tmp/ccb2JqYY.s:232    .text:0000000000000164 .L0 
+     /tmp/ccb2JqYY.s:234    .text:0000000000000168 .L0 
+     /tmp/ccb2JqYY.s:235    .text:0000000000000168 .L0 
+     /tmp/ccb2JqYY.s:237    .text:000000000000016c .L0 
+     /tmp/ccb2JqYY.s:240    .text:0000000000000170 .L0 
+     /tmp/ccb2JqYY.s:243    .text:0000000000000174 .L0 
+     /tmp/ccb2JqYY.s:246    .text:0000000000000178 .L0 
+     /tmp/ccb2JqYY.s:249    .text:000000000000017c .L0 
+     /tmp/ccb2JqYY.s:253    .text:0000000000000180 .L0 
+     /tmp/ccb2JqYY.s:255    .text:0000000000000180 .L0 
+     /tmp/ccb2JqYY.s:257    .text:0000000000000188 .L0 
+     /tmp/ccb2JqYY.s:263    .text:0000000000000188 _ZN7KThread4lockEv
+     /tmp/ccb2JqYY.s:266    .text:0000000000000188 .L0 
+     /tmp/ccb2JqYY.s:267    .text:0000000000000188 .L0 
+     /tmp/ccb2JqYY.s:268    .text:000000000000018c .L0 
+     /tmp/ccb2JqYY.s:270    .text:0000000000000190 .L0 
+     /tmp/ccb2JqYY.s:272    .text:0000000000000194 .L0 
+     /tmp/ccb2JqYY.s:274    .text:0000000000000194 .L0 
+GAS LISTING /tmp/ccb2JqYY.s 			page 11
+
+
+     /tmp/ccb2JqYY.s:275    .text:0000000000000194 .L0 
+     /tmp/ccb2JqYY.s:280    .text:00000000000001a8 .L0 
+src/kernel/KThread.cpp:58     .text:00000000000001a8 .L0 
+     /tmp/ccb2JqYY.s:287    .text:00000000000001ac .L0 
+     /tmp/ccb2JqYY.s:288    .text:00000000000001b0 .L0 
+     /tmp/ccb2JqYY.s:289    .text:00000000000001b0 .L0 
+     /tmp/ccb2JqYY.s:291    .text:00000000000001b4 .L0 
+     /tmp/ccb2JqYY.s:293    .text:00000000000001b8 .L0 
+     /tmp/ccb2JqYY.s:299    .text:00000000000001b8 _ZN7KThread6unlockEv
+     /tmp/ccb2JqYY.s:302    .text:00000000000001b8 .L0 
+     /tmp/ccb2JqYY.s:303    .text:00000000000001b8 .L0 
+     /tmp/ccb2JqYY.s:304    .text:00000000000001bc .L0 
+     /tmp/ccb2JqYY.s:306    .text:00000000000001c0 .L0 
+     /tmp/ccb2JqYY.s:308    .text:00000000000001c4 .L0 
+     /tmp/ccb2JqYY.s:310    .text:00000000000001c4 .L0 
+     /tmp/ccb2JqYY.s:311    .text:00000000000001c4 .L0 
+     /tmp/ccb2JqYY.s:316    .text:00000000000001d8 .L0 
+     /tmp/ccb2JqYY.s:318    .text:00000000000001dc .L0 
+     /tmp/ccb2JqYY.s:320    .text:00000000000001e0 .L0 
+src/kernel/KThread.cpp:62     .text:00000000000001e0 .L0 
+     /tmp/ccb2JqYY.s:328    .text:00000000000001e4 .L0 
+     /tmp/ccb2JqYY.s:329    .text:00000000000001e8 .L0 
+     /tmp/ccb2JqYY.s:330    .text:00000000000001e8 .L0 
+     /tmp/ccb2JqYY.s:332    .text:00000000000001ec .L0 
+     /tmp/ccb2JqYY.s:334    .text:00000000000001f0 .L0 
+     /tmp/ccb2JqYY.s:349    .bss:0000000000000008 _ZN7KThread9lockLevelE
+     /tmp/ccb2JqYY.s:354    .bss:0000000000000010 _ZN7KThread8timeLeftE
+     /tmp/ccb2JqYY.s:345    .bss:0000000000000000 _ZN7KThread7runningE
+     /tmp/ccb2JqYY.s:342    .bss:0000000000000000 .LANCHOR0
+     /tmp/ccb2JqYY.s:363    .text:00000000000001f0 .L0 
+     /tmp/ccb2JqYY.s:66     .text:0000000000000048 .L0 
+     /tmp/ccb2JqYY.s:74     .text:0000000000000060 .L0 
+     /tmp/ccb2JqYY.s:82     .text:0000000000000078 .L0 
+     /tmp/ccb2JqYY.s:186    .text:0000000000000120 .L0 
+     /tmp/ccb2JqYY.s:275    .text:0000000000000194 .L0 
+     /tmp/ccb2JqYY.s:311    .text:00000000000001c4 .L0 
+     /tmp/ccb2JqYY.s:102    .text:00000000000000a0 .L5
+     /tmp/ccb2JqYY.s:107    .text:00000000000000a8 .L6
+     /tmp/ccb2JqYY.s:88     .text:0000000000000088 .L4
+     /tmp/ccb2JqYY.s:252    .text:0000000000000180 .L10
+     /tmp/ccb2JqYY.s:228    .text:0000000000000160 .L9
+     /tmp/ccb2JqYY.s:326    .text:00000000000001e4 .L14
+     /tmp/ccb2JqYY.s:1034   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccb2JqYY.s:1948   .debug_str:0000000000000216 .LASF72
+     /tmp/ccb2JqYY.s:1954   .debug_str:0000000000000309 .LASF73
+     /tmp/ccb2JqYY.s:1994   .debug_str:0000000000000453 .LASF74
+     /tmp/ccb2JqYY.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccb2JqYY.s:357    .text:00000000000001f0 .Letext0
+     /tmp/ccb2JqYY.s:1878   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccb2JqYY.s:1966   .debug_str:0000000000000354 .LASF0
+     /tmp/ccb2JqYY.s:1934   .debug_str:0000000000000199 .LASF1
+     /tmp/ccb2JqYY.s:1924   .debug_str:0000000000000149 .LASF2
+     /tmp/ccb2JqYY.s:1894   .debug_str:000000000000005a .LASF4
+     /tmp/ccb2JqYY.s:1932   .debug_str:0000000000000187 .LASF3
+     /tmp/ccb2JqYY.s:1884   .debug_str:000000000000001a .LASF5
+     /tmp/ccb2JqYY.s:1978   .debug_str:00000000000003bd .LASF6
+     /tmp/ccb2JqYY.s:1882   .debug_str:0000000000000007 .LASF7
+GAS LISTING /tmp/ccb2JqYY.s 			page 12
+
+
+     /tmp/ccb2JqYY.s:1914   .debug_str:00000000000000c8 .LASF8
+     /tmp/ccb2JqYY.s:1980   .debug_str:00000000000003c4 .LASF9
+     /tmp/ccb2JqYY.s:1892   .debug_str:000000000000004c .LASF10
+     /tmp/ccb2JqYY.s:2042   .debug_str:00000000000005b4 .LASF11
+     /tmp/ccb2JqYY.s:1918   .debug_str:00000000000000e3 .LASF12
+     /tmp/ccb2JqYY.s:2022   .debug_str:0000000000000537 .LASF13
+     /tmp/ccb2JqYY.s:1988   .debug_str:0000000000000409 .LASF14
+     /tmp/ccb2JqYY.s:1936   .debug_str:00000000000001ac .LASF15
+     /tmp/ccb2JqYY.s:1904   .debug_str:000000000000007d .LASF16
+     /tmp/ccb2JqYY.s:1982   .debug_str:00000000000003d4 .LASF17
+     /tmp/ccb2JqYY.s:1984   .debug_str:00000000000003ea .LASF18
+     /tmp/ccb2JqYY.s:2008   .debug_str:00000000000004e8 .LASF75
+     /tmp/ccb2JqYY.s:2038   .debug_str:0000000000000597 .LASF33
+     /tmp/ccb2JqYY.s:1938   .debug_str:00000000000001b8 .LASF23
+     /tmp/ccb2JqYY.s:1922   .debug_str:0000000000000118 .LASF25
+     /tmp/ccb2JqYY.s:1964   .debug_str:0000000000000349 .LASF35
+     /tmp/ccb2JqYY.s:1996   .debug_str:0000000000000476 .LASF56
+     /tmp/ccb2JqYY.s:2034   .debug_str:0000000000000585 .LASF19
+     /tmp/ccb2JqYY.s:1950   .debug_str:00000000000002da .LASF21
+     /tmp/ccb2JqYY.s:1898   .debug_str:0000000000000067 .LASF20
+     /tmp/ccb2JqYY.s:2040   .debug_str:000000000000059f .LASF22
+     /tmp/ccb2JqYY.s:1930   .debug_str:0000000000000181 .LASF76
+     /tmp/ccb2JqYY.s:1940   .debug_str:00000000000001c5 .LASF77
+     /tmp/ccb2JqYY.s:1896   .debug_str:0000000000000061 .LASF24
+     /tmp/ccb2JqYY.s:2028   .debug_str:000000000000055c .LASF26
+     /tmp/ccb2JqYY.s:1968   .debug_str:0000000000000361 .LASF27
+     /tmp/ccb2JqYY.s:2014   .debug_str:0000000000000510 .LASF28
+     /tmp/ccb2JqYY.s:2020   .debug_str:0000000000000527 .LASF39
+     /tmp/ccb2JqYY.s:2004   .debug_str:00000000000004bd .LASF29
+     /tmp/ccb2JqYY.s:2036   .debug_str:000000000000058a .LASF30
+     /tmp/ccb2JqYY.s:1926   .debug_str:0000000000000157 .LASF31
+     /tmp/ccb2JqYY.s:1908   .debug_str:000000000000009d .LASF32
+     /tmp/ccb2JqYY.s:2010   .debug_str:00000000000004f0 .LASF59
+     /tmp/ccb2JqYY.s:2012   .debug_str:00000000000004f8 .LASF61
+     /tmp/ccb2JqYY.s:1912   .debug_str:00000000000000be .LASF41
+     /tmp/ccb2JqYY.s:1976   .debug_str:00000000000003b3 .LASF34
+     /tmp/ccb2JqYY.s:1890   .debug_str:0000000000000038 .LASF78
+     /tmp/ccb2JqYY.s:1952   .debug_str:00000000000002ed .LASF79
+     /tmp/ccb2JqYY.s:1962   .debug_str:0000000000000343 .LASF36
+     /tmp/ccb2JqYY.s:1944   .debug_str:00000000000001f2 .LASF37
+     /tmp/ccb2JqYY.s:1974   .debug_str:00000000000003ac .LASF38
+     /tmp/ccb2JqYY.s:1960   .debug_str:0000000000000331 .LASF40
+     /tmp/ccb2JqYY.s:2002   .debug_str:00000000000004b3 .LASF42
+     /tmp/ccb2JqYY.s:1906   .debug_str:0000000000000093 .LASF43
+     /tmp/ccb2JqYY.s:2030   .debug_str:0000000000000570 .LASF44
+     /tmp/ccb2JqYY.s:1916   .debug_str:00000000000000db .LASF80
+     /tmp/ccb2JqYY.s:2018   .debug_str:0000000000000522 .LASF45
+     /tmp/ccb2JqYY.s:2032   .debug_str:0000000000000580 .LASF46
+     /tmp/ccb2JqYY.s:1992   .debug_str:0000000000000448 .LASF47
+     /tmp/ccb2JqYY.s:1972   .debug_str:0000000000000389 .LASF48
+     /tmp/ccb2JqYY.s:2016   .debug_str:0000000000000519 .LASF49
+     /tmp/ccb2JqYY.s:1928   .debug_str:0000000000000161 .LASF50
+     /tmp/ccb2JqYY.s:1900   .debug_str:000000000000006e .LASF51
+     /tmp/ccb2JqYY.s:1970   .debug_str:0000000000000369 .LASF52
+     /tmp/ccb2JqYY.s:1956   .debug_str:0000000000000320 .LASF53
+     /tmp/ccb2JqYY.s:2006   .debug_str:00000000000004c8 .LASF54
+     /tmp/ccb2JqYY.s:1888   .debug_str:000000000000002a .LASF55
+GAS LISTING /tmp/ccb2JqYY.s 			page 13
+
+
+     /tmp/ccb2JqYY.s:1920   .debug_str:00000000000000f2 .LASF57
+     /tmp/ccb2JqYY.s:1942   .debug_str:00000000000001d9 .LASF58
+     /tmp/ccb2JqYY.s:2026   .debug_str:0000000000000553 .LASF60
+     /tmp/ccb2JqYY.s:1990   .debug_str:0000000000000419 .LASF62
+     /tmp/ccb2JqYY.s:1880   .debug_str:0000000000000000 .LASF63
+     /tmp/ccb2JqYY.s:1886   .debug_str:0000000000000021 .LASF64
+     /tmp/ccb2JqYY.s:1910   .debug_str:00000000000000a9 .LASF65
+     /tmp/ccb2JqYY.s:1986   .debug_str:00000000000003f3 .LASF66
+     /tmp/ccb2JqYY.s:1998   .debug_str:0000000000000490 .LASF67
+     /tmp/ccb2JqYY.s:300    .text:00000000000001b8 .LFB12
+     /tmp/ccb2JqYY.s:335    .text:00000000000001f0 .LFE12
+     /tmp/ccb2JqYY.s:264    .text:0000000000000188 .LFB11
+     /tmp/ccb2JqYY.s:294    .text:00000000000001b8 .LFE11
+     /tmp/ccb2JqYY.s:118    .text:00000000000000b0 .LFB10
+     /tmp/ccb2JqYY.s:258    .text:0000000000000188 .LFE10
+     /tmp/ccb2JqYY.s:1902   .debug_str:0000000000000076 .LASF68
+     /tmp/ccb2JqYY.s:1747   .debug_loc:0000000000000000 .LLST1
+     /tmp/ccb2JqYY.s:1946   .debug_str:0000000000000208 .LASF69
+     /tmp/ccb2JqYY.s:1769   .debug_loc:000000000000005f .LLST2
+     /tmp/ccb2JqYY.s:1791   .debug_loc:00000000000000be .LLST3
+     /tmp/ccb2JqYY.s:2000   .debug_str:00000000000004a7 .LASF70
+     /tmp/ccb2JqYY.s:1813   .debug_loc:000000000000011d .LLST4
+     /tmp/ccb2JqYY.s:1835   .debug_loc:000000000000017c .LLST5
+     /tmp/ccb2JqYY.s:1958   .debug_str:0000000000000329 .LASF71
+     /tmp/ccb2JqYY.s:1842   .debug_loc:000000000000019f .LLST6
+     /tmp/ccb2JqYY.s:147    .text:00000000000000ec .LVL9
+     /tmp/ccb2JqYY.s:149    .text:00000000000000f4 .LVL10
+     /tmp/ccb2JqYY.s:223    .text:000000000000015c .LVL13
+     /tmp/ccb2JqYY.s:51     .text:0000000000000034 .LFB9
+     /tmp/ccb2JqYY.s:112    .text:00000000000000b0 .LFE9
+     /tmp/ccb2JqYY.s:69     .text:000000000000005c .LVL4
+     /tmp/ccb2JqYY.s:76     .text:0000000000000070 .LVL5
+     /tmp/ccb2JqYY.s:86     .text:0000000000000088 .LVL6
+     /tmp/ccb2JqYY.s:10     .text:0000000000000000 .LFB8
+     /tmp/ccb2JqYY.s:45     .text:0000000000000034 .LFE8
+     /tmp/ccb2JqYY.s:1851   .debug_loc:00000000000001c4 .LLST0
+     /tmp/ccb2JqYY.s:34     .text:0000000000000024 .LVL3
+     /tmp/ccb2JqYY.s:2024   .debug_str:0000000000000547 .LASF81
+     /tmp/ccb2JqYY.s:121    .text:00000000000000b0 .LVL7
+     /tmp/ccb2JqYY.s:145    .text:00000000000000e4 .LVL8
+     /tmp/ccb2JqYY.s:241    .text:0000000000000170 .LVL16
+     /tmp/ccb2JqYY.s:251    .text:0000000000000180 .LVL19
+     /tmp/ccb2JqYY.s:247    .text:0000000000000178 .LVL18
+     /tmp/ccb2JqYY.s:244    .text:0000000000000174 .LVL17
+     /tmp/ccb2JqYY.s:238    .text:000000000000016c .LVL15
+     /tmp/ccb2JqYY.s:155    .text:00000000000000fc .LVL11
+     /tmp/ccb2JqYY.s:176    .text:000000000000011c .LVL12
+     /tmp/ccb2JqYY.s:227    .text:0000000000000160 .LVL14
+     /tmp/ccb2JqYY.s:14     .text:0000000000000000 .LVL0
+     /tmp/ccb2JqYY.s:28     .text:0000000000000018 .LVL1
+     /tmp/ccb2JqYY.s:364    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+thread_exit
+_ZN15MemoryAllocator7memFreeEPv
+_ZN9Scheduler5yieldEv
+_ZN15MemoryAllocator8blockifyEm
+GAS LISTING /tmp/ccb2JqYY.s 			page 14
+
+
+_ZN15MemoryAllocator8memAllocEm
+_ZN9Scheduler3putEP7KThread

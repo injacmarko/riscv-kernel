@@ -44,7 +44,17 @@ trap_handler:
     mv a0, sp
     call set_sp
 
+    #dozvoli spoljasnje prekide
+    li t0, 512
+    csrc sie, t0
+    csrsi sstatus, 2
+
     call trap_dispatch
+
+    #zabrani spoljasnje prekide
+    csrci sstatus, 2
+    li t0, 512
+    csrs sie, t0
 
     #uzmi sp iz trenutne niti za slucaj da se promenila
     call get_sp

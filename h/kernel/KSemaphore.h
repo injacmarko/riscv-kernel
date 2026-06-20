@@ -1,0 +1,22 @@
+#pragma once
+#include "KThread.h"
+#include "MemoryAllocator.h"
+#include "Scheduler.h"
+#include "../syscall_c.h"
+
+class KSemaphore {
+public:
+    static int semOpen(sem_t* handle, unsigned init);
+    static int semClose(sem_t* handle);
+
+    int wait();
+    int signal();
+
+private:
+    void block();
+    void unblock();
+
+    int val = 0;
+    KThread* blockedHead = nullptr;
+    KThread* blockedTail = nullptr;
+};

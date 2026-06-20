@@ -13,3 +13,8 @@ extern "C" int thread_create(thread_t* handle, void(*start_routine)(void*), void
 extern "C" int thread_exit();
 
 extern "C" void thread_dispatch();
+
+class _sem;
+typedef _sem* sem_t;
+
+extern "C" int sem_open(sem_t* handle, unsigned init);

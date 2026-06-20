@@ -28,11 +28,10 @@ extern "C" void set_sp(uint64 new_sp) {
 
 extern "C" void trap_dispatch(trap_frame* tf) {
     uint64 cause = tf->scause & 0x7FFFFFFFFFFFFFFF;
-    uint64 sip;
-    asm volatile("csrr %0, sip" : "=r" (sip));
 
     if (tf->scause >> 63 == 0) {
-        sip &= ~(1 << 1);
+        asm volatile("li t0, 0x200");
+        asm volatile("csrc sip, t0");
         uint64 sepc;
         asm volatile("mv s0, %0" : : "r"(get_sp()));
         asm volatile("ld %0, 240(s0)" : "=r" (sepc));
@@ -72,15 +71,15 @@ extern "C" void trap_dispatch(trap_frame* tf) {
         }
     } else {
         if (cause == 1) {
-            sip &= ~(1 << 1);
+            asm volatile("li t0, 0x2");
+            asm volatile("csrc sip, t0");
             if (--KThread::timeLeft == 0) Scheduler::yield();
         }
         if (cause == 9) {
-            sip &= ~(1 << 9);
+            asm volatile("li t0, 0x200");
+            asm volatile("csrc sip, t0");
             int id = plic_claim();
             plic_complete(id);
         }
     }
-
-    asm volatile("csrw sip, %0" : : "r" (sip));
 }

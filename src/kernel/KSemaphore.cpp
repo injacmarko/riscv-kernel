@@ -17,16 +17,12 @@ int KSemaphore::semClose(sem_t *handle) {
 }
 
 int KSemaphore::wait() {
-    KThread::lock();
     if (--val < 0) block();
-    KThread::unlock();
     return 0;
 }
 
 int KSemaphore::signal() {
-    KThread::lock();
     if (++val <= 0) unblock();
-    KThread::unlock();
     return 0;
 }
 

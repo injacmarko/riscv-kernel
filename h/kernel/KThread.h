@@ -7,8 +7,6 @@ class KThread {
 public:
     static int threadCreate(thread_t* handle, void (*start_routine)(void*), void* arg, void* stack_space);
     static int threadExit();
-    static void lock();
-    static void unlock();
     uint64 getSp() { return sp; }
     void setSp(uint64 new_sp) {sp = new_sp; }
 

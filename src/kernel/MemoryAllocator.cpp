@@ -38,7 +38,6 @@ void* MemoryAllocator::memAlloc(size_t size) {
     FreeMem* best_fit = nullptr;
     FreeMem* bf_prev = nullptr;
 
-    KThread::lock();
     while (fm) {
         if (fm->size >= bsize && fm->size - bsize < diff) {
             diff = fm->size - bsize;
@@ -49,10 +48,7 @@ void* MemoryAllocator::memAlloc(size_t size) {
         fm = fm->next;
     }
 
-    if (!best_fit) {
-        KThread::unlock();
-        return nullptr;
-    }
+    if (!best_fit) return nullptr;
 
     void* alloc = (void*)best_fit;
     if (diff < sizeof(FreeMem)) {
@@ -73,7 +69,6 @@ void* MemoryAllocator::memAlloc(size_t size) {
     alloc = (size_t*)alloc + 1;
     *(uint64*)alloc = headerId;
     alloc = (uint64*)alloc + 1;
-    KThread::unlock();
     return alloc;
 }
 
@@ -87,15 +82,11 @@ int MemoryAllocator::memFree(void* start) {
     FreeMem* fm = fmHead;
     FreeMem* fm_prev = 0;
 
-    KThread::lock();
     while (fm && (size_t)fm < (size_t)start) {
         fm_prev = fm;
         fm = fm->next;
     }
-    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) {
-        KThread::unlock();
-        return -3;
-    }
+    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -3;
 
     FreeMem* new_fm = (FreeMem*)start;
     new_fm->size = size;
@@ -107,6 +98,5 @@ int MemoryAllocator::memFree(void* start) {
     tryMerge(new_fm, fm);
     tryMerge(fm_prev, new_fm);
 
-    KThread::unlock();
     return 0;
 }

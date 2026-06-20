@@ -1,4 +1,4 @@
-GAS LISTING /tmp/cckKvDNm.s 			page 1
+GAS LISTING /tmp/ccetZeLo.s 			page 1
 
 
    1              		.file	"syscall_c.cpp"
@@ -58,7 +58,7 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
   49 0020 23341100 		sd	ra,8(sp)
   50 0024 23308100 		sd	s0,0(sp)
   51              		.cfi_offset 1, -8
-GAS LISTING /tmp/cckKvDNm.s 			page 2
+GAS LISTING /tmp/ccetZeLo.s 			page 2
 
 
   52              		.cfi_offset 8, -16
@@ -118,7 +118,7 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
  101              		.loc 1 14 24 is_stmt 0
  102 0084 93080000 		li	a7,0
  103 0088 13080000 		li	a6,0
-GAS LISTING /tmp/cckKvDNm.s 			page 3
+GAS LISTING /tmp/ccetZeLo.s 			page 3
 
 
  104 008c 93070000 		li	a5,0
@@ -178,7 +178,7 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
  154 00ec 13070500 		mv	a4,a0
  155              	.LVL10:
   19:src/syscall_c.cpp ****     return (int)syscall(0x11, (uint64)handle, (uint64)start_routine, (uint64)arg, (uint64)stack);
-GAS LISTING /tmp/cckKvDNm.s 			page 4
+GAS LISTING /tmp/ccetZeLo.s 			page 4
 
 
  156              		.loc 1 19 5 is_stmt 1
@@ -238,7 +238,7 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
  207 0144 93080000 		li	a7,0
  208 0148 13080000 		li	a6,0
  209 014c 93070000 		li	a5,0
-GAS LISTING /tmp/cckKvDNm.s 			page 5
+GAS LISTING /tmp/ccetZeLo.s 			page 5
 
 
  210 0150 13070000 		li	a4,0
@@ -298,7 +298,7 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
  259              		.cfi_restore 1
  260 01bc 03340100 		ld	s0,0(sp)
  261              		.cfi_restore 8
-GAS LISTING /tmp/cckKvDNm.s 			page 6
+GAS LISTING /tmp/ccetZeLo.s 			page 6
 
 
  262              		.cfi_def_cfa 2, 16
@@ -311,209 +311,209 @@ GAS LISTING /tmp/cckKvDNm.s 			page 1
  270              		.file 2 "src/../h/../lib/hw.h"
  271              		.file 3 "src/../h/syscall_c.h"
  272              		.file 4 "src/../h/kernel/MemoryAllocator.h"
-GAS LISTING /tmp/cckKvDNm.s 			page 7
+GAS LISTING /tmp/ccetZeLo.s 			page 7
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 syscall_c.cpp
-     /tmp/cckKvDNm.s:9      .text:0000000000000000 syscall
-     /tmp/cckKvDNm.s:13     .text:0000000000000000 .L0 
-     /tmp/cckKvDNm.s:15     .text:0000000000000000 .L0 
-     /tmp/cckKvDNm.s:16     .text:0000000000000004 .L0 
-     /tmp/cckKvDNm.s:18     .text:0000000000000008 .L0 
-     /tmp/cckKvDNm.s:20     .text:000000000000000c .L0 
-     /tmp/cckKvDNm.s:22     .text:000000000000000c .L0 
+     /tmp/ccetZeLo.s:9      .text:0000000000000000 syscall
+     /tmp/ccetZeLo.s:13     .text:0000000000000000 .L0 
+     /tmp/ccetZeLo.s:15     .text:0000000000000000 .L0 
+     /tmp/ccetZeLo.s:16     .text:0000000000000004 .L0 
+     /tmp/ccetZeLo.s:18     .text:0000000000000008 .L0 
+     /tmp/ccetZeLo.s:20     .text:000000000000000c .L0 
+     /tmp/ccetZeLo.s:22     .text:000000000000000c .L0 
    src/syscall_c.cpp:5      .text:000000000000000c .L0 
-     /tmp/cckKvDNm.s:28     .text:0000000000000010 .L0 
-     /tmp/cckKvDNm.s:30     .text:0000000000000010 .L0 
-     /tmp/cckKvDNm.s:31     .text:0000000000000014 .L0 
-     /tmp/cckKvDNm.s:32     .text:0000000000000014 .L0 
-     /tmp/cckKvDNm.s:34     .text:0000000000000018 .L0 
-     /tmp/cckKvDNm.s:36     .text:000000000000001c .L0 
-     /tmp/cckKvDNm.s:42     .text:000000000000001c mem_alloc
-     /tmp/cckKvDNm.s:45     .text:000000000000001c .L0 
-     /tmp/cckKvDNm.s:47     .text:000000000000001c .L0 
-     /tmp/cckKvDNm.s:48     .text:0000000000000020 .L0 
-     /tmp/cckKvDNm.s:51     .text:0000000000000028 .L0 
-     /tmp/cckKvDNm.s:52     .text:0000000000000028 .L0 
-     /tmp/cckKvDNm.s:54     .text:000000000000002c .L0 
-     /tmp/cckKvDNm.s:56     .text:000000000000002c .L0 
-     /tmp/cckKvDNm.s:57     .text:000000000000002c .L0 
-     /tmp/cckKvDNm.s:72     .text:0000000000000060 .L0 
-     /tmp/cckKvDNm.s:73     .text:0000000000000064 .L0 
-     /tmp/cckKvDNm.s:75     .text:0000000000000068 .L0 
-     /tmp/cckKvDNm.s:76     .text:0000000000000068 .L0 
-     /tmp/cckKvDNm.s:78     .text:000000000000006c .L0 
-     /tmp/cckKvDNm.s:80     .text:0000000000000070 .L0 
-     /tmp/cckKvDNm.s:86     .text:0000000000000070 mem_free
-     /tmp/cckKvDNm.s:89     .text:0000000000000070 .L0 
-     /tmp/cckKvDNm.s:91     .text:0000000000000070 .L0 
-     /tmp/cckKvDNm.s:92     .text:0000000000000074 .L0 
-     /tmp/cckKvDNm.s:95     .text:000000000000007c .L0 
-     /tmp/cckKvDNm.s:96     .text:000000000000007c .L0 
-     /tmp/cckKvDNm.s:98     .text:0000000000000080 .L0 
-     /tmp/cckKvDNm.s:101    .text:0000000000000084 .L0 
-     /tmp/cckKvDNm.s:102    .text:0000000000000084 .L0 
-     /tmp/cckKvDNm.s:113    .text:00000000000000a8 .L0 
-     /tmp/cckKvDNm.s:115    .text:00000000000000b0 .L0 
-     /tmp/cckKvDNm.s:117    .text:00000000000000b4 .L0 
-     /tmp/cckKvDNm.s:118    .text:00000000000000b4 .L0 
-     /tmp/cckKvDNm.s:120    .text:00000000000000b8 .L0 
-     /tmp/cckKvDNm.s:122    .text:00000000000000bc .L0 
-     /tmp/cckKvDNm.s:128    .text:00000000000000bc thread_create
-     /tmp/cckKvDNm.s:131    .text:00000000000000bc .L0 
-     /tmp/cckKvDNm.s:133    .text:00000000000000bc .L0 
-     /tmp/cckKvDNm.s:134    .text:00000000000000c0 .L0 
-     /tmp/cckKvDNm.s:140    .text:00000000000000d4 .L0 
-     /tmp/cckKvDNm.s:141    .text:00000000000000d4 .L0 
-     /tmp/cckKvDNm.s:142    .text:00000000000000d4 .L0 
-     /tmp/cckKvDNm.s:143    .text:00000000000000d4 .L0 
-     /tmp/cckKvDNm.s:144    .text:00000000000000d4 .L0 
-     /tmp/cckKvDNm.s:146    .text:00000000000000d8 .L0 
-     /tmp/cckKvDNm.s:151    .text:00000000000000e4 .L0 
-GAS LISTING /tmp/cckKvDNm.s 			page 8
+     /tmp/ccetZeLo.s:28     .text:0000000000000010 .L0 
+     /tmp/ccetZeLo.s:30     .text:0000000000000010 .L0 
+     /tmp/ccetZeLo.s:31     .text:0000000000000014 .L0 
+     /tmp/ccetZeLo.s:32     .text:0000000000000014 .L0 
+     /tmp/ccetZeLo.s:34     .text:0000000000000018 .L0 
+     /tmp/ccetZeLo.s:36     .text:000000000000001c .L0 
+     /tmp/ccetZeLo.s:42     .text:000000000000001c mem_alloc
+     /tmp/ccetZeLo.s:45     .text:000000000000001c .L0 
+     /tmp/ccetZeLo.s:47     .text:000000000000001c .L0 
+     /tmp/ccetZeLo.s:48     .text:0000000000000020 .L0 
+     /tmp/ccetZeLo.s:51     .text:0000000000000028 .L0 
+     /tmp/ccetZeLo.s:52     .text:0000000000000028 .L0 
+     /tmp/ccetZeLo.s:54     .text:000000000000002c .L0 
+     /tmp/ccetZeLo.s:56     .text:000000000000002c .L0 
+     /tmp/ccetZeLo.s:57     .text:000000000000002c .L0 
+     /tmp/ccetZeLo.s:72     .text:0000000000000060 .L0 
+     /tmp/ccetZeLo.s:73     .text:0000000000000064 .L0 
+     /tmp/ccetZeLo.s:75     .text:0000000000000068 .L0 
+     /tmp/ccetZeLo.s:76     .text:0000000000000068 .L0 
+     /tmp/ccetZeLo.s:78     .text:000000000000006c .L0 
+     /tmp/ccetZeLo.s:80     .text:0000000000000070 .L0 
+     /tmp/ccetZeLo.s:86     .text:0000000000000070 mem_free
+     /tmp/ccetZeLo.s:89     .text:0000000000000070 .L0 
+     /tmp/ccetZeLo.s:91     .text:0000000000000070 .L0 
+     /tmp/ccetZeLo.s:92     .text:0000000000000074 .L0 
+     /tmp/ccetZeLo.s:95     .text:000000000000007c .L0 
+     /tmp/ccetZeLo.s:96     .text:000000000000007c .L0 
+     /tmp/ccetZeLo.s:98     .text:0000000000000080 .L0 
+     /tmp/ccetZeLo.s:101    .text:0000000000000084 .L0 
+     /tmp/ccetZeLo.s:102    .text:0000000000000084 .L0 
+     /tmp/ccetZeLo.s:113    .text:00000000000000a8 .L0 
+     /tmp/ccetZeLo.s:115    .text:00000000000000b0 .L0 
+     /tmp/ccetZeLo.s:117    .text:00000000000000b4 .L0 
+     /tmp/ccetZeLo.s:118    .text:00000000000000b4 .L0 
+     /tmp/ccetZeLo.s:120    .text:00000000000000b8 .L0 
+     /tmp/ccetZeLo.s:122    .text:00000000000000bc .L0 
+     /tmp/ccetZeLo.s:128    .text:00000000000000bc thread_create
+     /tmp/ccetZeLo.s:131    .text:00000000000000bc .L0 
+     /tmp/ccetZeLo.s:133    .text:00000000000000bc .L0 
+     /tmp/ccetZeLo.s:134    .text:00000000000000c0 .L0 
+     /tmp/ccetZeLo.s:140    .text:00000000000000d4 .L0 
+     /tmp/ccetZeLo.s:141    .text:00000000000000d4 .L0 
+     /tmp/ccetZeLo.s:142    .text:00000000000000d4 .L0 
+     /tmp/ccetZeLo.s:143    .text:00000000000000d4 .L0 
+     /tmp/ccetZeLo.s:144    .text:00000000000000d4 .L0 
+     /tmp/ccetZeLo.s:146    .text:00000000000000d8 .L0 
+     /tmp/ccetZeLo.s:151    .text:00000000000000e4 .L0 
+GAS LISTING /tmp/ccetZeLo.s 			page 8
 
 
-     /tmp/cckKvDNm.s:152    .text:00000000000000e4 .L0 
-     /tmp/cckKvDNm.s:157    .text:00000000000000f0 .L0 
-     /tmp/cckKvDNm.s:158    .text:00000000000000f0 .L0 
-     /tmp/cckKvDNm.s:169    .text:0000000000000114 .L0 
-     /tmp/cckKvDNm.s:171    .text:000000000000011c .L0 
-     /tmp/cckKvDNm.s:173    .text:0000000000000120 .L0 
-     /tmp/cckKvDNm.s:174    .text:0000000000000120 .L0 
-     /tmp/cckKvDNm.s:176    .text:0000000000000124 .L0 
-     /tmp/cckKvDNm.s:179    .text:0000000000000128 .L0 
-     /tmp/cckKvDNm.s:182    .text:000000000000012c .L0 
-     /tmp/cckKvDNm.s:185    .text:0000000000000130 .L0 
-     /tmp/cckKvDNm.s:187    .text:0000000000000134 .L0 
-     /tmp/cckKvDNm.s:193    .text:0000000000000134 thread_exit
-     /tmp/cckKvDNm.s:196    .text:0000000000000134 .L0 
-     /tmp/cckKvDNm.s:197    .text:0000000000000134 .L0 
-     /tmp/cckKvDNm.s:198    .text:0000000000000138 .L0 
-     /tmp/cckKvDNm.s:201    .text:0000000000000140 .L0 
-     /tmp/cckKvDNm.s:202    .text:0000000000000140 .L0 
-     /tmp/cckKvDNm.s:204    .text:0000000000000144 .L0 
-     /tmp/cckKvDNm.s:206    .text:0000000000000144 .L0 
-     /tmp/cckKvDNm.s:207    .text:0000000000000144 .L0 
-     /tmp/cckKvDNm.s:218    .text:000000000000016c .L0 
-     /tmp/cckKvDNm.s:220    .text:0000000000000174 .L0 
-     /tmp/cckKvDNm.s:222    .text:0000000000000178 .L0 
-     /tmp/cckKvDNm.s:223    .text:0000000000000178 .L0 
-     /tmp/cckKvDNm.s:225    .text:000000000000017c .L0 
-     /tmp/cckKvDNm.s:227    .text:0000000000000180 .L0 
-     /tmp/cckKvDNm.s:233    .text:0000000000000180 thread_dispatch
-     /tmp/cckKvDNm.s:236    .text:0000000000000180 .L0 
-     /tmp/cckKvDNm.s:237    .text:0000000000000180 .L0 
-     /tmp/cckKvDNm.s:238    .text:0000000000000184 .L0 
-     /tmp/cckKvDNm.s:241    .text:000000000000018c .L0 
-     /tmp/cckKvDNm.s:242    .text:000000000000018c .L0 
-     /tmp/cckKvDNm.s:244    .text:0000000000000190 .L0 
-     /tmp/cckKvDNm.s:246    .text:0000000000000190 .L0 
-     /tmp/cckKvDNm.s:247    .text:0000000000000190 .L0 
-     /tmp/cckKvDNm.s:258    .text:00000000000001b8 .L0 
-     /tmp/cckKvDNm.s:259    .text:00000000000001bc .L0 
-     /tmp/cckKvDNm.s:261    .text:00000000000001c0 .L0 
-     /tmp/cckKvDNm.s:262    .text:00000000000001c0 .L0 
-     /tmp/cckKvDNm.s:264    .text:00000000000001c4 .L0 
-     /tmp/cckKvDNm.s:266    .text:00000000000001c8 .L0 
-     /tmp/cckKvDNm.s:273    .text:00000000000001c8 .L0 
-     /tmp/cckKvDNm.s:956    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/cckKvDNm.s:1680   .debug_str:0000000000000151 .LASF36
-     /tmp/cckKvDNm.s:1732   .debug_str:00000000000003b6 .LASF37
-     /tmp/cckKvDNm.s:1708   .debug_str:000000000000030f .LASF38
-     /tmp/cckKvDNm.s:5      .text:0000000000000000 .Ltext0
-     /tmp/cckKvDNm.s:269    .text:00000000000001c8 .Letext0
-     /tmp/cckKvDNm.s:1632   .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/cckKvDNm.s:1686   .debug_str:0000000000000237 .LASF0
-     /tmp/cckKvDNm.s:1670   .debug_str:000000000000010f .LASF1
-     /tmp/cckKvDNm.s:1662   .debug_str:00000000000000c7 .LASF2
-     /tmp/cckKvDNm.s:1648   .debug_str:000000000000004e .LASF4
-     /tmp/cckKvDNm.s:1668   .debug_str:00000000000000fd .LASF3
-     /tmp/cckKvDNm.s:1638   .debug_str:0000000000000023 .LASF5
-     /tmp/cckKvDNm.s:1634   .debug_str:0000000000000000 .LASF6
-GAS LISTING /tmp/cckKvDNm.s 			page 9
+     /tmp/ccetZeLo.s:152    .text:00000000000000e4 .L0 
+     /tmp/ccetZeLo.s:157    .text:00000000000000f0 .L0 
+     /tmp/ccetZeLo.s:158    .text:00000000000000f0 .L0 
+     /tmp/ccetZeLo.s:169    .text:0000000000000114 .L0 
+     /tmp/ccetZeLo.s:171    .text:000000000000011c .L0 
+     /tmp/ccetZeLo.s:173    .text:0000000000000120 .L0 
+     /tmp/ccetZeLo.s:174    .text:0000000000000120 .L0 
+     /tmp/ccetZeLo.s:176    .text:0000000000000124 .L0 
+     /tmp/ccetZeLo.s:179    .text:0000000000000128 .L0 
+     /tmp/ccetZeLo.s:182    .text:000000000000012c .L0 
+     /tmp/ccetZeLo.s:185    .text:0000000000000130 .L0 
+     /tmp/ccetZeLo.s:187    .text:0000000000000134 .L0 
+     /tmp/ccetZeLo.s:193    .text:0000000000000134 thread_exit
+     /tmp/ccetZeLo.s:196    .text:0000000000000134 .L0 
+     /tmp/ccetZeLo.s:197    .text:0000000000000134 .L0 
+     /tmp/ccetZeLo.s:198    .text:0000000000000138 .L0 
+     /tmp/ccetZeLo.s:201    .text:0000000000000140 .L0 
+     /tmp/ccetZeLo.s:202    .text:0000000000000140 .L0 
+     /tmp/ccetZeLo.s:204    .text:0000000000000144 .L0 
+     /tmp/ccetZeLo.s:206    .text:0000000000000144 .L0 
+     /tmp/ccetZeLo.s:207    .text:0000000000000144 .L0 
+     /tmp/ccetZeLo.s:218    .text:000000000000016c .L0 
+     /tmp/ccetZeLo.s:220    .text:0000000000000174 .L0 
+     /tmp/ccetZeLo.s:222    .text:0000000000000178 .L0 
+     /tmp/ccetZeLo.s:223    .text:0000000000000178 .L0 
+     /tmp/ccetZeLo.s:225    .text:000000000000017c .L0 
+     /tmp/ccetZeLo.s:227    .text:0000000000000180 .L0 
+     /tmp/ccetZeLo.s:233    .text:0000000000000180 thread_dispatch
+     /tmp/ccetZeLo.s:236    .text:0000000000000180 .L0 
+     /tmp/ccetZeLo.s:237    .text:0000000000000180 .L0 
+     /tmp/ccetZeLo.s:238    .text:0000000000000184 .L0 
+     /tmp/ccetZeLo.s:241    .text:000000000000018c .L0 
+     /tmp/ccetZeLo.s:242    .text:000000000000018c .L0 
+     /tmp/ccetZeLo.s:244    .text:0000000000000190 .L0 
+     /tmp/ccetZeLo.s:246    .text:0000000000000190 .L0 
+     /tmp/ccetZeLo.s:247    .text:0000000000000190 .L0 
+     /tmp/ccetZeLo.s:258    .text:00000000000001b8 .L0 
+     /tmp/ccetZeLo.s:259    .text:00000000000001bc .L0 
+     /tmp/ccetZeLo.s:261    .text:00000000000001c0 .L0 
+     /tmp/ccetZeLo.s:262    .text:00000000000001c0 .L0 
+     /tmp/ccetZeLo.s:264    .text:00000000000001c4 .L0 
+     /tmp/ccetZeLo.s:266    .text:00000000000001c8 .L0 
+     /tmp/ccetZeLo.s:273    .text:00000000000001c8 .L0 
+     /tmp/ccetZeLo.s:956    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccetZeLo.s:1680   .debug_str:0000000000000151 .LASF36
+     /tmp/ccetZeLo.s:1732   .debug_str:00000000000003b6 .LASF37
+     /tmp/ccetZeLo.s:1708   .debug_str:000000000000030f .LASF38
+     /tmp/ccetZeLo.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccetZeLo.s:269    .text:00000000000001c8 .Letext0
+     /tmp/ccetZeLo.s:1632   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccetZeLo.s:1686   .debug_str:0000000000000237 .LASF0
+     /tmp/ccetZeLo.s:1670   .debug_str:000000000000010f .LASF1
+     /tmp/ccetZeLo.s:1662   .debug_str:00000000000000c7 .LASF2
+     /tmp/ccetZeLo.s:1648   .debug_str:000000000000004e .LASF4
+     /tmp/ccetZeLo.s:1668   .debug_str:00000000000000fd .LASF3
+     /tmp/ccetZeLo.s:1638   .debug_str:0000000000000023 .LASF5
+     /tmp/ccetZeLo.s:1634   .debug_str:0000000000000000 .LASF6
+GAS LISTING /tmp/ccetZeLo.s 			page 9
 
 
-     /tmp/cckKvDNm.s:1656   .debug_str:000000000000007f .LASF7
-     /tmp/cckKvDNm.s:1696   .debug_str:0000000000000298 .LASF8
-     /tmp/cckKvDNm.s:1646   .debug_str:0000000000000040 .LASF9
-     /tmp/cckKvDNm.s:1734   .debug_str:00000000000003c8 .LASF10
-     /tmp/cckKvDNm.s:1658   .debug_str:0000000000000092 .LASF11
-     /tmp/cckKvDNm.s:1724   .debug_str:000000000000038d .LASF12
-     /tmp/cckKvDNm.s:1704   .debug_str:00000000000002d0 .LASF13
-     /tmp/cckKvDNm.s:1674   .debug_str:0000000000000130 .LASF14
-     /tmp/cckKvDNm.s:1652   .debug_str:000000000000005b .LASF15
-     /tmp/cckKvDNm.s:1698   .debug_str:00000000000002a8 .LASF16
-     /tmp/cckKvDNm.s:1700   .debug_str:00000000000002be .LASF17
-     /tmp/cckKvDNm.s:1716   .debug_str:000000000000036b .LASF39
-     /tmp/cckKvDNm.s:1636   .debug_str:0000000000000013 .LASF40
-     /tmp/cckKvDNm.s:1664   .debug_str:00000000000000d5 .LASF41
-     /tmp/cckKvDNm.s:1730   .debug_str:00000000000003b1 .LASF18
-     /tmp/cckKvDNm.s:1640   .debug_str:000000000000002a .LASF19
-     /tmp/cckKvDNm.s:1690   .debug_str:000000000000024a .LASF42
-     /tmp/cckKvDNm.s:1694   .debug_str:0000000000000275 .LASF43
-     /tmp/cckKvDNm.s:1720   .debug_str:000000000000037a .LASF20
-     /tmp/cckKvDNm.s:1666   .debug_str:00000000000000dd .LASF22
-     /tmp/cckKvDNm.s:1728   .debug_str:00000000000003a9 .LASF21
-     /tmp/cckKvDNm.s:1692   .debug_str:0000000000000255 .LASF23
-     /tmp/cckKvDNm.s:1684   .debug_str:000000000000022e .LASF24
-     /tmp/cckKvDNm.s:1712   .debug_str:0000000000000342 .LASF25
-     /tmp/cckKvDNm.s:1654   .debug_str:0000000000000071 .LASF44
-     /tmp/cckKvDNm.s:1660   .debug_str:00000000000000a1 .LASF45
-     /tmp/cckKvDNm.s:1682   .debug_str:0000000000000215 .LASF46
-     /tmp/cckKvDNm.s:1714   .debug_str:0000000000000362 .LASF47
-     /tmp/cckKvDNm.s:1706   .debug_str:00000000000002e0 .LASF48
-     /tmp/cckKvDNm.s:1718   .debug_str:0000000000000373 .LASF49
-     /tmp/cckKvDNm.s:1642   .debug_str:000000000000002f .LASF50
-     /tmp/cckKvDNm.s:1710   .debug_str:0000000000000332 .LASF26
-     /tmp/cckKvDNm.s:234    .text:0000000000000180 .LFB8
-     /tmp/cckKvDNm.s:267    .text:00000000000001c8 .LFE8
-     /tmp/cckKvDNm.s:256    .text:00000000000001b8 .LVL17
-     /tmp/cckKvDNm.s:1726   .debug_str:000000000000039d .LASF27
-     /tmp/cckKvDNm.s:194    .text:0000000000000134 .LFB7
-     /tmp/cckKvDNm.s:228    .text:0000000000000180 .LFE7
-     /tmp/cckKvDNm.s:216    .text:000000000000016c .LVL16
-     /tmp/cckKvDNm.s:1672   .debug_str:0000000000000122 .LASF28
-     /tmp/cckKvDNm.s:129    .text:00000000000000bc .LFB6
-     /tmp/cckKvDNm.s:188    .text:0000000000000134 .LFE6
-     /tmp/cckKvDNm.s:1676   .debug_str:000000000000013c .LASF29
-     /tmp/cckKvDNm.s:1516   .debug_loc:0000000000000000 .LLST2
-     /tmp/cckKvDNm.s:1678   .debug_str:0000000000000143 .LASF30
-     /tmp/cckKvDNm.s:1534   .debug_loc:000000000000004c .LLST3
-     /tmp/cckKvDNm.s:1552   .debug_loc:0000000000000098 .LLST4
-     /tmp/cckKvDNm.s:1650   .debug_str:0000000000000055 .LASF31
-     /tmp/cckKvDNm.s:1570   .debug_loc:00000000000000e4 .LLST5
-     /tmp/cckKvDNm.s:153    .text:00000000000000ec .LVL9
-     /tmp/cckKvDNm.s:167    .text:0000000000000114 .LVL12
-     /tmp/cckKvDNm.s:1702   .debug_str:00000000000002c7 .LASF32
-     /tmp/cckKvDNm.s:87     .text:0000000000000070 .LFB5
-     /tmp/cckKvDNm.s:123    .text:00000000000000bc .LFE5
-     /tmp/cckKvDNm.s:1688   .debug_str:0000000000000244 .LASF33
-     /tmp/cckKvDNm.s:1581   .debug_loc:000000000000011a .LLST1
-     /tmp/cckKvDNm.s:111    .text:00000000000000a8 .LVL7
-GAS LISTING /tmp/cckKvDNm.s 			page 10
+     /tmp/ccetZeLo.s:1656   .debug_str:000000000000007f .LASF7
+     /tmp/ccetZeLo.s:1696   .debug_str:0000000000000298 .LASF8
+     /tmp/ccetZeLo.s:1646   .debug_str:0000000000000040 .LASF9
+     /tmp/ccetZeLo.s:1734   .debug_str:00000000000003c8 .LASF10
+     /tmp/ccetZeLo.s:1658   .debug_str:0000000000000092 .LASF11
+     /tmp/ccetZeLo.s:1724   .debug_str:000000000000038d .LASF12
+     /tmp/ccetZeLo.s:1704   .debug_str:00000000000002d0 .LASF13
+     /tmp/ccetZeLo.s:1674   .debug_str:0000000000000130 .LASF14
+     /tmp/ccetZeLo.s:1652   .debug_str:000000000000005b .LASF15
+     /tmp/ccetZeLo.s:1698   .debug_str:00000000000002a8 .LASF16
+     /tmp/ccetZeLo.s:1700   .debug_str:00000000000002be .LASF17
+     /tmp/ccetZeLo.s:1716   .debug_str:000000000000036b .LASF39
+     /tmp/ccetZeLo.s:1636   .debug_str:0000000000000013 .LASF40
+     /tmp/ccetZeLo.s:1664   .debug_str:00000000000000d5 .LASF41
+     /tmp/ccetZeLo.s:1730   .debug_str:00000000000003b1 .LASF18
+     /tmp/ccetZeLo.s:1640   .debug_str:000000000000002a .LASF19
+     /tmp/ccetZeLo.s:1690   .debug_str:000000000000024a .LASF42
+     /tmp/ccetZeLo.s:1694   .debug_str:0000000000000275 .LASF43
+     /tmp/ccetZeLo.s:1720   .debug_str:000000000000037a .LASF20
+     /tmp/ccetZeLo.s:1666   .debug_str:00000000000000dd .LASF22
+     /tmp/ccetZeLo.s:1728   .debug_str:00000000000003a9 .LASF21
+     /tmp/ccetZeLo.s:1692   .debug_str:0000000000000255 .LASF23
+     /tmp/ccetZeLo.s:1684   .debug_str:000000000000022e .LASF24
+     /tmp/ccetZeLo.s:1712   .debug_str:0000000000000342 .LASF25
+     /tmp/ccetZeLo.s:1654   .debug_str:0000000000000071 .LASF44
+     /tmp/ccetZeLo.s:1660   .debug_str:00000000000000a1 .LASF45
+     /tmp/ccetZeLo.s:1682   .debug_str:0000000000000215 .LASF46
+     /tmp/ccetZeLo.s:1714   .debug_str:0000000000000362 .LASF47
+     /tmp/ccetZeLo.s:1706   .debug_str:00000000000002e0 .LASF48
+     /tmp/ccetZeLo.s:1718   .debug_str:0000000000000373 .LASF49
+     /tmp/ccetZeLo.s:1642   .debug_str:000000000000002f .LASF50
+     /tmp/ccetZeLo.s:1710   .debug_str:0000000000000332 .LASF26
+     /tmp/ccetZeLo.s:234    .text:0000000000000180 .LFB8
+     /tmp/ccetZeLo.s:267    .text:00000000000001c8 .LFE8
+     /tmp/ccetZeLo.s:256    .text:00000000000001b8 .LVL17
+     /tmp/ccetZeLo.s:1726   .debug_str:000000000000039d .LASF27
+     /tmp/ccetZeLo.s:194    .text:0000000000000134 .LFB7
+     /tmp/ccetZeLo.s:228    .text:0000000000000180 .LFE7
+     /tmp/ccetZeLo.s:216    .text:000000000000016c .LVL16
+     /tmp/ccetZeLo.s:1672   .debug_str:0000000000000122 .LASF28
+     /tmp/ccetZeLo.s:129    .text:00000000000000bc .LFB6
+     /tmp/ccetZeLo.s:188    .text:0000000000000134 .LFE6
+     /tmp/ccetZeLo.s:1676   .debug_str:000000000000013c .LASF29
+     /tmp/ccetZeLo.s:1516   .debug_loc:0000000000000000 .LLST2
+     /tmp/ccetZeLo.s:1678   .debug_str:0000000000000143 .LASF30
+     /tmp/ccetZeLo.s:1534   .debug_loc:000000000000004c .LLST3
+     /tmp/ccetZeLo.s:1552   .debug_loc:0000000000000098 .LLST4
+     /tmp/ccetZeLo.s:1650   .debug_str:0000000000000055 .LASF31
+     /tmp/ccetZeLo.s:1570   .debug_loc:00000000000000e4 .LLST5
+     /tmp/ccetZeLo.s:153    .text:00000000000000ec .LVL9
+     /tmp/ccetZeLo.s:167    .text:0000000000000114 .LVL12
+     /tmp/ccetZeLo.s:1702   .debug_str:00000000000002c7 .LASF32
+     /tmp/ccetZeLo.s:87     .text:0000000000000070 .LFB5
+     /tmp/ccetZeLo.s:123    .text:00000000000000bc .LFE5
+     /tmp/ccetZeLo.s:1688   .debug_str:0000000000000244 .LASF33
+     /tmp/ccetZeLo.s:1581   .debug_loc:000000000000011a .LLST1
+     /tmp/ccetZeLo.s:111    .text:00000000000000a8 .LVL7
+GAS LISTING /tmp/ccetZeLo.s 			page 10
 
 
-     /tmp/cckKvDNm.s:1722   .debug_str:0000000000000383 .LASF34
-     /tmp/cckKvDNm.s:43     .text:000000000000001c .LFB4
-     /tmp/cckKvDNm.s:81     .text:0000000000000070 .LFE4
-     /tmp/cckKvDNm.s:1599   .debug_loc:0000000000000166 .LLST0
-     /tmp/cckKvDNm.s:60     .text:0000000000000038 .LVL3
-     /tmp/cckKvDNm.s:70     .text:0000000000000060 .LVL4
-     /tmp/cckKvDNm.s:1644   .debug_str:0000000000000038 .LASF35
-     /tmp/cckKvDNm.s:10     .text:0000000000000000 .LFB3
-     /tmp/cckKvDNm.s:37     .text:000000000000001c .LFE3
-     /tmp/cckKvDNm.s:132    .text:00000000000000bc .LVL8
-     /tmp/cckKvDNm.s:177    .text:0000000000000124 .LVL13
-     /tmp/cckKvDNm.s:180    .text:0000000000000128 .LVL14
-     /tmp/cckKvDNm.s:183    .text:000000000000012c .LVL15
-     /tmp/cckKvDNm.s:155    .text:00000000000000f0 .LVL10
-     /tmp/cckKvDNm.s:165    .text:000000000000010c .LVL11
-     /tmp/cckKvDNm.s:90     .text:0000000000000070 .LVL5
-     /tmp/cckKvDNm.s:109    .text:00000000000000a0 .LVL6
-     /tmp/cckKvDNm.s:46     .text:000000000000001c .LVL1
-     /tmp/cckKvDNm.s:58     .text:0000000000000030 .LVL2
-     /tmp/cckKvDNm.s:274    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccetZeLo.s:1722   .debug_str:0000000000000383 .LASF34
+     /tmp/ccetZeLo.s:43     .text:000000000000001c .LFB4
+     /tmp/ccetZeLo.s:81     .text:0000000000000070 .LFE4
+     /tmp/ccetZeLo.s:1599   .debug_loc:0000000000000166 .LLST0
+     /tmp/ccetZeLo.s:60     .text:0000000000000038 .LVL3
+     /tmp/ccetZeLo.s:70     .text:0000000000000060 .LVL4
+     /tmp/ccetZeLo.s:1644   .debug_str:0000000000000038 .LASF35
+     /tmp/ccetZeLo.s:10     .text:0000000000000000 .LFB3
+     /tmp/ccetZeLo.s:37     .text:000000000000001c .LFE3
+     /tmp/ccetZeLo.s:132    .text:00000000000000bc .LVL8
+     /tmp/ccetZeLo.s:177    .text:0000000000000124 .LVL13
+     /tmp/ccetZeLo.s:180    .text:0000000000000128 .LVL14
+     /tmp/ccetZeLo.s:183    .text:000000000000012c .LVL15
+     /tmp/ccetZeLo.s:155    .text:00000000000000f0 .LVL10
+     /tmp/ccetZeLo.s:165    .text:000000000000010c .LVL11
+     /tmp/ccetZeLo.s:90     .text:0000000000000070 .LVL5
+     /tmp/ccetZeLo.s:109    .text:00000000000000a0 .LVL6
+     /tmp/ccetZeLo.s:46     .text:000000000000001c .LVL1
+     /tmp/ccetZeLo.s:58     .text:0000000000000030 .LVL2
+     /tmp/ccetZeLo.s:274    .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
 _ZN15MemoryAllocator8blockifyEm

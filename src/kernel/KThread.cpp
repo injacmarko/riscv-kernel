@@ -51,13 +51,3 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     Scheduler::put(t);
     return 0;
 }
-
-void KThread::lock() {
-    // Maskiranje prekida omogucava atomicnost operacije
-    lockLevel++;
-    asm volatile("csrci sstatus, 2");
-}
-
-void KThread::unlock() {
-    if (--lockLevel) asm volatile("csrsi sstatus, 2");
-}

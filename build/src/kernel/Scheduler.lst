@@ -1,4 +1,4 @@
-GAS LISTING /tmp/ccvIaJ8f.s 			page 1
+GAS LISTING /tmp/ccvq57vl.s 			page 1
 
 
    1              		.file	"Scheduler.cpp"
@@ -15,16 +15,17 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
    2:src/kernel/Scheduler.cpp **** 
    3:src/kernel/Scheduler.cpp **** KThread* Scheduler::readyHead = nullptr;
    4:src/kernel/Scheduler.cpp **** KThread* Scheduler::readyTail = nullptr;
-   5:src/kernel/Scheduler.cpp **** uint64 Scheduler::bootSp = 0;
+   5:src/kernel/Scheduler.cpp **** KThread* Scheduler::idle = nullptr;
    6:src/kernel/Scheduler.cpp **** 
    7:src/kernel/Scheduler.cpp **** void Scheduler::yield() {
    8:src/kernel/Scheduler.cpp ****     put(KThread::running);
    9:src/kernel/Scheduler.cpp ****     KThread::running = get();
-  10:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
-  11:src/kernel/Scheduler.cpp **** }
-  12:src/kernel/Scheduler.cpp **** 
-  13:src/kernel/Scheduler.cpp **** void Scheduler::put(KThread* t) {
-  12              		.loc 1 13 33
+  10:src/kernel/Scheduler.cpp ****     if (!KThread::running) KThread::running = idle;
+  11:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+  12:src/kernel/Scheduler.cpp **** }
+  13:src/kernel/Scheduler.cpp **** 
+  14:src/kernel/Scheduler.cpp **** void Scheduler::put(KThread* t) {
+  12              		.loc 1 14 33
   13              		.cfi_startproc
   14              	.LVL0:
   15 0000 130101FF 		addi	sp,sp,-16
@@ -33,38 +34,38 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
   18              		.cfi_offset 8, -8
   19 0008 13040101 		addi	s0,sp,16
   20              		.cfi_def_cfa 8, 0
-  14:src/kernel/Scheduler.cpp ****     if (t == nullptr) return;
-  21              		.loc 1 14 5
+  15:src/kernel/Scheduler.cpp ****     if (t == nullptr) return;
+  21              		.loc 1 15 5
   22 000c 63020502 		beqz	a0,.L1
-  15:src/kernel/Scheduler.cpp ****     if (readyHead == nullptr) {
-  23              		.loc 1 15 5
-  24              		.loc 1 15 19 is_stmt 0
+  16:src/kernel/Scheduler.cpp ****     if (readyHead == nullptr) {
+  23              		.loc 1 16 5
+  24              		.loc 1 16 19 is_stmt 0
   25 0010 97070000 		ld	a5,.LANCHOR0
   25      83B70700 
-  26              		.loc 1 15 5
+  26              		.loc 1 16 5
   27 0018 63820702 		beqz	a5,.L5
-  16:src/kernel/Scheduler.cpp ****         readyHead = readyTail = t;
-  17:src/kernel/Scheduler.cpp ****     }
-  18:src/kernel/Scheduler.cpp ****     else {
-  19:src/kernel/Scheduler.cpp ****         readyTail->nextReady = t;
-  28              		.loc 1 19 9 is_stmt 1
-  29              		.loc 1 19 20 is_stmt 0
+  17:src/kernel/Scheduler.cpp ****         readyHead = readyTail = t;
+  18:src/kernel/Scheduler.cpp ****     }
+  19:src/kernel/Scheduler.cpp ****     else {
+  20:src/kernel/Scheduler.cpp ****         readyTail->nextReady = t;
+  28              		.loc 1 20 9 is_stmt 1
+  29              		.loc 1 20 20 is_stmt 0
   30 001c 97070000 		lla	a5,.LANCHOR0
   30      93870700 
   31 0024 03B78700 		ld	a4,8(a5)
-  32              		.loc 1 19 30
+  32              		.loc 1 20 30
   33 0028 2330A702 		sd	a0,32(a4)
-  20:src/kernel/Scheduler.cpp ****         readyTail = t;
-  34              		.loc 1 20 9 is_stmt 1
-  35              		.loc 1 20 19 is_stmt 0
+  21:src/kernel/Scheduler.cpp ****         readyTail = t;
+  34              		.loc 1 21 9 is_stmt 1
+  35              		.loc 1 21 19 is_stmt 0
+GAS LISTING /tmp/ccvq57vl.s 			page 2
+
+
   36 002c 23B4A700 		sd	a0,8(a5)
-GAS LISTING /tmp/ccvIaJ8f.s 			page 2
-
-
   37              	.L1:
-  21:src/kernel/Scheduler.cpp ****     }
-  22:src/kernel/Scheduler.cpp **** }
-  38              		.loc 1 22 1
+  22:src/kernel/Scheduler.cpp ****     }
+  23:src/kernel/Scheduler.cpp **** }
+  38              		.loc 1 23 1
   39 0030 03348100 		ld	s0,8(sp)
   40              		.cfi_remember_state
   41              		.cfi_restore 8
@@ -74,15 +75,15 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
   45 0038 67800000 		jr	ra
   46              	.L5:
   47              		.cfi_restore_state
-  16:src/kernel/Scheduler.cpp ****     }
-  48              		.loc 1 16 9 is_stmt 1
-  16:src/kernel/Scheduler.cpp ****     }
-  49              		.loc 1 16 31 is_stmt 0
+  17:src/kernel/Scheduler.cpp ****     }
+  48              		.loc 1 17 9 is_stmt 1
+  17:src/kernel/Scheduler.cpp ****     }
+  49              		.loc 1 17 31 is_stmt 0
   50 003c 97070000 		lla	a5,.LANCHOR0
   50      93870700 
   51 0044 23B4A700 		sd	a0,8(a5)
-  16:src/kernel/Scheduler.cpp ****     }
-  52              		.loc 1 16 19
+  17:src/kernel/Scheduler.cpp ****     }
+  52              		.loc 1 17 19
   53 0048 23B0A700 		sd	a0,0(a5)
   54 004c 6FF05FFE 		j	.L1
   55              		.cfi_endproc
@@ -91,9 +92,9 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
   59              		.globl	_ZN9Scheduler3getEv
   61              	_ZN9Scheduler3getEv:
   62              	.LFB7:
-  23:src/kernel/Scheduler.cpp **** 
-  24:src/kernel/Scheduler.cpp **** KThread *Scheduler::get() {
-  63              		.loc 1 24 27 is_stmt 1
+  24:src/kernel/Scheduler.cpp **** 
+  25:src/kernel/Scheduler.cpp **** KThread *Scheduler::get() {
+  63              		.loc 1 25 27 is_stmt 1
   64              		.cfi_startproc
   65 0050 130101FF 		addi	sp,sp,-16
   66              		.cfi_def_cfa_offset 16
@@ -101,37 +102,37 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
   68              		.cfi_offset 8, -8
   69 0058 13040101 		addi	s0,sp,16
   70              		.cfi_def_cfa 8, 0
-  25:src/kernel/Scheduler.cpp ****     if (readyHead == nullptr) return nullptr;
-  71              		.loc 1 25 5
-  72              		.loc 1 25 19 is_stmt 0
+  26:src/kernel/Scheduler.cpp ****     if (readyHead == nullptr) return nullptr;
+  71              		.loc 1 26 5
+  72              		.loc 1 26 19 is_stmt 0
   73 005c 17050000 		ld	a0,.LANCHOR0
   73      03350500 
-  74              		.loc 1 25 5
+  74              		.loc 1 26 5
   75 0064 630A0500 		beqz	a0,.L6
-  26:src/kernel/Scheduler.cpp **** 
-  27:src/kernel/Scheduler.cpp ****     KThread* ret = readyHead;
-  76              		.loc 1 27 5 is_stmt 1
+  27:src/kernel/Scheduler.cpp **** 
+  28:src/kernel/Scheduler.cpp ****     KThread* ret = readyHead;
+  76              		.loc 1 28 5 is_stmt 1
   77              	.LVL1:
-  28:src/kernel/Scheduler.cpp ****     readyHead = readyHead->nextReady;
-  78              		.loc 1 28 5
-  79              		.loc 1 28 28 is_stmt 0
+  29:src/kernel/Scheduler.cpp ****     readyHead = readyHead->nextReady;
+  78              		.loc 1 29 5
+  79              		.loc 1 29 28 is_stmt 0
   80 0068 83370502 		ld	a5,32(a0)
-  81              		.loc 1 28 15
+  81              		.loc 1 29 15
+GAS LISTING /tmp/ccvq57vl.s 			page 3
+
+
   82 006c 17070000 		sd	a5,.LANCHOR0,a4
-GAS LISTING /tmp/ccvIaJ8f.s 			page 3
-
-
   82      2330F700 
-  29:src/kernel/Scheduler.cpp ****     ret->nextReady = nullptr;
-  83              		.loc 1 29 5 is_stmt 1
-  84              		.loc 1 29 20 is_stmt 0
+  30:src/kernel/Scheduler.cpp ****     ret->nextReady = nullptr;
+  83              		.loc 1 30 5 is_stmt 1
+  84              		.loc 1 30 20 is_stmt 0
   85 0074 23300502 		sd	zero,32(a0)
-  30:src/kernel/Scheduler.cpp ****     return ret;
-  86              		.loc 1 30 5 is_stmt 1
+  31:src/kernel/Scheduler.cpp ****     return ret;
+  86              		.loc 1 31 5 is_stmt 1
   87              	.LVL2:
   88              	.L6:
-  31:src/kernel/Scheduler.cpp **** }
-  89              		.loc 1 31 1 is_stmt 0
+  32:src/kernel/Scheduler.cpp **** }
+  89              		.loc 1 32 1 is_stmt 0
   90 0078 03348100 		ld	s0,8(sp)
   91              		.cfi_restore 8
   92              		.cfi_def_cfa 2, 16
@@ -167,234 +168,263 @@ GAS LISTING /tmp/ccvIaJ8f.s 			page 1
  120 00a4 97000000 		call	_ZN9Scheduler3putEP7KThread
  120      E7800000 
  121              	.LVL3:
-   9:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+   9:src/kernel/Scheduler.cpp ****     if (!KThread::running) KThread::running = idle;
  122              		.loc 1 9 5 is_stmt 1
-   9:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+   9:src/kernel/Scheduler.cpp ****     if (!KThread::running) KThread::running = idle;
  123              		.loc 1 9 27 is_stmt 0
  124 00ac 97000000 		call	_ZN9Scheduler3getEv
  124      E7800000 
  125              	.LVL4:
-   9:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+   9:src/kernel/Scheduler.cpp ****     if (!KThread::running) KThread::running = idle;
  126              		.loc 1 9 22
  127 00b4 23B0A400 		sd	a0,0(s1)
-  10:src/kernel/Scheduler.cpp **** }
-GAS LISTING /tmp/ccvIaJ8f.s 			page 4
+GAS LISTING /tmp/ccvq57vl.s 			page 4
 
 
+  10:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
  128              		.loc 1 10 5 is_stmt 1
-  10:src/kernel/Scheduler.cpp **** }
- 129              		.loc 1 10 23 is_stmt 0
- 130 00b8 97070000 		la	a5,_ZN7KThread8timeLeftE
- 130      83B70700 
- 131 00c0 13072000 		li	a4,2
- 132 00c4 23B0E700 		sd	a4,0(a5)
-  11:src/kernel/Scheduler.cpp **** 
- 133              		.loc 1 11 1
- 134 00c8 83308101 		ld	ra,24(sp)
- 135              		.cfi_restore 1
- 136 00cc 03340101 		ld	s0,16(sp)
- 137              		.cfi_restore 8
- 138              		.cfi_def_cfa 2, 32
- 139 00d0 83348100 		ld	s1,8(sp)
- 140              		.cfi_restore 9
- 141 00d4 13010102 		addi	sp,sp,32
- 142              		.cfi_def_cfa_offset 0
- 143 00d8 67800000 		jr	ra
- 144              		.cfi_endproc
- 145              	.LFE5:
- 147              		.globl	_ZN9Scheduler6bootSpE
- 148              		.globl	_ZN9Scheduler9readyTailE
- 149              		.globl	_ZN9Scheduler9readyHeadE
- 150              		.bss
- 151              		.align	3
- 152              		.set	.LANCHOR0,. + 0
- 155              	_ZN9Scheduler9readyHeadE:
- 156 0000 00000000 		.zero	8
- 156      00000000 
- 159              	_ZN9Scheduler9readyTailE:
- 160 0008 00000000 		.zero	8
- 160      00000000 
- 163              	_ZN9Scheduler6bootSpE:
- 164 0010 00000000 		.zero	8
- 164      00000000 
- 165              		.text
- 166              	.Letext0:
- 167              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
- 168              		.file 3 "src/kernel/../../h/kernel/../syscall_c.h"
- 169              		.file 4 "src/kernel/../../h/kernel/KThread.h"
- 170              		.file 5 "src/kernel/../../h/kernel/Scheduler.h"
-GAS LISTING /tmp/ccvIaJ8f.s 			page 5
+ 129 00b8 63040502 		beqz	a0,.L12
+ 130              	.L10:
+  11:src/kernel/Scheduler.cpp **** }
+ 131              		.loc 1 11 5
+  11:src/kernel/Scheduler.cpp **** }
+ 132              		.loc 1 11 23 is_stmt 0
+ 133 00bc 97070000 		la	a5,_ZN7KThread8timeLeftE
+ 133      83B70700 
+ 134 00c4 13072000 		li	a4,2
+ 135 00c8 23B0E700 		sd	a4,0(a5)
+  12:src/kernel/Scheduler.cpp **** 
+ 136              		.loc 1 12 1
+ 137 00cc 83308101 		ld	ra,24(sp)
+ 138              		.cfi_remember_state
+ 139              		.cfi_restore 1
+ 140 00d0 03340101 		ld	s0,16(sp)
+ 141              		.cfi_restore 8
+ 142              		.cfi_def_cfa 2, 32
+ 143 00d4 83348100 		ld	s1,8(sp)
+ 144              		.cfi_restore 9
+ 145 00d8 13010102 		addi	sp,sp,32
+ 146              		.cfi_def_cfa_offset 0
+ 147 00dc 67800000 		jr	ra
+ 148              	.L12:
+ 149              		.cfi_restore_state
+  10:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+ 150              		.loc 1 10 28 is_stmt 1 discriminator 1
+  10:src/kernel/Scheduler.cpp ****     KThread::timeLeft = DEFAULT_TIME_SLICE;
+ 151              		.loc 1 10 45 is_stmt 0 discriminator 1
+ 152 00e0 17070000 		ld	a4,.LANCHOR0+16
+ 152      03370700 
+ 153 00e8 23B0E400 		sd	a4,0(s1)
+ 154 00ec 6FF01FFD 		j	.L10
+ 155              		.cfi_endproc
+ 156              	.LFE5:
+ 158              		.globl	_ZN9Scheduler4idleE
+ 159              		.globl	_ZN9Scheduler9readyTailE
+ 160              		.globl	_ZN9Scheduler9readyHeadE
+ 161              		.bss
+ 162              		.align	3
+ 163              		.set	.LANCHOR0,. + 0
+ 166              	_ZN9Scheduler9readyHeadE:
+ 167 0000 00000000 		.zero	8
+ 167      00000000 
+ 170              	_ZN9Scheduler9readyTailE:
+ 171 0008 00000000 		.zero	8
+ 171      00000000 
+ 174              	_ZN9Scheduler4idleE:
+ 175 0010 00000000 		.zero	8
+ 175      00000000 
+ 176              		.text
+ 177              	.Letext0:
+ 178              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
+ 179              		.file 3 "src/kernel/../../h/kernel/../syscall_c.h"
+ 180              		.file 4 "src/kernel/../../h/kernel/KThread.h"
+GAS LISTING /tmp/ccvq57vl.s 			page 5
+
+
+ 181              		.file 5 "src/kernel/../../h/kernel/Scheduler.h"
+GAS LISTING /tmp/ccvq57vl.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 Scheduler.cpp
-     /tmp/ccvIaJ8f.s:9      .text:0000000000000000 _ZN9Scheduler3putEP7KThread
-     /tmp/ccvIaJ8f.s:13     .text:0000000000000000 .L0 
-     /tmp/ccvIaJ8f.s:15     .text:0000000000000000 .L0 
-     /tmp/ccvIaJ8f.s:16     .text:0000000000000004 .L0 
-     /tmp/ccvIaJ8f.s:18     .text:0000000000000008 .L0 
-     /tmp/ccvIaJ8f.s:20     .text:000000000000000c .L0 
-     /tmp/ccvIaJ8f.s:22     .text:000000000000000c .L0 
-     /tmp/ccvIaJ8f.s:24     .text:0000000000000010 .L0 
-     /tmp/ccvIaJ8f.s:25     .text:0000000000000010 .L0 
-     /tmp/ccvIaJ8f.s:27     .text:0000000000000018 .L0 
-     /tmp/ccvIaJ8f.s:29     .text:000000000000001c .L0 
-     /tmp/ccvIaJ8f.s:30     .text:000000000000001c .L0 
-     /tmp/ccvIaJ8f.s:33     .text:0000000000000028 .L0 
-     /tmp/ccvIaJ8f.s:35     .text:000000000000002c .L0 
-     /tmp/ccvIaJ8f.s:36     .text:000000000000002c .L0 
-     /tmp/ccvIaJ8f.s:39     .text:0000000000000030 .L0 
-     /tmp/ccvIaJ8f.s:40     .text:0000000000000034 .L0 
-     /tmp/ccvIaJ8f.s:41     .text:0000000000000034 .L0 
-     /tmp/ccvIaJ8f.s:42     .text:0000000000000034 .L0 
-     /tmp/ccvIaJ8f.s:44     .text:0000000000000038 .L0 
-     /tmp/ccvIaJ8f.s:47     .text:000000000000003c .L0 
-     /tmp/ccvIaJ8f.s:49     .text:000000000000003c .L0 
-     /tmp/ccvIaJ8f.s:50     .text:000000000000003c .L0 
-     /tmp/ccvIaJ8f.s:53     .text:0000000000000048 .L0 
-     /tmp/ccvIaJ8f.s:55     .text:0000000000000050 .L0 
-     /tmp/ccvIaJ8f.s:61     .text:0000000000000050 _ZN9Scheduler3getEv
-     /tmp/ccvIaJ8f.s:64     .text:0000000000000050 .L0 
-     /tmp/ccvIaJ8f.s:65     .text:0000000000000050 .L0 
-     /tmp/ccvIaJ8f.s:66     .text:0000000000000054 .L0 
-     /tmp/ccvIaJ8f.s:68     .text:0000000000000058 .L0 
-     /tmp/ccvIaJ8f.s:70     .text:000000000000005c .L0 
-     /tmp/ccvIaJ8f.s:72     .text:000000000000005c .L0 
-     /tmp/ccvIaJ8f.s:73     .text:000000000000005c .L0 
-     /tmp/ccvIaJ8f.s:75     .text:0000000000000064 .L0 
-     /tmp/ccvIaJ8f.s:78     .text:0000000000000068 .L0 
-     /tmp/ccvIaJ8f.s:79     .text:0000000000000068 .L0 
-     /tmp/ccvIaJ8f.s:80     .text:0000000000000068 .L0 
-     /tmp/ccvIaJ8f.s:82     .text:000000000000006c .L0 
-     /tmp/ccvIaJ8f.s:84     .text:0000000000000074 .L0 
-     /tmp/ccvIaJ8f.s:85     .text:0000000000000074 .L0 
-     /tmp/ccvIaJ8f.s:89     .text:0000000000000078 .L0 
-     /tmp/ccvIaJ8f.s:90     .text:0000000000000078 .L0 
-     /tmp/ccvIaJ8f.s:91     .text:000000000000007c .L0 
-     /tmp/ccvIaJ8f.s:92     .text:000000000000007c .L0 
-     /tmp/ccvIaJ8f.s:94     .text:0000000000000080 .L0 
-     /tmp/ccvIaJ8f.s:96     .text:0000000000000084 .L0 
-     /tmp/ccvIaJ8f.s:102    .text:0000000000000084 _ZN9Scheduler5yieldEv
-     /tmp/ccvIaJ8f.s:105    .text:0000000000000084 .L0 
-     /tmp/ccvIaJ8f.s:106    .text:0000000000000084 .L0 
-     /tmp/ccvIaJ8f.s:107    .text:0000000000000088 .L0 
-     /tmp/ccvIaJ8f.s:111    .text:0000000000000094 .L0 
-     /tmp/ccvIaJ8f.s:112    .text:0000000000000094 .L0 
-     /tmp/ccvIaJ8f.s:113    .text:0000000000000094 .L0 
-     /tmp/ccvIaJ8f.s:115    .text:0000000000000098 .L0 
-     /tmp/ccvIaJ8f.s:117    .text:0000000000000098 .L0 
-GAS LISTING /tmp/ccvIaJ8f.s 			page 6
+     /tmp/ccvq57vl.s:9      .text:0000000000000000 _ZN9Scheduler3putEP7KThread
+     /tmp/ccvq57vl.s:13     .text:0000000000000000 .L0 
+     /tmp/ccvq57vl.s:15     .text:0000000000000000 .L0 
+     /tmp/ccvq57vl.s:16     .text:0000000000000004 .L0 
+     /tmp/ccvq57vl.s:18     .text:0000000000000008 .L0 
+     /tmp/ccvq57vl.s:20     .text:000000000000000c .L0 
+     /tmp/ccvq57vl.s:22     .text:000000000000000c .L0 
+     /tmp/ccvq57vl.s:24     .text:0000000000000010 .L0 
+     /tmp/ccvq57vl.s:25     .text:0000000000000010 .L0 
+     /tmp/ccvq57vl.s:27     .text:0000000000000018 .L0 
+     /tmp/ccvq57vl.s:29     .text:000000000000001c .L0 
+     /tmp/ccvq57vl.s:30     .text:000000000000001c .L0 
+     /tmp/ccvq57vl.s:33     .text:0000000000000028 .L0 
+     /tmp/ccvq57vl.s:35     .text:000000000000002c .L0 
+     /tmp/ccvq57vl.s:36     .text:000000000000002c .L0 
+     /tmp/ccvq57vl.s:39     .text:0000000000000030 .L0 
+     /tmp/ccvq57vl.s:40     .text:0000000000000034 .L0 
+     /tmp/ccvq57vl.s:41     .text:0000000000000034 .L0 
+     /tmp/ccvq57vl.s:42     .text:0000000000000034 .L0 
+     /tmp/ccvq57vl.s:44     .text:0000000000000038 .L0 
+     /tmp/ccvq57vl.s:47     .text:000000000000003c .L0 
+     /tmp/ccvq57vl.s:49     .text:000000000000003c .L0 
+     /tmp/ccvq57vl.s:50     .text:000000000000003c .L0 
+     /tmp/ccvq57vl.s:53     .text:0000000000000048 .L0 
+     /tmp/ccvq57vl.s:55     .text:0000000000000050 .L0 
+     /tmp/ccvq57vl.s:61     .text:0000000000000050 _ZN9Scheduler3getEv
+     /tmp/ccvq57vl.s:64     .text:0000000000000050 .L0 
+     /tmp/ccvq57vl.s:65     .text:0000000000000050 .L0 
+     /tmp/ccvq57vl.s:66     .text:0000000000000054 .L0 
+     /tmp/ccvq57vl.s:68     .text:0000000000000058 .L0 
+     /tmp/ccvq57vl.s:70     .text:000000000000005c .L0 
+     /tmp/ccvq57vl.s:72     .text:000000000000005c .L0 
+     /tmp/ccvq57vl.s:73     .text:000000000000005c .L0 
+     /tmp/ccvq57vl.s:75     .text:0000000000000064 .L0 
+     /tmp/ccvq57vl.s:78     .text:0000000000000068 .L0 
+     /tmp/ccvq57vl.s:79     .text:0000000000000068 .L0 
+     /tmp/ccvq57vl.s:80     .text:0000000000000068 .L0 
+     /tmp/ccvq57vl.s:82     .text:000000000000006c .L0 
+     /tmp/ccvq57vl.s:84     .text:0000000000000074 .L0 
+     /tmp/ccvq57vl.s:85     .text:0000000000000074 .L0 
+     /tmp/ccvq57vl.s:89     .text:0000000000000078 .L0 
+     /tmp/ccvq57vl.s:90     .text:0000000000000078 .L0 
+     /tmp/ccvq57vl.s:91     .text:000000000000007c .L0 
+     /tmp/ccvq57vl.s:92     .text:000000000000007c .L0 
+     /tmp/ccvq57vl.s:94     .text:0000000000000080 .L0 
+     /tmp/ccvq57vl.s:96     .text:0000000000000084 .L0 
+     /tmp/ccvq57vl.s:102    .text:0000000000000084 _ZN9Scheduler5yieldEv
+     /tmp/ccvq57vl.s:105    .text:0000000000000084 .L0 
+     /tmp/ccvq57vl.s:106    .text:0000000000000084 .L0 
+     /tmp/ccvq57vl.s:107    .text:0000000000000088 .L0 
+     /tmp/ccvq57vl.s:111    .text:0000000000000094 .L0 
+     /tmp/ccvq57vl.s:112    .text:0000000000000094 .L0 
+     /tmp/ccvq57vl.s:113    .text:0000000000000094 .L0 
+     /tmp/ccvq57vl.s:115    .text:0000000000000098 .L0 
+     /tmp/ccvq57vl.s:117    .text:0000000000000098 .L0 
+GAS LISTING /tmp/ccvq57vl.s 			page 7
 
 
-     /tmp/ccvIaJ8f.s:118    .text:0000000000000098 .L0 
-     /tmp/ccvIaJ8f.s:123    .text:00000000000000ac .L0 
-     /tmp/ccvIaJ8f.s:124    .text:00000000000000ac .L0 
-     /tmp/ccvIaJ8f.s:127    .text:00000000000000b4 .L0 
-     /tmp/ccvIaJ8f.s:129    .text:00000000000000b8 .L0 
-     /tmp/ccvIaJ8f.s:130    .text:00000000000000b8 .L0 
-     /tmp/ccvIaJ8f.s:134    .text:00000000000000c8 .L0 
-     /tmp/ccvIaJ8f.s:135    .text:00000000000000cc .L0 
-     /tmp/ccvIaJ8f.s:137    .text:00000000000000d0 .L0 
-     /tmp/ccvIaJ8f.s:138    .text:00000000000000d0 .L0 
-     /tmp/ccvIaJ8f.s:140    .text:00000000000000d4 .L0 
-     /tmp/ccvIaJ8f.s:142    .text:00000000000000d8 .L0 
-     /tmp/ccvIaJ8f.s:144    .text:00000000000000dc .L0 
-     /tmp/ccvIaJ8f.s:163    .bss:0000000000000010 _ZN9Scheduler6bootSpE
-     /tmp/ccvIaJ8f.s:159    .bss:0000000000000008 _ZN9Scheduler9readyTailE
-     /tmp/ccvIaJ8f.s:155    .bss:0000000000000000 _ZN9Scheduler9readyHeadE
-     /tmp/ccvIaJ8f.s:152    .bss:0000000000000000 .LANCHOR0
-     /tmp/ccvIaJ8f.s:171    .text:00000000000000dc .L0 
-     /tmp/ccvIaJ8f.s:25     .text:0000000000000010 .L0 
-     /tmp/ccvIaJ8f.s:30     .text:000000000000001c .L0 
-     /tmp/ccvIaJ8f.s:50     .text:000000000000003c .L0 
-     /tmp/ccvIaJ8f.s:73     .text:000000000000005c .L0 
-     /tmp/ccvIaJ8f.s:82     .text:000000000000006c .L0 
-     /tmp/ccvIaJ8f.s:118    .text:0000000000000098 .L0 
-     /tmp/ccvIaJ8f.s:130    .text:00000000000000b8 .L0 
-     /tmp/ccvIaJ8f.s:37     .text:0000000000000030 .L1
-     /tmp/ccvIaJ8f.s:46     .text:000000000000003c .L5
-     /tmp/ccvIaJ8f.s:88     .text:0000000000000078 .L6
-     /tmp/ccvIaJ8f.s:670    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccvIaJ8f.s:1325   .debug_str:00000000000001c8 .LASF51
-     /tmp/ccvIaJ8f.s:1291   .debug_str:00000000000000a7 .LASF52
-     /tmp/ccvIaJ8f.s:1285   .debug_str:000000000000005f .LASF53
-     /tmp/ccvIaJ8f.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccvIaJ8f.s:166    .text:00000000000000dc .Letext0
-     /tmp/ccvIaJ8f.s:1269   .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/ccvIaJ8f.s:1339   .debug_str:00000000000002f4 .LASF0
-     /tmp/ccvIaJ8f.s:1313   .debug_str:0000000000000168 .LASF1
-     /tmp/ccvIaJ8f.s:1305   .debug_str:0000000000000138 .LASF2
-     /tmp/ccvIaJ8f.s:1281   .debug_str:0000000000000052 .LASF4
-     /tmp/ccvIaJ8f.s:1311   .debug_str:0000000000000156 .LASF3
-     /tmp/ccvIaJ8f.s:1273   .debug_str:0000000000000013 .LASF5
-     /tmp/ccvIaJ8f.s:1351   .debug_str:000000000000033d .LASF6
-     /tmp/ccvIaJ8f.s:1271   .debug_str:0000000000000000 .LASF7
-     /tmp/ccvIaJ8f.s:1297   .debug_str:00000000000000d6 .LASF8
-     /tmp/ccvIaJ8f.s:1353   .debug_str:0000000000000344 .LASF9
-     /tmp/ccvIaJ8f.s:1279   .debug_str:0000000000000044 .LASF10
-     /tmp/ccvIaJ8f.s:1393   .debug_str:0000000000000458 .LASF11
-     /tmp/ccvIaJ8f.s:1299   .debug_str:00000000000000e9 .LASF12
-     /tmp/ccvIaJ8f.s:1381   .debug_str:000000000000040c .LASF13
-     /tmp/ccvIaJ8f.s:1359   .debug_str:0000000000000373 .LASF14
-     /tmp/ccvIaJ8f.s:1315   .debug_str:000000000000017b .LASF15
-     /tmp/ccvIaJ8f.s:1287   .debug_str:000000000000007b .LASF16
-     /tmp/ccvIaJ8f.s:1355   .debug_str:0000000000000354 .LASF17
-     /tmp/ccvIaJ8f.s:1357   .debug_str:000000000000036a .LASF18
-     /tmp/ccvIaJ8f.s:1371   .debug_str:00000000000003d6 .LASF54
-     /tmp/ccvIaJ8f.s:1389   .debug_str:0000000000000448 .LASF35
-     /tmp/ccvIaJ8f.s:1317   .debug_str:0000000000000187 .LASF19
-GAS LISTING /tmp/ccvIaJ8f.s 			page 7
+     /tmp/ccvq57vl.s:118    .text:0000000000000098 .L0 
+     /tmp/ccvq57vl.s:123    .text:00000000000000ac .L0 
+     /tmp/ccvq57vl.s:124    .text:00000000000000ac .L0 
+     /tmp/ccvq57vl.s:127    .text:00000000000000b4 .L0 
+     /tmp/ccvq57vl.s:129    .text:00000000000000b8 .L0 
+     /tmp/ccvq57vl.s:132    .text:00000000000000bc .L0 
+     /tmp/ccvq57vl.s:133    .text:00000000000000bc .L0 
+     /tmp/ccvq57vl.s:137    .text:00000000000000cc .L0 
+     /tmp/ccvq57vl.s:138    .text:00000000000000d0 .L0 
+     /tmp/ccvq57vl.s:139    .text:00000000000000d0 .L0 
+     /tmp/ccvq57vl.s:141    .text:00000000000000d4 .L0 
+     /tmp/ccvq57vl.s:142    .text:00000000000000d4 .L0 
+     /tmp/ccvq57vl.s:144    .text:00000000000000d8 .L0 
+     /tmp/ccvq57vl.s:146    .text:00000000000000dc .L0 
+     /tmp/ccvq57vl.s:149    .text:00000000000000e0 .L0 
+     /tmp/ccvq57vl.s:151    .text:00000000000000e0 .L0 
+     /tmp/ccvq57vl.s:152    .text:00000000000000e0 .L0 
+     /tmp/ccvq57vl.s:155    .text:00000000000000f0 .L0 
+     /tmp/ccvq57vl.s:174    .bss:0000000000000010 _ZN9Scheduler4idleE
+     /tmp/ccvq57vl.s:170    .bss:0000000000000008 _ZN9Scheduler9readyTailE
+     /tmp/ccvq57vl.s:166    .bss:0000000000000000 _ZN9Scheduler9readyHeadE
+     /tmp/ccvq57vl.s:163    .bss:0000000000000000 .LANCHOR0
+     /tmp/ccvq57vl.s:182    .text:00000000000000f0 .L0 
+     /tmp/ccvq57vl.s:25     .text:0000000000000010 .L0 
+     /tmp/ccvq57vl.s:30     .text:000000000000001c .L0 
+     /tmp/ccvq57vl.s:50     .text:000000000000003c .L0 
+     /tmp/ccvq57vl.s:73     .text:000000000000005c .L0 
+     /tmp/ccvq57vl.s:82     .text:000000000000006c .L0 
+     /tmp/ccvq57vl.s:118    .text:0000000000000098 .L0 
+     /tmp/ccvq57vl.s:133    .text:00000000000000bc .L0 
+     /tmp/ccvq57vl.s:152    .text:00000000000000e0 .L0 
+     /tmp/ccvq57vl.s:37     .text:0000000000000030 .L1
+     /tmp/ccvq57vl.s:46     .text:000000000000003c .L5
+     /tmp/ccvq57vl.s:88     .text:0000000000000078 .L6
+     /tmp/ccvq57vl.s:148    .text:00000000000000e0 .L12
+     /tmp/ccvq57vl.s:130    .text:00000000000000bc .L10
+     /tmp/ccvq57vl.s:681    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccvq57vl.s:1338   .debug_str:00000000000001cb .LASF51
+     /tmp/ccvq57vl.s:1302   .debug_str:0000000000000096 .LASF52
+     /tmp/ccvq57vl.s:1296   .debug_str:000000000000004e .LASF53
+     /tmp/ccvq57vl.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccvq57vl.s:177    .text:00000000000000f0 .Letext0
+     /tmp/ccvq57vl.s:1280   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccvq57vl.s:1352   .debug_str:00000000000002f7 .LASF0
+     /tmp/ccvq57vl.s:1324   .debug_str:0000000000000157 .LASF1
+     /tmp/ccvq57vl.s:1316   .debug_str:0000000000000127 .LASF2
+     /tmp/ccvq57vl.s:1292   .debug_str:0000000000000041 .LASF4
+     /tmp/ccvq57vl.s:1322   .debug_str:0000000000000145 .LASF3
+     /tmp/ccvq57vl.s:1284   .debug_str:0000000000000013 .LASF5
+     /tmp/ccvq57vl.s:1362   .debug_str:0000000000000339 .LASF6
+     /tmp/ccvq57vl.s:1282   .debug_str:0000000000000000 .LASF7
+     /tmp/ccvq57vl.s:1308   .debug_str:00000000000000c5 .LASF8
+     /tmp/ccvq57vl.s:1364   .debug_str:0000000000000340 .LASF9
+     /tmp/ccvq57vl.s:1290   .debug_str:0000000000000033 .LASF10
+     /tmp/ccvq57vl.s:1404   .debug_str:0000000000000454 .LASF11
+     /tmp/ccvq57vl.s:1310   .debug_str:00000000000000d8 .LASF12
+     /tmp/ccvq57vl.s:1392   .debug_str:0000000000000408 .LASF13
+GAS LISTING /tmp/ccvq57vl.s 			page 8
 
 
-     /tmp/ccvIaJ8f.s:1303   .debug_str:0000000000000107 .LASF21
-     /tmp/ccvIaJ8f.s:1337   .debug_str:00000000000002e9 .LASF37
-     /tmp/ccvIaJ8f.s:1331   .debug_str:00000000000002bc .LASF55
-     /tmp/ccvIaJ8f.s:1385   .debug_str:0000000000000435 .LASF20
-     /tmp/ccvIaJ8f.s:1365   .debug_str:00000000000003ad .LASF22
-     /tmp/ccvIaJ8f.s:1391   .debug_str:0000000000000450 .LASF38
-     /tmp/ccvIaJ8f.s:1289   .debug_str:0000000000000091 .LASF40
-     /tmp/ccvIaJ8f.s:1309   .debug_str:0000000000000150 .LASF56
-     /tmp/ccvIaJ8f.s:1319   .debug_str:0000000000000194 .LASF57
-     /tmp/ccvIaJ8f.s:1283   .debug_str:0000000000000059 .LASF23
-     /tmp/ccvIaJ8f.s:1327   .debug_str:000000000000028c .LASF24
-     /tmp/ccvIaJ8f.s:1375   .debug_str:00000000000003e6 .LASF25
-     /tmp/ccvIaJ8f.s:1341   .debug_str:0000000000000301 .LASF26
-     /tmp/ccvIaJ8f.s:1377   .debug_str:00000000000003f3 .LASF27
-     /tmp/ccvIaJ8f.s:1379   .debug_str:00000000000003fc .LASF43
-     /tmp/ccvIaJ8f.s:1369   .debug_str:00000000000003cb .LASF28
-     /tmp/ccvIaJ8f.s:1387   .debug_str:000000000000043b .LASF29
-     /tmp/ccvIaJ8f.s:1307   .debug_str:0000000000000146 .LASF30
-     /tmp/ccvIaJ8f.s:1293   .debug_str:00000000000000c0 .LASF31
-     /tmp/ccvIaJ8f.s:1333   .debug_str:00000000000002d6 .LASF32
-     /tmp/ccvIaJ8f.s:1349   .debug_str:0000000000000333 .LASF33
-     /tmp/ccvIaJ8f.s:1301   .debug_str:00000000000000f8 .LASF34
-     /tmp/ccvIaJ8f.s:1373   .debug_str:00000000000003de .LASF58
-     /tmp/ccvIaJ8f.s:1361   .debug_str:0000000000000383 .LASF59
-     /tmp/ccvIaJ8f.s:1295   .debug_str:00000000000000cc .LASF45
-     /tmp/ccvIaJ8f.s:1347   .debug_str:0000000000000329 .LASF36
-     /tmp/ccvIaJ8f.s:1277   .debug_str:0000000000000030 .LASF60
-     /tmp/ccvIaJ8f.s:1329   .debug_str:00000000000002a0 .LASF61
-     /tmp/ccvIaJ8f.s:1335   .debug_str:00000000000002e3 .LASF39
-     /tmp/ccvIaJ8f.s:1323   .debug_str:00000000000001b2 .LASF41
-     /tmp/ccvIaJ8f.s:1345   .debug_str:0000000000000322 .LASF42
-     /tmp/ccvIaJ8f.s:1363   .debug_str:000000000000039b .LASF44
-     /tmp/ccvIaJ8f.s:1367   .debug_str:00000000000003c1 .LASF46
-     /tmp/ccvIaJ8f.s:1321   .debug_str:00000000000001a8 .LASF47
-     /tmp/ccvIaJ8f.s:1383   .debug_str:000000000000041c .LASF48
-     /tmp/ccvIaJ8f.s:1343   .debug_str:0000000000000309 .LASF49
-     /tmp/ccvIaJ8f.s:1275   .debug_str:000000000000001a .LASF50
-     /tmp/ccvIaJ8f.s:62     .text:0000000000000050 .LFB7
-     /tmp/ccvIaJ8f.s:97     .text:0000000000000084 .LFE7
-     /tmp/ccvIaJ8f.s:1249   .debug_loc:0000000000000000 .LLST0
-     /tmp/ccvIaJ8f.s:10     .text:0000000000000000 .LFB6
-     /tmp/ccvIaJ8f.s:56     .text:0000000000000050 .LFE6
-     /tmp/ccvIaJ8f.s:103    .text:0000000000000084 .LFB5
-     /tmp/ccvIaJ8f.s:145    .text:00000000000000dc .LFE5
-     /tmp/ccvIaJ8f.s:121    .text:00000000000000ac .LVL3
-     /tmp/ccvIaJ8f.s:125    .text:00000000000000b4 .LVL4
-     /tmp/ccvIaJ8f.s:77     .text:0000000000000068 .LVL1
-     /tmp/ccvIaJ8f.s:87     .text:0000000000000078 .LVL2
-     /tmp/ccvIaJ8f.s:172    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccvq57vl.s:1370   .debug_str:000000000000036f .LASF14
+     /tmp/ccvq57vl.s:1326   .debug_str:000000000000016a .LASF15
+     /tmp/ccvq57vl.s:1298   .debug_str:000000000000006a .LASF16
+     /tmp/ccvq57vl.s:1366   .debug_str:0000000000000350 .LASF17
+     /tmp/ccvq57vl.s:1368   .debug_str:0000000000000366 .LASF18
+     /tmp/ccvq57vl.s:1382   .debug_str:00000000000003d2 .LASF54
+     /tmp/ccvq57vl.s:1400   .debug_str:0000000000000444 .LASF35
+     /tmp/ccvq57vl.s:1328   .debug_str:0000000000000176 .LASF19
+     /tmp/ccvq57vl.s:1314   .debug_str:00000000000000f6 .LASF21
+     /tmp/ccvq57vl.s:1350   .debug_str:00000000000002ec .LASF37
+     /tmp/ccvq57vl.s:1344   .debug_str:00000000000002bf .LASF55
+     /tmp/ccvq57vl.s:1396   .debug_str:0000000000000431 .LASF20
+     /tmp/ccvq57vl.s:1376   .debug_str:00000000000003a9 .LASF22
+     /tmp/ccvq57vl.s:1402   .debug_str:000000000000044c .LASF38
+     /tmp/ccvq57vl.s:1300   .debug_str:0000000000000080 .LASF40
+     /tmp/ccvq57vl.s:1320   .debug_str:000000000000013f .LASF56
+     /tmp/ccvq57vl.s:1330   .debug_str:0000000000000183 .LASF57
+     /tmp/ccvq57vl.s:1294   .debug_str:0000000000000048 .LASF23
+     /tmp/ccvq57vl.s:1340   .debug_str:000000000000028f .LASF24
+     /tmp/ccvq57vl.s:1386   .debug_str:00000000000003e2 .LASF25
+     /tmp/ccvq57vl.s:1354   .debug_str:0000000000000304 .LASF26
+     /tmp/ccvq57vl.s:1388   .debug_str:00000000000003ef .LASF27
+     /tmp/ccvq57vl.s:1390   .debug_str:00000000000003f8 .LASF43
+     /tmp/ccvq57vl.s:1380   .debug_str:00000000000003c7 .LASF28
+     /tmp/ccvq57vl.s:1398   .debug_str:0000000000000437 .LASF29
+     /tmp/ccvq57vl.s:1318   .debug_str:0000000000000135 .LASF30
+     /tmp/ccvq57vl.s:1304   .debug_str:00000000000000af .LASF31
+     /tmp/ccvq57vl.s:1346   .debug_str:00000000000002d9 .LASF32
+     /tmp/ccvq57vl.s:1360   .debug_str:000000000000032f .LASF33
+     /tmp/ccvq57vl.s:1312   .debug_str:00000000000000e7 .LASF34
+     /tmp/ccvq57vl.s:1384   .debug_str:00000000000003da .LASF58
+     /tmp/ccvq57vl.s:1372   .debug_str:000000000000037f .LASF59
+     /tmp/ccvq57vl.s:1306   .debug_str:00000000000000bb .LASF45
+     /tmp/ccvq57vl.s:1358   .debug_str:0000000000000325 .LASF36
+     /tmp/ccvq57vl.s:1288   .debug_str:000000000000001f .LASF60
+     /tmp/ccvq57vl.s:1342   .debug_str:00000000000002a3 .LASF61
+     /tmp/ccvq57vl.s:1348   .debug_str:00000000000002e6 .LASF39
+     /tmp/ccvq57vl.s:1334   .debug_str:00000000000001a1 .LASF41
+     /tmp/ccvq57vl.s:1286   .debug_str:000000000000001a .LASF42
+     /tmp/ccvq57vl.s:1374   .debug_str:0000000000000397 .LASF44
+     /tmp/ccvq57vl.s:1378   .debug_str:00000000000003bd .LASF46
+     /tmp/ccvq57vl.s:1332   .debug_str:0000000000000197 .LASF47
+     /tmp/ccvq57vl.s:1394   .debug_str:0000000000000418 .LASF48
+     /tmp/ccvq57vl.s:1356   .debug_str:000000000000030c .LASF49
+     /tmp/ccvq57vl.s:1336   .debug_str:00000000000001b7 .LASF50
+     /tmp/ccvq57vl.s:62     .text:0000000000000050 .LFB7
+     /tmp/ccvq57vl.s:97     .text:0000000000000084 .LFE7
+     /tmp/ccvq57vl.s:1260   .debug_loc:0000000000000000 .LLST0
+     /tmp/ccvq57vl.s:10     .text:0000000000000000 .LFB6
+     /tmp/ccvq57vl.s:56     .text:0000000000000050 .LFE6
+     /tmp/ccvq57vl.s:103    .text:0000000000000084 .LFB5
+     /tmp/ccvq57vl.s:156    .text:00000000000000f0 .LFE5
+     /tmp/ccvq57vl.s:121    .text:00000000000000ac .LVL3
+     /tmp/ccvq57vl.s:125    .text:00000000000000b4 .LVL4
+     /tmp/ccvq57vl.s:77     .text:0000000000000068 .LVL1
+     /tmp/ccvq57vl.s:87     .text:0000000000000078 .LVL2
+     /tmp/ccvq57vl.s:183    .debug_info:0000000000000000 .Ldebug_info0
+GAS LISTING /tmp/ccvq57vl.s 			page 9
+
+
 
 UNDEFINED SYMBOLS
 _ZN7KThread7runningE

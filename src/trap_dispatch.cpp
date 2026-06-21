@@ -19,12 +19,11 @@ struct trap_frame {
 
 extern "C" uint64 get_sp() {
     if (KThread::running) return KThread::running->getSp();
-    else return Scheduler::bootSp;
+    else return Scheduler::idle->getSp();
 }
 
 extern "C" void set_sp(uint64 new_sp) {
     if (KThread::running) KThread::running->setSp(new_sp);
-    else Scheduler::bootSp = new_sp;
 }
 
 extern "C" void trap_dispatch(trap_frame* tf) {

@@ -9,7 +9,7 @@ size_t MemoryAllocator::blockify(size_t size) {
 }
 
 void* MemoryAllocator::allocateStack() {
-    size_t stack_size = blockify(DEFAULT_STACK_SIZE + 16);
+    size_t stack_size = blockify(DEFAULT_STACK_SIZE);
     void* stack_start = memAlloc(stack_size);
     return (void*)((size_t)stack_start + *((uint64*)stack_start-2) - 16);
 }

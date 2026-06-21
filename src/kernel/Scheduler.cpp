@@ -2,11 +2,12 @@
 
 KThread* Scheduler::readyHead = nullptr;
 KThread* Scheduler::readyTail = nullptr;
-uint64 Scheduler::bootSp = 0;
+KThread* Scheduler::idle = nullptr;
 
 void Scheduler::yield() {
     put(KThread::running);
     KThread::running = get();
+    if (!KThread::running) KThread::running = idle;
     KThread::timeLeft = DEFAULT_TIME_SLICE;
 }
 

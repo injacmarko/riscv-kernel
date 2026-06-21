@@ -13,8 +13,17 @@ extern "C" void user_entry(void*) {
     userMain();
 }
 
+extern "C" void idle(void*) {
+    while (1);
+}
+
 extern "C" void main() {
     MemoryAllocator::initMemory();
+
+    thread_t idleThread;
+    void* idleStack = MemoryAllocator::allocateStack();
+    KThread::threadCreate(&idleThread, &idle, nullptr, idleStack);
+    Scheduler::idle = Scheduler::get();
 
     // ucitavanje prekidne rutine u stvec
     asm volatile("la t0, trap_handler");

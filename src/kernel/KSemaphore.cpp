@@ -15,12 +15,14 @@ int KSemaphore::semOpen(sem_t *handle, unsigned init) {
 int KSemaphore::semClose(sem_t handle) {
     if (MemoryAllocator::memFree(handle) != 0) return -1;
     *(uint64*)handle = 0xDEAD;
-    handle = nullptr;
     return 0;
 }
 
 int KSemaphore::wait() {
-    if (val <= 0) block();
+    if (val <= 0) {
+        KThread::running->blockedWaiting = 1;
+        block();
+    }
     else val--;
     return 0;
 }
@@ -32,8 +34,10 @@ int KSemaphore::signal() {
 }
 
 int KSemaphore::waitN(unsigned n) {
-    KThread::running->blockedWaiting = n;
-    if (val < (int)n) block();
+    if (val < (int)n) {
+        KThread::running->blockedWaiting = n;
+        block();
+    }
     else val -= n;
     return 0;
 }
@@ -45,7 +49,6 @@ int KSemaphore::signalN(unsigned n) {
 }
 
 void KSemaphore::block() {
-    KThread::running->blockedWaiting = 1;
     if (blockedHead == nullptr) {
         blockedTail = blockedHead = KThread::running;
     }

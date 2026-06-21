@@ -4,7 +4,7 @@
 
 KThread* KThread::sleepingHead = nullptr;
 KThread* KThread::running = nullptr;
-time_t KThread::timeLeft = 0;
+time_t KThread::timeLeft = 50;
 int KThread::lockLevel = 0;
 
 int KThread::sleep(time_t time) {
@@ -37,7 +37,7 @@ void KThread::tryWake() {
         sleepingHead = sleepingHead->nextSleeping;
         t->nextSleeping = nullptr;
 
-        Scheduler::put(sleepingHead);
+        Scheduler::put(t);
     }
 }
 

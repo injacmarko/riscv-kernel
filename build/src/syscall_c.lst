@@ -1,0 +1,1030 @@
+GAS LISTING /tmp/ccKHHiZI.s 			page 1
+
+
+   1              		.file	"syscall_c.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	syscall
+   9              	syscall:
+  10              	.LFB3:
+  11              		.file 1 "src/syscall_c.cpp"
+   1:src/syscall_c.cpp **** #include "../h/syscall_c.h"
+   2:src/syscall_c.cpp **** #include "../h/kernel/MemoryAllocator.h"
+   3:src/syscall_c.cpp **** 
+   4:src/syscall_c.cpp **** extern "C" uint64 syscall(uint64 a0, uint64 a1 = 0, uint64 a2 = 0, uint64 a3 = 0, uint64 a4 = 0, ui
+  12              		.loc 1 4 143
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   5:src/syscall_c.cpp ****     asm volatile("ecall");
+  21              		.loc 1 5 5
+  22              		.loc 1 5 26 is_stmt 0
+  23              	#APP
+  24              	# 5 "src/syscall_c.cpp" 1
+   6              	    return a0;
+  25              		ecall
+  26              	# 0 "" 2
+  27              		.loc 1 6 5 is_stmt 1
+   7:src/syscall_c.cpp **** }
+  28              		.loc 1 7 1 is_stmt 0
+  29              	#NO_APP
+  30 0010 03348100 		ld	s0,8(sp)
+  31              		.cfi_restore 8
+  32              		.cfi_def_cfa 2, 16
+  33 0014 13010101 		addi	sp,sp,16
+  34              		.cfi_def_cfa_offset 0
+  35 0018 67800000 		jr	ra
+  36              		.cfi_endproc
+  37              	.LFE3:
+  39              		.align	2
+  40              		.globl	mem_alloc
+  42              	mem_alloc:
+  43              	.LFB4:
+   8:src/syscall_c.cpp **** 
+   9:src/syscall_c.cpp **** void* mem_alloc(size_t size) {
+  44              		.loc 1 9 30 is_stmt 1
+  45              		.cfi_startproc
+  46              	.LVL1:
+  47 001c 130101FF 		addi	sp,sp,-16
+  48              		.cfi_def_cfa_offset 16
+  49 0020 23341100 		sd	ra,8(sp)
+  50 0024 23308100 		sd	s0,0(sp)
+  51              		.cfi_offset 1, -8
+GAS LISTING /tmp/ccKHHiZI.s 			page 2
+
+
+  52              		.cfi_offset 8, -16
+  53 0028 13040101 		addi	s0,sp,16
+  54              		.cfi_def_cfa 8, 0
+  10:src/syscall_c.cpp ****     return (void*)syscall(0x1, MemoryAllocator::blockify(size + 16)); // +16 se dodaje zbog header-
+  55              		.loc 1 10 5
+  56              		.loc 1 10 26 is_stmt 0
+  57 002c 13050501 		addi	a0,a0,16
+  58              	.LVL2:
+  59 0030 97000000 		call	_ZN15MemoryAllocator8blockifyEm@plt
+  59      E7800000 
+  60              	.LVL3:
+  61 0038 93050500 		mv	a1,a0
+  62 003c 93080000 		li	a7,0
+  63 0040 13080000 		li	a6,0
+  64 0044 93070000 		li	a5,0
+  65 0048 13070000 		li	a4,0
+  66 004c 93060000 		li	a3,0
+  67 0050 13060000 		li	a2,0
+  68 0054 13051000 		li	a0,1
+  69 0058 97000000 		call	syscall
+  69      E7800000 
+  70              	.LVL4:
+  11:src/syscall_c.cpp **** }
+  71              		.loc 1 11 1
+  72 0060 83308100 		ld	ra,8(sp)
+  73              		.cfi_restore 1
+  74 0064 03340100 		ld	s0,0(sp)
+  75              		.cfi_restore 8
+  76              		.cfi_def_cfa 2, 16
+  77 0068 13010101 		addi	sp,sp,16
+  78              		.cfi_def_cfa_offset 0
+  79 006c 67800000 		jr	ra
+  80              		.cfi_endproc
+  81              	.LFE4:
+  83              		.align	2
+  84              		.globl	mem_free
+  86              	mem_free:
+  87              	.LFB5:
+  12:src/syscall_c.cpp **** 
+  13:src/syscall_c.cpp **** int mem_free(void* start) {
+  88              		.loc 1 13 27 is_stmt 1
+  89              		.cfi_startproc
+  90              	.LVL5:
+  91 0070 130101FF 		addi	sp,sp,-16
+  92              		.cfi_def_cfa_offset 16
+  93 0074 23341100 		sd	ra,8(sp)
+  94 0078 23308100 		sd	s0,0(sp)
+  95              		.cfi_offset 1, -8
+  96              		.cfi_offset 8, -16
+  97 007c 13040101 		addi	s0,sp,16
+  98              		.cfi_def_cfa 8, 0
+  99 0080 93050500 		mv	a1,a0
+  14:src/syscall_c.cpp ****     return (int)syscall(0x2, (uint64)start);
+ 100              		.loc 1 14 5
+ 101              		.loc 1 14 24 is_stmt 0
+ 102 0084 93080000 		li	a7,0
+ 103 0088 13080000 		li	a6,0
+GAS LISTING /tmp/ccKHHiZI.s 			page 3
+
+
+ 104 008c 93070000 		li	a5,0
+ 105 0090 13070000 		li	a4,0
+ 106 0094 93060000 		li	a3,0
+ 107 0098 13060000 		li	a2,0
+ 108 009c 13052000 		li	a0,2
+ 109              	.LVL6:
+ 110 00a0 97000000 		call	syscall
+ 110      E7800000 
+ 111              	.LVL7:
+  15:src/syscall_c.cpp **** }
+ 112              		.loc 1 15 1
+ 113 00a8 1B050500 		sext.w	a0,a0
+ 114 00ac 83308100 		ld	ra,8(sp)
+ 115              		.cfi_restore 1
+ 116 00b0 03340100 		ld	s0,0(sp)
+ 117              		.cfi_restore 8
+ 118              		.cfi_def_cfa 2, 16
+ 119 00b4 13010101 		addi	sp,sp,16
+ 120              		.cfi_def_cfa_offset 0
+ 121 00b8 67800000 		jr	ra
+ 122              		.cfi_endproc
+ 123              	.LFE5:
+ 125              		.align	2
+ 126              		.globl	thread_create
+ 128              	thread_create:
+ 129              	.LFB6:
+  16:src/syscall_c.cpp **** 
+  17:src/syscall_c.cpp **** int thread_create(thread_t *handle, void (*start_routine)(void *), void *arg) {
+ 130              		.loc 1 17 79 is_stmt 1
+ 131              		.cfi_startproc
+ 132              	.LVL8:
+ 133 00bc 130101FD 		addi	sp,sp,-48
+ 134              		.cfi_def_cfa_offset 48
+ 135 00c0 23341102 		sd	ra,40(sp)
+ 136 00c4 23308102 		sd	s0,32(sp)
+ 137 00c8 233C9100 		sd	s1,24(sp)
+ 138 00cc 23382101 		sd	s2,16(sp)
+ 139 00d0 23343101 		sd	s3,8(sp)
+ 140              		.cfi_offset 1, -8
+ 141              		.cfi_offset 8, -16
+ 142              		.cfi_offset 9, -24
+ 143              		.cfi_offset 18, -32
+ 144              		.cfi_offset 19, -40
+ 145 00d4 13040103 		addi	s0,sp,48
+ 146              		.cfi_def_cfa 8, 0
+ 147 00d8 93040500 		mv	s1,a0
+ 148 00dc 13890500 		mv	s2,a1
+ 149 00e0 93090600 		mv	s3,a2
+  18:src/syscall_c.cpp ****     void* stack = MemoryAllocator::allocateStack();
+ 150              		.loc 1 18 5
+ 151              		.loc 1 18 49 is_stmt 0
+ 152 00e4 97000000 		call	_ZN15MemoryAllocator13allocateStackEv@plt
+ 152      E7800000 
+ 153              	.LVL9:
+ 154 00ec 13070500 		mv	a4,a0
+ 155              	.LVL10:
+  19:src/syscall_c.cpp ****     return (int)syscall(0x11, (uint64)handle, (uint64)start_routine, (uint64)arg, (uint64)stack);
+GAS LISTING /tmp/ccKHHiZI.s 			page 4
+
+
+ 156              		.loc 1 19 5 is_stmt 1
+ 157              		.loc 1 19 24 is_stmt 0
+ 158 00f0 93080000 		li	a7,0
+ 159 00f4 13080000 		li	a6,0
+ 160 00f8 93070000 		li	a5,0
+ 161 00fc 93860900 		mv	a3,s3
+ 162 0100 13060900 		mv	a2,s2
+ 163 0104 93850400 		mv	a1,s1
+ 164 0108 13051001 		li	a0,17
+ 165              	.LVL11:
+ 166 010c 97000000 		call	syscall
+ 166      E7800000 
+ 167              	.LVL12:
+  20:src/syscall_c.cpp **** }
+ 168              		.loc 1 20 1
+ 169 0114 1B050500 		sext.w	a0,a0
+ 170 0118 83308102 		ld	ra,40(sp)
+ 171              		.cfi_restore 1
+ 172 011c 03340102 		ld	s0,32(sp)
+ 173              		.cfi_restore 8
+ 174              		.cfi_def_cfa 2, 48
+ 175 0120 83348101 		ld	s1,24(sp)
+ 176              		.cfi_restore 9
+ 177              	.LVL13:
+ 178 0124 03390101 		ld	s2,16(sp)
+ 179              		.cfi_restore 18
+ 180              	.LVL14:
+ 181 0128 83398100 		ld	s3,8(sp)
+ 182              		.cfi_restore 19
+ 183              	.LVL15:
+ 184 012c 13010103 		addi	sp,sp,48
+ 185              		.cfi_def_cfa_offset 0
+ 186 0130 67800000 		jr	ra
+ 187              		.cfi_endproc
+ 188              	.LFE6:
+ 190              		.align	2
+ 191              		.globl	thread_exit
+ 193              	thread_exit:
+ 194              	.LFB7:
+  21:src/syscall_c.cpp **** 
+  22:src/syscall_c.cpp **** int thread_exit() {
+ 195              		.loc 1 22 19 is_stmt 1
+ 196              		.cfi_startproc
+ 197 0134 130101FF 		addi	sp,sp,-16
+ 198              		.cfi_def_cfa_offset 16
+ 199 0138 23341100 		sd	ra,8(sp)
+ 200 013c 23308100 		sd	s0,0(sp)
+ 201              		.cfi_offset 1, -8
+ 202              		.cfi_offset 8, -16
+ 203 0140 13040101 		addi	s0,sp,16
+ 204              		.cfi_def_cfa 8, 0
+  23:src/syscall_c.cpp ****     return (int)syscall(0x12);
+ 205              		.loc 1 23 5
+ 206              		.loc 1 23 24 is_stmt 0
+ 207 0144 93080000 		li	a7,0
+ 208 0148 13080000 		li	a6,0
+ 209 014c 93070000 		li	a5,0
+GAS LISTING /tmp/ccKHHiZI.s 			page 5
+
+
+ 210 0150 13070000 		li	a4,0
+ 211 0154 93060000 		li	a3,0
+ 212 0158 13060000 		li	a2,0
+ 213 015c 93050000 		li	a1,0
+ 214 0160 13052001 		li	a0,18
+ 215 0164 97000000 		call	syscall
+ 215      E7800000 
+ 216              	.LVL16:
+  24:src/syscall_c.cpp **** }
+ 217              		.loc 1 24 1
+ 218 016c 1B050500 		sext.w	a0,a0
+ 219 0170 83308100 		ld	ra,8(sp)
+ 220              		.cfi_restore 1
+ 221 0174 03340100 		ld	s0,0(sp)
+ 222              		.cfi_restore 8
+ 223              		.cfi_def_cfa 2, 16
+ 224 0178 13010101 		addi	sp,sp,16
+ 225              		.cfi_def_cfa_offset 0
+ 226 017c 67800000 		jr	ra
+ 227              		.cfi_endproc
+ 228              	.LFE7:
+ 230              		.align	2
+ 231              		.globl	thread_dispatch
+ 233              	thread_dispatch:
+ 234              	.LFB8:
+  25:src/syscall_c.cpp **** 
+  26:src/syscall_c.cpp **** void thread_dispatch() {
+ 235              		.loc 1 26 24 is_stmt 1
+ 236              		.cfi_startproc
+ 237 0180 130101FF 		addi	sp,sp,-16
+ 238              		.cfi_def_cfa_offset 16
+ 239 0184 23341100 		sd	ra,8(sp)
+ 240 0188 23308100 		sd	s0,0(sp)
+ 241              		.cfi_offset 1, -8
+ 242              		.cfi_offset 8, -16
+ 243 018c 13040101 		addi	s0,sp,16
+ 244              		.cfi_def_cfa 8, 0
+  27:src/syscall_c.cpp ****     syscall(0x13);
+ 245              		.loc 1 27 5
+ 246              		.loc 1 27 12 is_stmt 0
+ 247 0190 93080000 		li	a7,0
+ 248 0194 13080000 		li	a6,0
+ 249 0198 93070000 		li	a5,0
+ 250 019c 13070000 		li	a4,0
+ 251 01a0 93060000 		li	a3,0
+ 252 01a4 13060000 		li	a2,0
+ 253 01a8 93050000 		li	a1,0
+ 254 01ac 13053001 		li	a0,19
+ 255 01b0 97000000 		call	syscall
+ 255      E7800000 
+ 256              	.LVL17:
+  28:src/syscall_c.cpp **** }
+ 257              		.loc 1 28 1
+ 258 01b8 83308100 		ld	ra,8(sp)
+ 259              		.cfi_restore 1
+ 260 01bc 03340100 		ld	s0,0(sp)
+ 261              		.cfi_restore 8
+GAS LISTING /tmp/ccKHHiZI.s 			page 6
+
+
+ 262              		.cfi_def_cfa 2, 16
+ 263 01c0 13010101 		addi	sp,sp,16
+ 264              		.cfi_def_cfa_offset 0
+ 265 01c4 67800000 		jr	ra
+ 266              		.cfi_endproc
+ 267              	.LFE8:
+ 269              		.align	2
+ 270              		.globl	sem_open
+ 272              	sem_open:
+ 273              	.LFB9:
+  29:src/syscall_c.cpp **** 
+  30:src/syscall_c.cpp **** int sem_open(sem_t *handle, unsigned init) {
+ 274              		.loc 1 30 44 is_stmt 1
+ 275              		.cfi_startproc
+ 276              	.LVL18:
+ 277 01c8 130101FF 		addi	sp,sp,-16
+ 278              		.cfi_def_cfa_offset 16
+ 279 01cc 23341100 		sd	ra,8(sp)
+ 280 01d0 23308100 		sd	s0,0(sp)
+ 281              		.cfi_offset 1, -8
+ 282              		.cfi_offset 8, -16
+ 283 01d4 13040101 		addi	s0,sp,16
+ 284              		.cfi_def_cfa 8, 0
+  31:src/syscall_c.cpp ****     return (int)syscall(0x21, (uint64)handle, (uint64)init);
+ 285              		.loc 1 31 5
+ 286              		.loc 1 31 24 is_stmt 0
+ 287 01d8 93080000 		li	a7,0
+ 288 01dc 13080000 		li	a6,0
+ 289 01e0 93070000 		li	a5,0
+ 290 01e4 13070000 		li	a4,0
+ 291 01e8 93060000 		li	a3,0
+ 292 01ec 13960502 		slli	a2,a1,32
+ 293 01f0 13560602 		srli	a2,a2,32
+ 294 01f4 93050500 		mv	a1,a0
+ 295              	.LVL19:
+ 296 01f8 13051002 		li	a0,33
+ 297              	.LVL20:
+ 298 01fc 97000000 		call	syscall
+ 298      E7800000 
+ 299              	.LVL21:
+  32:src/syscall_c.cpp **** }
+ 300              		.loc 1 32 1
+ 301 0204 1B050500 		sext.w	a0,a0
+ 302 0208 83308100 		ld	ra,8(sp)
+ 303              		.cfi_restore 1
+ 304 020c 03340100 		ld	s0,0(sp)
+ 305              		.cfi_restore 8
+ 306              		.cfi_def_cfa 2, 16
+ 307 0210 13010101 		addi	sp,sp,16
+ 308              		.cfi_def_cfa_offset 0
+ 309 0214 67800000 		jr	ra
+ 310              		.cfi_endproc
+ 311              	.LFE9:
+ 313              		.align	2
+ 314              		.globl	sem_close
+ 316              	sem_close:
+ 317              	.LFB10:
+GAS LISTING /tmp/ccKHHiZI.s 			page 7
+
+
+  33:src/syscall_c.cpp **** 
+  34:src/syscall_c.cpp **** int sem_close(sem_t handle) {
+ 318              		.loc 1 34 29 is_stmt 1
+ 319              		.cfi_startproc
+ 320              	.LVL22:
+ 321 0218 130101FF 		addi	sp,sp,-16
+ 322              		.cfi_def_cfa_offset 16
+ 323 021c 23341100 		sd	ra,8(sp)
+ 324 0220 23308100 		sd	s0,0(sp)
+ 325              		.cfi_offset 1, -8
+ 326              		.cfi_offset 8, -16
+ 327 0224 13040101 		addi	s0,sp,16
+ 328              		.cfi_def_cfa 8, 0
+ 329 0228 93050500 		mv	a1,a0
+  35:src/syscall_c.cpp ****     return (int)syscall(0x22, (uint64)handle);
+ 330              		.loc 1 35 5
+ 331              		.loc 1 35 24 is_stmt 0
+ 332 022c 93080000 		li	a7,0
+ 333 0230 13080000 		li	a6,0
+ 334 0234 93070000 		li	a5,0
+ 335 0238 13070000 		li	a4,0
+ 336 023c 93060000 		li	a3,0
+ 337 0240 13060000 		li	a2,0
+ 338 0244 13052002 		li	a0,34
+ 339              	.LVL23:
+ 340 0248 97000000 		call	syscall
+ 340      E7800000 
+ 341              	.LVL24:
+  36:src/syscall_c.cpp **** }
+ 342              		.loc 1 36 1
+ 343 0250 1B050500 		sext.w	a0,a0
+ 344 0254 83308100 		ld	ra,8(sp)
+ 345              		.cfi_restore 1
+ 346 0258 03340100 		ld	s0,0(sp)
+ 347              		.cfi_restore 8
+ 348              		.cfi_def_cfa 2, 16
+ 349 025c 13010101 		addi	sp,sp,16
+ 350              		.cfi_def_cfa_offset 0
+ 351 0260 67800000 		jr	ra
+ 352              		.cfi_endproc
+ 353              	.LFE10:
+ 355              		.align	2
+ 356              		.globl	sem_wait
+ 358              	sem_wait:
+ 359              	.LFB11:
+  37:src/syscall_c.cpp **** 
+  38:src/syscall_c.cpp **** int sem_wait(sem_t id) {
+ 360              		.loc 1 38 24 is_stmt 1
+ 361              		.cfi_startproc
+ 362              	.LVL25:
+ 363 0264 130101FF 		addi	sp,sp,-16
+ 364              		.cfi_def_cfa_offset 16
+ 365 0268 23341100 		sd	ra,8(sp)
+ 366 026c 23308100 		sd	s0,0(sp)
+ 367              		.cfi_offset 1, -8
+ 368              		.cfi_offset 8, -16
+ 369 0270 13040101 		addi	s0,sp,16
+GAS LISTING /tmp/ccKHHiZI.s 			page 8
+
+
+ 370              		.cfi_def_cfa 8, 0
+ 371 0274 93050500 		mv	a1,a0
+  39:src/syscall_c.cpp ****     return (int)syscall(0x23, (uint64)id);
+ 372              		.loc 1 39 5
+ 373              		.loc 1 39 24 is_stmt 0
+ 374 0278 93080000 		li	a7,0
+ 375 027c 13080000 		li	a6,0
+ 376 0280 93070000 		li	a5,0
+ 377 0284 13070000 		li	a4,0
+ 378 0288 93060000 		li	a3,0
+ 379 028c 13060000 		li	a2,0
+ 380 0290 13053002 		li	a0,35
+ 381              	.LVL26:
+ 382 0294 97000000 		call	syscall
+ 382      E7800000 
+ 383              	.LVL27:
+  40:src/syscall_c.cpp **** }
+ 384              		.loc 1 40 1
+ 385 029c 1B050500 		sext.w	a0,a0
+ 386 02a0 83308100 		ld	ra,8(sp)
+ 387              		.cfi_restore 1
+ 388 02a4 03340100 		ld	s0,0(sp)
+ 389              		.cfi_restore 8
+ 390              		.cfi_def_cfa 2, 16
+ 391 02a8 13010101 		addi	sp,sp,16
+ 392              		.cfi_def_cfa_offset 0
+ 393 02ac 67800000 		jr	ra
+ 394              		.cfi_endproc
+ 395              	.LFE11:
+ 397              		.align	2
+ 398              		.globl	sem_signal
+ 400              	sem_signal:
+ 401              	.LFB12:
+  41:src/syscall_c.cpp **** 
+  42:src/syscall_c.cpp **** int sem_signal(sem_t id) {
+ 402              		.loc 1 42 26 is_stmt 1
+ 403              		.cfi_startproc
+ 404              	.LVL28:
+ 405 02b0 130101FF 		addi	sp,sp,-16
+ 406              		.cfi_def_cfa_offset 16
+ 407 02b4 23341100 		sd	ra,8(sp)
+ 408 02b8 23308100 		sd	s0,0(sp)
+ 409              		.cfi_offset 1, -8
+ 410              		.cfi_offset 8, -16
+ 411 02bc 13040101 		addi	s0,sp,16
+ 412              		.cfi_def_cfa 8, 0
+ 413 02c0 93050500 		mv	a1,a0
+  43:src/syscall_c.cpp ****     return (int)syscall(0x24, (uint64)id);
+ 414              		.loc 1 43 5
+ 415              		.loc 1 43 24 is_stmt 0
+ 416 02c4 93080000 		li	a7,0
+ 417 02c8 13080000 		li	a6,0
+ 418 02cc 93070000 		li	a5,0
+ 419 02d0 13070000 		li	a4,0
+ 420 02d4 93060000 		li	a3,0
+ 421 02d8 13060000 		li	a2,0
+ 422 02dc 13054002 		li	a0,36
+GAS LISTING /tmp/ccKHHiZI.s 			page 9
+
+
+ 423              	.LVL29:
+ 424 02e0 97000000 		call	syscall
+ 424      E7800000 
+ 425              	.LVL30:
+  44:src/syscall_c.cpp **** }
+ 426              		.loc 1 44 1
+ 427 02e8 1B050500 		sext.w	a0,a0
+ 428 02ec 83308100 		ld	ra,8(sp)
+ 429              		.cfi_restore 1
+ 430 02f0 03340100 		ld	s0,0(sp)
+ 431              		.cfi_restore 8
+ 432              		.cfi_def_cfa 2, 16
+ 433 02f4 13010101 		addi	sp,sp,16
+ 434              		.cfi_def_cfa_offset 0
+ 435 02f8 67800000 		jr	ra
+ 436              		.cfi_endproc
+ 437              	.LFE12:
+ 439              		.align	2
+ 440              		.globl	sem_wait_n
+ 442              	sem_wait_n:
+ 443              	.LFB13:
+  45:src/syscall_c.cpp **** 
+  46:src/syscall_c.cpp **** int sem_wait_n(sem_t id, unsigned n) {
+ 444              		.loc 1 46 38 is_stmt 1
+ 445              		.cfi_startproc
+ 446              	.LVL31:
+ 447 02fc 130101FF 		addi	sp,sp,-16
+ 448              		.cfi_def_cfa_offset 16
+ 449 0300 23341100 		sd	ra,8(sp)
+ 450 0304 23308100 		sd	s0,0(sp)
+ 451              		.cfi_offset 1, -8
+ 452              		.cfi_offset 8, -16
+ 453 0308 13040101 		addi	s0,sp,16
+ 454              		.cfi_def_cfa 8, 0
+  47:src/syscall_c.cpp ****     return (int)syscall(0x25, (uint64)id, (uint64)n);
+ 455              		.loc 1 47 5
+ 456              		.loc 1 47 24 is_stmt 0
+ 457 030c 93080000 		li	a7,0
+ 458 0310 13080000 		li	a6,0
+ 459 0314 93070000 		li	a5,0
+ 460 0318 13070000 		li	a4,0
+ 461 031c 93060000 		li	a3,0
+ 462 0320 13960502 		slli	a2,a1,32
+ 463 0324 13560602 		srli	a2,a2,32
+ 464 0328 93050500 		mv	a1,a0
+ 465              	.LVL32:
+ 466 032c 13055002 		li	a0,37
+ 467              	.LVL33:
+ 468 0330 97000000 		call	syscall
+ 468      E7800000 
+ 469              	.LVL34:
+  48:src/syscall_c.cpp **** }
+ 470              		.loc 1 48 1
+ 471 0338 1B050500 		sext.w	a0,a0
+ 472 033c 83308100 		ld	ra,8(sp)
+ 473              		.cfi_restore 1
+ 474 0340 03340100 		ld	s0,0(sp)
+GAS LISTING /tmp/ccKHHiZI.s 			page 10
+
+
+ 475              		.cfi_restore 8
+ 476              		.cfi_def_cfa 2, 16
+ 477 0344 13010101 		addi	sp,sp,16
+ 478              		.cfi_def_cfa_offset 0
+ 479 0348 67800000 		jr	ra
+ 480              		.cfi_endproc
+ 481              	.LFE13:
+ 483              		.align	2
+ 484              		.globl	sem_signal_n
+ 486              	sem_signal_n:
+ 487              	.LFB14:
+  49:src/syscall_c.cpp **** 
+  50:src/syscall_c.cpp **** int sem_signal_n(sem_t id, unsigned n) {
+ 488              		.loc 1 50 40 is_stmt 1
+ 489              		.cfi_startproc
+ 490              	.LVL35:
+ 491 034c 130101FF 		addi	sp,sp,-16
+ 492              		.cfi_def_cfa_offset 16
+ 493 0350 23341100 		sd	ra,8(sp)
+ 494 0354 23308100 		sd	s0,0(sp)
+ 495              		.cfi_offset 1, -8
+ 496              		.cfi_offset 8, -16
+ 497 0358 13040101 		addi	s0,sp,16
+ 498              		.cfi_def_cfa 8, 0
+  51:src/syscall_c.cpp ****     return (int)syscall(0x26, (uint64)id, (uint64)n);
+ 499              		.loc 1 51 5
+ 500              		.loc 1 51 24 is_stmt 0
+ 501 035c 93080000 		li	a7,0
+ 502 0360 13080000 		li	a6,0
+ 503 0364 93070000 		li	a5,0
+ 504 0368 13070000 		li	a4,0
+ 505 036c 93060000 		li	a3,0
+ 506 0370 13960502 		slli	a2,a1,32
+ 507 0374 13560602 		srli	a2,a2,32
+ 508 0378 93050500 		mv	a1,a0
+ 509              	.LVL36:
+ 510 037c 13056002 		li	a0,38
+ 511              	.LVL37:
+ 512 0380 97000000 		call	syscall
+ 512      E7800000 
+ 513              	.LVL38:
+  52:src/syscall_c.cpp **** }
+ 514              		.loc 1 52 1
+ 515 0388 1B050500 		sext.w	a0,a0
+ 516 038c 83308100 		ld	ra,8(sp)
+ 517              		.cfi_restore 1
+ 518 0390 03340100 		ld	s0,0(sp)
+ 519              		.cfi_restore 8
+ 520              		.cfi_def_cfa 2, 16
+ 521 0394 13010101 		addi	sp,sp,16
+ 522              		.cfi_def_cfa_offset 0
+ 523 0398 67800000 		jr	ra
+ 524              		.cfi_endproc
+ 525              	.LFE14:
+ 527              		.align	2
+ 528              		.globl	time_sleep
+ 530              	time_sleep:
+GAS LISTING /tmp/ccKHHiZI.s 			page 11
+
+
+ 531              	.LFB15:
+  53:src/syscall_c.cpp **** 
+  54:src/syscall_c.cpp **** int time_sleep(time_t time) {
+ 532              		.loc 1 54 29 is_stmt 1
+ 533              		.cfi_startproc
+ 534              	.LVL39:
+ 535 039c 130101FF 		addi	sp,sp,-16
+ 536              		.cfi_def_cfa_offset 16
+ 537 03a0 23341100 		sd	ra,8(sp)
+ 538 03a4 23308100 		sd	s0,0(sp)
+ 539              		.cfi_offset 1, -8
+ 540              		.cfi_offset 8, -16
+ 541 03a8 13040101 		addi	s0,sp,16
+ 542              		.cfi_def_cfa 8, 0
+ 543 03ac 93050500 		mv	a1,a0
+  55:src/syscall_c.cpp ****     return (int)syscall(0x31, time);
+ 544              		.loc 1 55 5
+ 545              		.loc 1 55 24 is_stmt 0
+ 546 03b0 93080000 		li	a7,0
+ 547 03b4 13080000 		li	a6,0
+ 548 03b8 93070000 		li	a5,0
+ 549 03bc 13070000 		li	a4,0
+ 550 03c0 93060000 		li	a3,0
+ 551 03c4 13060000 		li	a2,0
+ 552 03c8 13051003 		li	a0,49
+ 553              	.LVL40:
+ 554 03cc 97000000 		call	syscall
+ 554      E7800000 
+ 555              	.LVL41:
+  56:src/syscall_c.cpp **** }
+ 556              		.loc 1 56 1
+ 557 03d4 1B050500 		sext.w	a0,a0
+ 558 03d8 83308100 		ld	ra,8(sp)
+ 559              		.cfi_restore 1
+ 560 03dc 03340100 		ld	s0,0(sp)
+ 561              		.cfi_restore 8
+ 562              		.cfi_def_cfa 2, 16
+ 563 03e0 13010101 		addi	sp,sp,16
+ 564              		.cfi_def_cfa_offset 0
+ 565 03e4 67800000 		jr	ra
+ 566              		.cfi_endproc
+ 567              	.LFE15:
+ 569              	.Letext0:
+ 570              		.file 2 "src/../h/../lib/hw.h"
+ 571              		.file 3 "src/../h/syscall_c.h"
+ 572              		.file 4 "src/../h/kernel/MemoryAllocator.h"
+GAS LISTING /tmp/ccKHHiZI.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 syscall_c.cpp
+     /tmp/ccKHHiZI.s:9      .text:0000000000000000 syscall
+     /tmp/ccKHHiZI.s:13     .text:0000000000000000 .L0 
+     /tmp/ccKHHiZI.s:15     .text:0000000000000000 .L0 
+     /tmp/ccKHHiZI.s:16     .text:0000000000000004 .L0 
+     /tmp/ccKHHiZI.s:18     .text:0000000000000008 .L0 
+     /tmp/ccKHHiZI.s:20     .text:000000000000000c .L0 
+     /tmp/ccKHHiZI.s:22     .text:000000000000000c .L0 
+   src/syscall_c.cpp:5      .text:000000000000000c .L0 
+     /tmp/ccKHHiZI.s:28     .text:0000000000000010 .L0 
+     /tmp/ccKHHiZI.s:30     .text:0000000000000010 .L0 
+     /tmp/ccKHHiZI.s:31     .text:0000000000000014 .L0 
+     /tmp/ccKHHiZI.s:32     .text:0000000000000014 .L0 
+     /tmp/ccKHHiZI.s:34     .text:0000000000000018 .L0 
+     /tmp/ccKHHiZI.s:36     .text:000000000000001c .L0 
+     /tmp/ccKHHiZI.s:42     .text:000000000000001c mem_alloc
+     /tmp/ccKHHiZI.s:45     .text:000000000000001c .L0 
+     /tmp/ccKHHiZI.s:47     .text:000000000000001c .L0 
+     /tmp/ccKHHiZI.s:48     .text:0000000000000020 .L0 
+     /tmp/ccKHHiZI.s:51     .text:0000000000000028 .L0 
+     /tmp/ccKHHiZI.s:52     .text:0000000000000028 .L0 
+     /tmp/ccKHHiZI.s:54     .text:000000000000002c .L0 
+     /tmp/ccKHHiZI.s:56     .text:000000000000002c .L0 
+     /tmp/ccKHHiZI.s:57     .text:000000000000002c .L0 
+     /tmp/ccKHHiZI.s:72     .text:0000000000000060 .L0 
+     /tmp/ccKHHiZI.s:73     .text:0000000000000064 .L0 
+     /tmp/ccKHHiZI.s:75     .text:0000000000000068 .L0 
+     /tmp/ccKHHiZI.s:76     .text:0000000000000068 .L0 
+     /tmp/ccKHHiZI.s:78     .text:000000000000006c .L0 
+     /tmp/ccKHHiZI.s:80     .text:0000000000000070 .L0 
+     /tmp/ccKHHiZI.s:86     .text:0000000000000070 mem_free
+     /tmp/ccKHHiZI.s:89     .text:0000000000000070 .L0 
+     /tmp/ccKHHiZI.s:91     .text:0000000000000070 .L0 
+     /tmp/ccKHHiZI.s:92     .text:0000000000000074 .L0 
+     /tmp/ccKHHiZI.s:95     .text:000000000000007c .L0 
+     /tmp/ccKHHiZI.s:96     .text:000000000000007c .L0 
+     /tmp/ccKHHiZI.s:98     .text:0000000000000080 .L0 
+     /tmp/ccKHHiZI.s:101    .text:0000000000000084 .L0 
+     /tmp/ccKHHiZI.s:102    .text:0000000000000084 .L0 
+     /tmp/ccKHHiZI.s:113    .text:00000000000000a8 .L0 
+     /tmp/ccKHHiZI.s:115    .text:00000000000000b0 .L0 
+     /tmp/ccKHHiZI.s:117    .text:00000000000000b4 .L0 
+     /tmp/ccKHHiZI.s:118    .text:00000000000000b4 .L0 
+     /tmp/ccKHHiZI.s:120    .text:00000000000000b8 .L0 
+     /tmp/ccKHHiZI.s:122    .text:00000000000000bc .L0 
+     /tmp/ccKHHiZI.s:128    .text:00000000000000bc thread_create
+     /tmp/ccKHHiZI.s:131    .text:00000000000000bc .L0 
+     /tmp/ccKHHiZI.s:133    .text:00000000000000bc .L0 
+     /tmp/ccKHHiZI.s:134    .text:00000000000000c0 .L0 
+     /tmp/ccKHHiZI.s:140    .text:00000000000000d4 .L0 
+     /tmp/ccKHHiZI.s:141    .text:00000000000000d4 .L0 
+     /tmp/ccKHHiZI.s:142    .text:00000000000000d4 .L0 
+     /tmp/ccKHHiZI.s:143    .text:00000000000000d4 .L0 
+     /tmp/ccKHHiZI.s:144    .text:00000000000000d4 .L0 
+     /tmp/ccKHHiZI.s:146    .text:00000000000000d8 .L0 
+     /tmp/ccKHHiZI.s:151    .text:00000000000000e4 .L0 
+GAS LISTING /tmp/ccKHHiZI.s 			page 13
+
+
+     /tmp/ccKHHiZI.s:152    .text:00000000000000e4 .L0 
+     /tmp/ccKHHiZI.s:157    .text:00000000000000f0 .L0 
+     /tmp/ccKHHiZI.s:158    .text:00000000000000f0 .L0 
+     /tmp/ccKHHiZI.s:169    .text:0000000000000114 .L0 
+     /tmp/ccKHHiZI.s:171    .text:000000000000011c .L0 
+     /tmp/ccKHHiZI.s:173    .text:0000000000000120 .L0 
+     /tmp/ccKHHiZI.s:174    .text:0000000000000120 .L0 
+     /tmp/ccKHHiZI.s:176    .text:0000000000000124 .L0 
+     /tmp/ccKHHiZI.s:179    .text:0000000000000128 .L0 
+     /tmp/ccKHHiZI.s:182    .text:000000000000012c .L0 
+     /tmp/ccKHHiZI.s:185    .text:0000000000000130 .L0 
+     /tmp/ccKHHiZI.s:187    .text:0000000000000134 .L0 
+     /tmp/ccKHHiZI.s:193    .text:0000000000000134 thread_exit
+     /tmp/ccKHHiZI.s:196    .text:0000000000000134 .L0 
+     /tmp/ccKHHiZI.s:197    .text:0000000000000134 .L0 
+     /tmp/ccKHHiZI.s:198    .text:0000000000000138 .L0 
+     /tmp/ccKHHiZI.s:201    .text:0000000000000140 .L0 
+     /tmp/ccKHHiZI.s:202    .text:0000000000000140 .L0 
+     /tmp/ccKHHiZI.s:204    .text:0000000000000144 .L0 
+     /tmp/ccKHHiZI.s:206    .text:0000000000000144 .L0 
+     /tmp/ccKHHiZI.s:207    .text:0000000000000144 .L0 
+     /tmp/ccKHHiZI.s:218    .text:000000000000016c .L0 
+     /tmp/ccKHHiZI.s:220    .text:0000000000000174 .L0 
+     /tmp/ccKHHiZI.s:222    .text:0000000000000178 .L0 
+     /tmp/ccKHHiZI.s:223    .text:0000000000000178 .L0 
+     /tmp/ccKHHiZI.s:225    .text:000000000000017c .L0 
+     /tmp/ccKHHiZI.s:227    .text:0000000000000180 .L0 
+     /tmp/ccKHHiZI.s:233    .text:0000000000000180 thread_dispatch
+     /tmp/ccKHHiZI.s:236    .text:0000000000000180 .L0 
+     /tmp/ccKHHiZI.s:237    .text:0000000000000180 .L0 
+     /tmp/ccKHHiZI.s:238    .text:0000000000000184 .L0 
+     /tmp/ccKHHiZI.s:241    .text:000000000000018c .L0 
+     /tmp/ccKHHiZI.s:242    .text:000000000000018c .L0 
+     /tmp/ccKHHiZI.s:244    .text:0000000000000190 .L0 
+     /tmp/ccKHHiZI.s:246    .text:0000000000000190 .L0 
+     /tmp/ccKHHiZI.s:247    .text:0000000000000190 .L0 
+     /tmp/ccKHHiZI.s:258    .text:00000000000001b8 .L0 
+     /tmp/ccKHHiZI.s:259    .text:00000000000001bc .L0 
+     /tmp/ccKHHiZI.s:261    .text:00000000000001c0 .L0 
+     /tmp/ccKHHiZI.s:262    .text:00000000000001c0 .L0 
+     /tmp/ccKHHiZI.s:264    .text:00000000000001c4 .L0 
+     /tmp/ccKHHiZI.s:266    .text:00000000000001c8 .L0 
+     /tmp/ccKHHiZI.s:272    .text:00000000000001c8 sem_open
+     /tmp/ccKHHiZI.s:275    .text:00000000000001c8 .L0 
+     /tmp/ccKHHiZI.s:277    .text:00000000000001c8 .L0 
+     /tmp/ccKHHiZI.s:278    .text:00000000000001cc .L0 
+     /tmp/ccKHHiZI.s:281    .text:00000000000001d4 .L0 
+     /tmp/ccKHHiZI.s:282    .text:00000000000001d4 .L0 
+     /tmp/ccKHHiZI.s:284    .text:00000000000001d8 .L0 
+     /tmp/ccKHHiZI.s:286    .text:00000000000001d8 .L0 
+     /tmp/ccKHHiZI.s:287    .text:00000000000001d8 .L0 
+     /tmp/ccKHHiZI.s:301    .text:0000000000000204 .L0 
+     /tmp/ccKHHiZI.s:303    .text:000000000000020c .L0 
+     /tmp/ccKHHiZI.s:305    .text:0000000000000210 .L0 
+     /tmp/ccKHHiZI.s:306    .text:0000000000000210 .L0 
+     /tmp/ccKHHiZI.s:308    .text:0000000000000214 .L0 
+     /tmp/ccKHHiZI.s:310    .text:0000000000000218 .L0 
+GAS LISTING /tmp/ccKHHiZI.s 			page 14
+
+
+     /tmp/ccKHHiZI.s:316    .text:0000000000000218 sem_close
+     /tmp/ccKHHiZI.s:319    .text:0000000000000218 .L0 
+     /tmp/ccKHHiZI.s:321    .text:0000000000000218 .L0 
+     /tmp/ccKHHiZI.s:322    .text:000000000000021c .L0 
+     /tmp/ccKHHiZI.s:325    .text:0000000000000224 .L0 
+     /tmp/ccKHHiZI.s:326    .text:0000000000000224 .L0 
+     /tmp/ccKHHiZI.s:328    .text:0000000000000228 .L0 
+     /tmp/ccKHHiZI.s:331    .text:000000000000022c .L0 
+     /tmp/ccKHHiZI.s:332    .text:000000000000022c .L0 
+     /tmp/ccKHHiZI.s:343    .text:0000000000000250 .L0 
+     /tmp/ccKHHiZI.s:345    .text:0000000000000258 .L0 
+     /tmp/ccKHHiZI.s:347    .text:000000000000025c .L0 
+     /tmp/ccKHHiZI.s:348    .text:000000000000025c .L0 
+     /tmp/ccKHHiZI.s:350    .text:0000000000000260 .L0 
+     /tmp/ccKHHiZI.s:352    .text:0000000000000264 .L0 
+     /tmp/ccKHHiZI.s:358    .text:0000000000000264 sem_wait
+     /tmp/ccKHHiZI.s:361    .text:0000000000000264 .L0 
+     /tmp/ccKHHiZI.s:363    .text:0000000000000264 .L0 
+     /tmp/ccKHHiZI.s:364    .text:0000000000000268 .L0 
+     /tmp/ccKHHiZI.s:367    .text:0000000000000270 .L0 
+     /tmp/ccKHHiZI.s:368    .text:0000000000000270 .L0 
+     /tmp/ccKHHiZI.s:370    .text:0000000000000274 .L0 
+     /tmp/ccKHHiZI.s:373    .text:0000000000000278 .L0 
+     /tmp/ccKHHiZI.s:374    .text:0000000000000278 .L0 
+     /tmp/ccKHHiZI.s:385    .text:000000000000029c .L0 
+     /tmp/ccKHHiZI.s:387    .text:00000000000002a4 .L0 
+     /tmp/ccKHHiZI.s:389    .text:00000000000002a8 .L0 
+     /tmp/ccKHHiZI.s:390    .text:00000000000002a8 .L0 
+     /tmp/ccKHHiZI.s:392    .text:00000000000002ac .L0 
+     /tmp/ccKHHiZI.s:394    .text:00000000000002b0 .L0 
+     /tmp/ccKHHiZI.s:400    .text:00000000000002b0 sem_signal
+     /tmp/ccKHHiZI.s:403    .text:00000000000002b0 .L0 
+     /tmp/ccKHHiZI.s:405    .text:00000000000002b0 .L0 
+     /tmp/ccKHHiZI.s:406    .text:00000000000002b4 .L0 
+     /tmp/ccKHHiZI.s:409    .text:00000000000002bc .L0 
+     /tmp/ccKHHiZI.s:410    .text:00000000000002bc .L0 
+     /tmp/ccKHHiZI.s:412    .text:00000000000002c0 .L0 
+     /tmp/ccKHHiZI.s:415    .text:00000000000002c4 .L0 
+     /tmp/ccKHHiZI.s:416    .text:00000000000002c4 .L0 
+     /tmp/ccKHHiZI.s:427    .text:00000000000002e8 .L0 
+     /tmp/ccKHHiZI.s:429    .text:00000000000002f0 .L0 
+     /tmp/ccKHHiZI.s:431    .text:00000000000002f4 .L0 
+     /tmp/ccKHHiZI.s:432    .text:00000000000002f4 .L0 
+     /tmp/ccKHHiZI.s:434    .text:00000000000002f8 .L0 
+     /tmp/ccKHHiZI.s:436    .text:00000000000002fc .L0 
+     /tmp/ccKHHiZI.s:442    .text:00000000000002fc sem_wait_n
+     /tmp/ccKHHiZI.s:445    .text:00000000000002fc .L0 
+     /tmp/ccKHHiZI.s:447    .text:00000000000002fc .L0 
+     /tmp/ccKHHiZI.s:448    .text:0000000000000300 .L0 
+     /tmp/ccKHHiZI.s:451    .text:0000000000000308 .L0 
+     /tmp/ccKHHiZI.s:452    .text:0000000000000308 .L0 
+     /tmp/ccKHHiZI.s:454    .text:000000000000030c .L0 
+     /tmp/ccKHHiZI.s:456    .text:000000000000030c .L0 
+     /tmp/ccKHHiZI.s:457    .text:000000000000030c .L0 
+     /tmp/ccKHHiZI.s:471    .text:0000000000000338 .L0 
+     /tmp/ccKHHiZI.s:473    .text:0000000000000340 .L0 
+     /tmp/ccKHHiZI.s:475    .text:0000000000000344 .L0 
+GAS LISTING /tmp/ccKHHiZI.s 			page 15
+
+
+     /tmp/ccKHHiZI.s:476    .text:0000000000000344 .L0 
+     /tmp/ccKHHiZI.s:478    .text:0000000000000348 .L0 
+     /tmp/ccKHHiZI.s:480    .text:000000000000034c .L0 
+     /tmp/ccKHHiZI.s:486    .text:000000000000034c sem_signal_n
+     /tmp/ccKHHiZI.s:489    .text:000000000000034c .L0 
+     /tmp/ccKHHiZI.s:491    .text:000000000000034c .L0 
+     /tmp/ccKHHiZI.s:492    .text:0000000000000350 .L0 
+     /tmp/ccKHHiZI.s:495    .text:0000000000000358 .L0 
+     /tmp/ccKHHiZI.s:496    .text:0000000000000358 .L0 
+     /tmp/ccKHHiZI.s:498    .text:000000000000035c .L0 
+     /tmp/ccKHHiZI.s:500    .text:000000000000035c .L0 
+     /tmp/ccKHHiZI.s:501    .text:000000000000035c .L0 
+     /tmp/ccKHHiZI.s:515    .text:0000000000000388 .L0 
+     /tmp/ccKHHiZI.s:517    .text:0000000000000390 .L0 
+     /tmp/ccKHHiZI.s:519    .text:0000000000000394 .L0 
+     /tmp/ccKHHiZI.s:520    .text:0000000000000394 .L0 
+     /tmp/ccKHHiZI.s:522    .text:0000000000000398 .L0 
+     /tmp/ccKHHiZI.s:524    .text:000000000000039c .L0 
+     /tmp/ccKHHiZI.s:530    .text:000000000000039c time_sleep
+     /tmp/ccKHHiZI.s:533    .text:000000000000039c .L0 
+     /tmp/ccKHHiZI.s:535    .text:000000000000039c .L0 
+     /tmp/ccKHHiZI.s:536    .text:00000000000003a0 .L0 
+     /tmp/ccKHHiZI.s:539    .text:00000000000003a8 .L0 
+     /tmp/ccKHHiZI.s:540    .text:00000000000003a8 .L0 
+     /tmp/ccKHHiZI.s:542    .text:00000000000003ac .L0 
+     /tmp/ccKHHiZI.s:545    .text:00000000000003b0 .L0 
+     /tmp/ccKHHiZI.s:546    .text:00000000000003b0 .L0 
+     /tmp/ccKHHiZI.s:557    .text:00000000000003d4 .L0 
+     /tmp/ccKHHiZI.s:559    .text:00000000000003dc .L0 
+     /tmp/ccKHHiZI.s:561    .text:00000000000003e0 .L0 
+     /tmp/ccKHHiZI.s:562    .text:00000000000003e0 .L0 
+     /tmp/ccKHHiZI.s:564    .text:00000000000003e4 .L0 
+     /tmp/ccKHHiZI.s:566    .text:00000000000003e8 .L0 
+     /tmp/ccKHHiZI.s:573    .text:00000000000003e8 .L0 
+     /tmp/ccKHHiZI.s:1744   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccKHHiZI.s:2650   .debug_str:00000000000001a9 .LASF49
+     /tmp/ccKHHiZI.s:2712   .debug_str:0000000000000415 .LASF50
+     /tmp/ccKHHiZI.s:2614   .debug_str:0000000000000077 .LASF51
+     /tmp/ccKHHiZI.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccKHHiZI.s:569    .text:00000000000003e8 .Letext0
+     /tmp/ccKHHiZI.s:2588   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccKHHiZI.s:2658   .debug_str:0000000000000294 .LASF0
+     /tmp/ccKHHiZI.s:2638   .debug_str:000000000000015c .LASF1
+     /tmp/ccKHHiZI.s:2628   .debug_str:000000000000010a .LASF2
+     /tmp/ccKHHiZI.s:2606   .debug_str:0000000000000054 .LASF4
+     /tmp/ccKHHiZI.s:2636   .debug_str:000000000000014a .LASF3
+     /tmp/ccKHHiZI.s:2594   .debug_str:0000000000000023 .LASF5
+     /tmp/ccKHHiZI.s:2668   .debug_str:00000000000002f5 .LASF6
+     /tmp/ccKHHiZI.s:2590   .debug_str:0000000000000000 .LASF7
+     /tmp/ccKHHiZI.s:2620   .debug_str:00000000000000b7 .LASF8
+     /tmp/ccKHHiZI.s:2670   .debug_str:00000000000002fc .LASF9
+     /tmp/ccKHHiZI.s:2604   .debug_str:0000000000000046 .LASF10
+     /tmp/ccKHHiZI.s:2714   .debug_str:0000000000000427 .LASF11
+     /tmp/ccKHHiZI.s:2622   .debug_str:00000000000000ca .LASF12
+     /tmp/ccKHHiZI.s:2704   .debug_str:00000000000003ec .LASF13
+     /tmp/ccKHHiZI.s:2680   .debug_str:0000000000000339 .LASF14
+     /tmp/ccKHHiZI.s:2642   .debug_str:000000000000017d .LASF15
+GAS LISTING /tmp/ccKHHiZI.s 			page 16
+
+
+     /tmp/ccKHHiZI.s:2616   .debug_str:0000000000000093 .LASF16
+     /tmp/ccKHHiZI.s:2674   .debug_str:0000000000000311 .LASF17
+     /tmp/ccKHHiZI.s:2676   .debug_str:0000000000000327 .LASF18
+     /tmp/ccKHHiZI.s:2694   .debug_str:00000000000003c1 .LASF20
+     /tmp/ccKHHiZI.s:2602   .debug_str:0000000000000040 .LASF19
+     /tmp/ccKHHiZI.s:2652   .debug_str:000000000000026d .LASF21
+     /tmp/ccKHHiZI.s:2592   .debug_str:0000000000000013 .LASF52
+     /tmp/ccKHHiZI.s:2630   .debug_str:0000000000000118 .LASF53
+     /tmp/ccKHHiZI.s:2710   .debug_str:0000000000000410 .LASF22
+     /tmp/ccKHHiZI.s:2596   .debug_str:000000000000002a .LASF23
+     /tmp/ccKHHiZI.s:2662   .debug_str:00000000000002a7 .LASF54
+     /tmp/ccKHHiZI.s:2666   .debug_str:00000000000002d2 .LASF55
+     /tmp/ccKHHiZI.s:2700   .debug_str:00000000000003d9 .LASF24
+     /tmp/ccKHHiZI.s:2632   .debug_str:0000000000000120 .LASF26
+     /tmp/ccKHHiZI.s:2708   .debug_str:0000000000000408 .LASF25
+     /tmp/ccKHHiZI.s:2664   .debug_str:00000000000002b2 .LASF27
+     /tmp/ccKHHiZI.s:2656   .debug_str:000000000000028b .LASF28
+     /tmp/ccKHHiZI.s:2690   .debug_str:0000000000000398 .LASF29
+     /tmp/ccKHHiZI.s:2618   .debug_str:00000000000000a9 .LASF56
+     /tmp/ccKHHiZI.s:2624   .debug_str:00000000000000d9 .LASF57
+     /tmp/ccKHHiZI.s:2654   .debug_str:0000000000000272 .LASF58
+     /tmp/ccKHHiZI.s:2692   .debug_str:00000000000003b8 .LASF59
+     /tmp/ccKHHiZI.s:2682   .debug_str:0000000000000349 .LASF60
+     /tmp/ccKHHiZI.s:2696   .debug_str:00000000000003c9 .LASF61
+     /tmp/ccKHHiZI.s:2598   .debug_str:000000000000002f .LASF62
+     /tmp/ccKHHiZI.s:2688   .debug_str:000000000000038d .LASF30
+     /tmp/ccKHHiZI.s:531    .text:000000000000039c .LFB15
+     /tmp/ccKHHiZI.s:567    .text:00000000000003e8 .LFE15
+     /tmp/ccKHHiZI.s:2672   .debug_str:000000000000030c .LASF32
+     /tmp/ccKHHiZI.s:2304   .debug_loc:0000000000000000 .LLST15
+     /tmp/ccKHHiZI.s:555    .text:00000000000003d4 .LVL41
+     /tmp/ccKHHiZI.s:2610   .debug_str:0000000000000061 .LASF31
+     /tmp/ccKHHiZI.s:487    .text:000000000000034c .LFB14
+     /tmp/ccKHHiZI.s:525    .text:000000000000039c .LFE14
+     /tmp/ccKHHiZI.s:2322   .debug_loc:000000000000004c .LLST13
+     /tmp/ccKHHiZI.s:2340   .debug_loc:0000000000000098 .LLST14
+     /tmp/ccKHHiZI.s:513    .text:0000000000000388 .LVL38
+     /tmp/ccKHHiZI.s:2626   .debug_str:00000000000000ff .LASF33
+     /tmp/ccKHHiZI.s:443    .text:00000000000002fc .LFB13
+     /tmp/ccKHHiZI.s:481    .text:000000000000034c .LFE13
+     /tmp/ccKHHiZI.s:2354   .debug_loc:00000000000000d1 .LLST11
+     /tmp/ccKHHiZI.s:2372   .debug_loc:000000000000011d .LLST12
+     /tmp/ccKHHiZI.s:469    .text:0000000000000338 .LVL34
+     /tmp/ccKHHiZI.s:2646   .debug_str:0000000000000190 .LASF34
+     /tmp/ccKHHiZI.s:401    .text:00000000000002b0 .LFB12
+     /tmp/ccKHHiZI.s:437    .text:00000000000002fc .LFE12
+     /tmp/ccKHHiZI.s:2386   .debug_loc:0000000000000156 .LLST10
+     /tmp/ccKHHiZI.s:425    .text:00000000000002e8 .LVL30
+     /tmp/ccKHHiZI.s:2612   .debug_str:000000000000006e .LASF35
+     /tmp/ccKHHiZI.s:359    .text:0000000000000264 .LFB11
+     /tmp/ccKHHiZI.s:395    .text:00000000000002b0 .LFE11
+     /tmp/ccKHHiZI.s:2404   .debug_loc:00000000000001a2 .LLST9
+     /tmp/ccKHHiZI.s:383    .text:000000000000029c .LVL27
+     /tmp/ccKHHiZI.s:2634   .debug_str:0000000000000140 .LASF36
+     /tmp/ccKHHiZI.s:317    .text:0000000000000218 .LFB10
+     /tmp/ccKHHiZI.s:353    .text:0000000000000264 .LFE10
+     /tmp/ccKHHiZI.s:2644   .debug_str:0000000000000189 .LASF37
+GAS LISTING /tmp/ccKHHiZI.s 			page 17
+
+
+     /tmp/ccKHHiZI.s:2422   .debug_loc:00000000000001ee .LLST8
+     /tmp/ccKHHiZI.s:341    .text:0000000000000250 .LVL24
+     /tmp/ccKHHiZI.s:2698   .debug_str:00000000000003d0 .LASF38
+     /tmp/ccKHHiZI.s:273    .text:00000000000001c8 .LFB9
+     /tmp/ccKHHiZI.s:311    .text:0000000000000218 .LFE9
+     /tmp/ccKHHiZI.s:2440   .debug_loc:000000000000023a .LLST6
+     /tmp/ccKHHiZI.s:2684   .debug_str:0000000000000378 .LASF39
+     /tmp/ccKHHiZI.s:2458   .debug_loc:0000000000000286 .LLST7
+     /tmp/ccKHHiZI.s:299    .text:0000000000000204 .LVL21
+     /tmp/ccKHHiZI.s:2686   .debug_str:000000000000037d .LASF40
+     /tmp/ccKHHiZI.s:234    .text:0000000000000180 .LFB8
+     /tmp/ccKHHiZI.s:267    .text:00000000000001c8 .LFE8
+     /tmp/ccKHHiZI.s:256    .text:00000000000001b8 .LVL17
+     /tmp/ccKHHiZI.s:2706   .debug_str:00000000000003fc .LASF41
+     /tmp/ccKHHiZI.s:194    .text:0000000000000134 .LFB7
+     /tmp/ccKHHiZI.s:228    .text:0000000000000180 .LFE7
+     /tmp/ccKHHiZI.s:216    .text:000000000000016c .LVL16
+     /tmp/ccKHHiZI.s:2640   .debug_str:000000000000016f .LASF42
+     /tmp/ccKHHiZI.s:129    .text:00000000000000bc .LFB6
+     /tmp/ccKHHiZI.s:188    .text:0000000000000134 .LFE6
+     /tmp/ccKHHiZI.s:2472   .debug_loc:00000000000002bf .LLST2
+     /tmp/ccKHHiZI.s:2648   .debug_str:000000000000019b .LASF43
+     /tmp/ccKHHiZI.s:2490   .debug_loc:000000000000030b .LLST3
+     /tmp/ccKHHiZI.s:2508   .debug_loc:0000000000000357 .LLST4
+     /tmp/ccKHHiZI.s:2608   .debug_str:000000000000005b .LASF44
+     /tmp/ccKHHiZI.s:2526   .debug_loc:00000000000003a3 .LLST5
+     /tmp/ccKHHiZI.s:153    .text:00000000000000ec .LVL9
+     /tmp/ccKHHiZI.s:167    .text:0000000000000114 .LVL12
+     /tmp/ccKHHiZI.s:2678   .debug_str:0000000000000330 .LASF45
+     /tmp/ccKHHiZI.s:87     .text:0000000000000070 .LFB5
+     /tmp/ccKHHiZI.s:123    .text:00000000000000bc .LFE5
+     /tmp/ccKHHiZI.s:2660   .debug_str:00000000000002a1 .LASF46
+     /tmp/ccKHHiZI.s:2537   .debug_loc:00000000000003d9 .LLST1
+     /tmp/ccKHHiZI.s:111    .text:00000000000000a8 .LVL7
+     /tmp/ccKHHiZI.s:2702   .debug_str:00000000000003e2 .LASF47
+     /tmp/ccKHHiZI.s:43     .text:000000000000001c .LFB4
+     /tmp/ccKHHiZI.s:81     .text:0000000000000070 .LFE4
+     /tmp/ccKHHiZI.s:2555   .debug_loc:0000000000000425 .LLST0
+     /tmp/ccKHHiZI.s:60     .text:0000000000000038 .LVL3
+     /tmp/ccKHHiZI.s:70     .text:0000000000000060 .LVL4
+     /tmp/ccKHHiZI.s:2600   .debug_str:0000000000000038 .LASF48
+     /tmp/ccKHHiZI.s:10     .text:0000000000000000 .LFB3
+     /tmp/ccKHHiZI.s:37     .text:000000000000001c .LFE3
+     /tmp/ccKHHiZI.s:534    .text:000000000000039c .LVL39
+     /tmp/ccKHHiZI.s:553    .text:00000000000003cc .LVL40
+     /tmp/ccKHHiZI.s:490    .text:000000000000034c .LVL35
+     /tmp/ccKHHiZI.s:511    .text:0000000000000380 .LVL37
+     /tmp/ccKHHiZI.s:509    .text:000000000000037c .LVL36
+     /tmp/ccKHHiZI.s:446    .text:00000000000002fc .LVL31
+     /tmp/ccKHHiZI.s:467    .text:0000000000000330 .LVL33
+     /tmp/ccKHHiZI.s:465    .text:000000000000032c .LVL32
+     /tmp/ccKHHiZI.s:404    .text:00000000000002b0 .LVL28
+     /tmp/ccKHHiZI.s:423    .text:00000000000002e0 .LVL29
+     /tmp/ccKHHiZI.s:362    .text:0000000000000264 .LVL25
+     /tmp/ccKHHiZI.s:381    .text:0000000000000294 .LVL26
+     /tmp/ccKHHiZI.s:320    .text:0000000000000218 .LVL22
+     /tmp/ccKHHiZI.s:339    .text:0000000000000248 .LVL23
+GAS LISTING /tmp/ccKHHiZI.s 			page 18
+
+
+     /tmp/ccKHHiZI.s:276    .text:00000000000001c8 .LVL18
+     /tmp/ccKHHiZI.s:297    .text:00000000000001fc .LVL20
+     /tmp/ccKHHiZI.s:295    .text:00000000000001f8 .LVL19
+     /tmp/ccKHHiZI.s:132    .text:00000000000000bc .LVL8
+     /tmp/ccKHHiZI.s:177    .text:0000000000000124 .LVL13
+     /tmp/ccKHHiZI.s:180    .text:0000000000000128 .LVL14
+     /tmp/ccKHHiZI.s:183    .text:000000000000012c .LVL15
+     /tmp/ccKHHiZI.s:155    .text:00000000000000f0 .LVL10
+     /tmp/ccKHHiZI.s:165    .text:000000000000010c .LVL11
+     /tmp/ccKHHiZI.s:90     .text:0000000000000070 .LVL5
+     /tmp/ccKHHiZI.s:109    .text:00000000000000a0 .LVL6
+     /tmp/ccKHHiZI.s:46     .text:000000000000001c .LVL1
+     /tmp/ccKHHiZI.s:58     .text:0000000000000030 .LVL2
+     /tmp/ccKHHiZI.s:574    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+_ZN15MemoryAllocator8blockifyEm
+_ZN15MemoryAllocator13allocateStackEv

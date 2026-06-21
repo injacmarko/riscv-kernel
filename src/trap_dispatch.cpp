@@ -96,6 +96,9 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                             tf->a0 = sem->signalN(tf->a2);
                         }
                         break;
+                case 0x31:
+                        tf->a0 = KThread::sleep(tf->a1);
+                        break;
                 }
                 break;
             case 2:
@@ -113,6 +116,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
             asm volatile("li t0, 0x2");
             asm volatile("csrc sip, t0");
             if (--KThread::timeLeft == 0) Scheduler::yield();
+            //KThread::tryWake();
         }
         if (cause == 9) {
             asm volatile("li t0, 0x200");

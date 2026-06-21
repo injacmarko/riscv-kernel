@@ -50,3 +50,7 @@ int sem_wait_n(sem_t id, unsigned n) {
 int sem_signal_n(sem_t id, unsigned n) {
     return (int)syscall(0x26, (uint64)id, (uint64)n);
 }
+
+int time_sleep(time_t time) {
+    return (int)syscall(0x31, time);
+}

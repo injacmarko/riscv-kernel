@@ -1,0 +1,338 @@
+GAS LISTING /tmp/ccylivc1.s 			page 1
+
+
+   1              		.file	"main.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	user_entry
+   9              	user_entry:
+  10              	.LFB8:
+  11              		.file 1 "src/main.cpp"
+   1:src/main.cpp  **** #include "../h/kernel/KThread.h"
+   2:src/main.cpp  **** #include "../h/kernel/MemoryAllocator.h"
+   3:src/main.cpp  **** #include "../lib/console.h"
+   4:src/main.cpp  **** #include "../h/kernel/Scheduler.h"
+   5:src/main.cpp  **** 
+   6:src/main.cpp  **** extern "C" void userMain();
+   7:src/main.cpp  **** 
+   8:src/main.cpp  **** extern "C" void user_entry(void*) {
+  12              		.loc 1 8 35
+  13              		.cfi_startproc
+  14 0000 130101FF 		addi	sp,sp,-16
+  15              		.cfi_def_cfa_offset 16
+  16 0004 23341100 		sd	ra,8(sp)
+  17 0008 23308100 		sd	s0,0(sp)
+  18              		.cfi_offset 1, -8
+  19              		.cfi_offset 8, -16
+  20 000c 13040101 		addi	s0,sp,16
+  21              		.cfi_def_cfa 8, 0
+   9:src/main.cpp  ****     __putc('h');
+  22              		.loc 1 9 5
+  23              		.loc 1 9 11 is_stmt 0
+  24 0010 13058006 		li	a0,104
+  25 0014 97000000 		call	__putc@plt
+  25      E7800000 
+  26              	.LVL0:
+  10:src/main.cpp  ****     __putc('i');
+  27              		.loc 1 10 5 is_stmt 1
+  28              		.loc 1 10 11 is_stmt 0
+  29 001c 13059006 		li	a0,105
+  30 0020 97000000 		call	__putc@plt
+  30      E7800000 
+  31              	.LVL1:
+  11:src/main.cpp  ****     __putc('\n');
+  32              		.loc 1 11 5 is_stmt 1
+  33              		.loc 1 11 11 is_stmt 0
+  34 0028 1305A000 		li	a0,10
+  35 002c 97000000 		call	__putc@plt
+  35      E7800000 
+  36              	.LVL2:
+  12:src/main.cpp  **** 
+  13:src/main.cpp  ****     userMain();
+  37              		.loc 1 13 5 is_stmt 1
+  38              		.loc 1 13 13 is_stmt 0
+  39 0034 97000000 		call	userMain@plt
+  39      E7800000 
+  40              	.LVL3:
+  14:src/main.cpp  **** }
+GAS LISTING /tmp/ccylivc1.s 			page 2
+
+
+  41              		.loc 1 14 1
+  42 003c 83308100 		ld	ra,8(sp)
+  43              		.cfi_restore 1
+  44 0040 03340100 		ld	s0,0(sp)
+  45              		.cfi_restore 8
+  46              		.cfi_def_cfa 2, 16
+  47 0044 13010101 		addi	sp,sp,16
+  48              		.cfi_def_cfa_offset 0
+  49 0048 67800000 		jr	ra
+  50              		.cfi_endproc
+  51              	.LFE8:
+  53              		.align	2
+  54              		.globl	main
+  56              	main:
+  57              	.LFB9:
+  15:src/main.cpp  **** 
+  16:src/main.cpp  **** extern "C" void main() {
+  58              		.loc 1 16 24 is_stmt 1
+  59              		.cfi_startproc
+  60 004c 130101FD 		addi	sp,sp,-48
+  61              		.cfi_def_cfa_offset 48
+  62 0050 23341102 		sd	ra,40(sp)
+  63 0054 23308102 		sd	s0,32(sp)
+  64 0058 233C9100 		sd	s1,24(sp)
+  65              		.cfi_offset 1, -8
+  66              		.cfi_offset 8, -16
+  67              		.cfi_offset 9, -24
+  68 005c 13040103 		addi	s0,sp,48
+  69              		.cfi_def_cfa 8, 0
+  17:src/main.cpp  ****     MemoryAllocator::initMemory();
+  70              		.loc 1 17 5
+  71              		.loc 1 17 32 is_stmt 0
+  72 0060 97000000 		call	_ZN15MemoryAllocator10initMemoryEv@plt
+  72      E7800000 
+  73              	.LVL4:
+  18:src/main.cpp  **** 
+  19:src/main.cpp  ****     // ucitavanje prekidne rutine u stvec
+  20:src/main.cpp  ****     asm volatile("la t0, trap_handler");
+  74              		.loc 1 20 5 is_stmt 1
+  75              		.loc 1 20 40 is_stmt 0
+  76              	#APP
+  77              	# 20 "src/main.cpp" 1
+  21              	    asm volatile("csrw stvec, t0");
+  78              		la t0, trap_handler
+  79              	# 0 "" 2
+  80              		.loc 1 21 5 is_stmt 1
+  81              		.loc 1 21 35 is_stmt 0
+  82              	# 21 "src/main.cpp" 1
+  22              	
+  23:src/main.cpp  ****     // prelazak u korisnicki rezim
+  24:src/main.cpp  ****     thread_t t;
+  83              		csrw stvec, t0
+  84              	# 0 "" 2
+  85              		.loc 1 24 5 is_stmt 1
+  25:src/main.cpp  ****     void* stack = MemoryAllocator::allocateStack();
+  86              		.loc 1 25 5
+  87              		.loc 1 25 49 is_stmt 0
+GAS LISTING /tmp/ccylivc1.s 			page 3
+
+
+  88              	#NO_APP
+  89 0074 97000000 		call	_ZN15MemoryAllocator13allocateStackEv@plt
+  89      E7800000 
+  90              	.LVL5:
+  91 007c 93040500 		mv	s1,a0
+  92              	.L4:
+  26:src/main.cpp  ****     while (KThread::threadCreate(&t, &user_entry, nullptr, stack) != 0);
+  93              		.loc 1 26 5 is_stmt 1
+  94              		.loc 1 26 67
+  95              		.loc 1 26 33 is_stmt 0
+  96 0080 93860400 		mv	a3,s1
+  97 0084 13060000 		li	a2,0
+  98 0088 97050000 		lla	a1,user_entry
+  98      93850500 
+  99 0090 130584FD 		addi	a0,s0,-40
+ 100 0094 97000000 		call	_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_@plt
+ 100      E7800000 
+ 101              	.LVL6:
+ 102              		.loc 1 26 67
+ 103 009c E31205FE 		bnez	a0,.L4
+  27:src/main.cpp  **** 
+  28:src/main.cpp  ****     // poziv za promenu konteksta
+  29:src/main.cpp  ****     thread_dispatch();
+ 104              		.loc 1 29 5 is_stmt 1
+ 105              		.loc 1 29 20 is_stmt 0
+ 106 00a0 97000000 		call	thread_dispatch@plt
+ 106      E7800000 
+ 107              	.LVL7:
+  30:src/main.cpp  **** }...
+ 108              		.loc 1 30 1
+ 109 00a8 83308102 		ld	ra,40(sp)
+ 110              		.cfi_restore 1
+ 111 00ac 03340102 		ld	s0,32(sp)
+ 112              		.cfi_restore 8
+ 113              		.cfi_def_cfa 2, 48
+ 114 00b0 83348101 		ld	s1,24(sp)
+ 115              		.cfi_restore 9
+ 116 00b4 13010103 		addi	sp,sp,48
+ 117              		.cfi_def_cfa_offset 0
+ 118 00b8 67800000 		jr	ra
+ 119              		.cfi_endproc
+ 120              	.LFE9:
+ 122              	.Letext0:
+ 123              		.file 2 "src/../h/kernel/../../lib/hw.h"
+ 124              		.file 3 "src/../h/kernel/../syscall_c.h"
+ 125              		.file 4 "src/../h/kernel/KThread.h"
+ 126              		.file 5 "src/../h/kernel/MemoryAllocator.h"
+ 127              		.file 6 "src/../lib/console.h"
+GAS LISTING /tmp/ccylivc1.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 main.cpp
+     /tmp/ccylivc1.s:9      .text:0000000000000000 user_entry
+     /tmp/ccylivc1.s:13     .text:0000000000000000 .L0 
+     /tmp/ccylivc1.s:14     .text:0000000000000000 .L0 
+     /tmp/ccylivc1.s:15     .text:0000000000000004 .L0 
+     /tmp/ccylivc1.s:18     .text:000000000000000c .L0 
+     /tmp/ccylivc1.s:19     .text:000000000000000c .L0 
+     /tmp/ccylivc1.s:21     .text:0000000000000010 .L0 
+     /tmp/ccylivc1.s:23     .text:0000000000000010 .L0 
+     /tmp/ccylivc1.s:24     .text:0000000000000010 .L0 
+     /tmp/ccylivc1.s:28     .text:000000000000001c .L0 
+     /tmp/ccylivc1.s:29     .text:000000000000001c .L0 
+     /tmp/ccylivc1.s:33     .text:0000000000000028 .L0 
+     /tmp/ccylivc1.s:34     .text:0000000000000028 .L0 
+     /tmp/ccylivc1.s:38     .text:0000000000000034 .L0 
+     /tmp/ccylivc1.s:39     .text:0000000000000034 .L0 
+     /tmp/ccylivc1.s:42     .text:000000000000003c .L0 
+     /tmp/ccylivc1.s:43     .text:0000000000000040 .L0 
+     /tmp/ccylivc1.s:45     .text:0000000000000044 .L0 
+     /tmp/ccylivc1.s:46     .text:0000000000000044 .L0 
+     /tmp/ccylivc1.s:48     .text:0000000000000048 .L0 
+     /tmp/ccylivc1.s:50     .text:000000000000004c .L0 
+     /tmp/ccylivc1.s:56     .text:000000000000004c main
+     /tmp/ccylivc1.s:59     .text:000000000000004c .L0 
+     /tmp/ccylivc1.s:60     .text:000000000000004c .L0 
+     /tmp/ccylivc1.s:61     .text:0000000000000050 .L0 
+     /tmp/ccylivc1.s:65     .text:000000000000005c .L0 
+     /tmp/ccylivc1.s:66     .text:000000000000005c .L0 
+     /tmp/ccylivc1.s:67     .text:000000000000005c .L0 
+     /tmp/ccylivc1.s:69     .text:0000000000000060 .L0 
+     /tmp/ccylivc1.s:71     .text:0000000000000060 .L0 
+     /tmp/ccylivc1.s:72     .text:0000000000000060 .L0 
+     /tmp/ccylivc1.s:75     .text:0000000000000068 .L0 
+        src/main.cpp:20     .text:0000000000000068 .L0 
+     /tmp/ccylivc1.s:81     .text:0000000000000070 .L0 
+        src/main.cpp:21     .text:0000000000000070 .L0 
+     /tmp/ccylivc1.s:86     .text:0000000000000074 .L0 
+     /tmp/ccylivc1.s:87     .text:0000000000000074 .L0 
+     /tmp/ccylivc1.s:89     .text:0000000000000074 .L0 
+     /tmp/ccylivc1.s:94     .text:0000000000000080 .L0 
+     /tmp/ccylivc1.s:95     .text:0000000000000080 .L0 
+     /tmp/ccylivc1.s:96     .text:0000000000000080 .L0 
+     /tmp/ccylivc1.s:103    .text:000000000000009c .L0 
+     /tmp/ccylivc1.s:105    .text:00000000000000a0 .L0 
+     /tmp/ccylivc1.s:106    .text:00000000000000a0 .L0 
+     /tmp/ccylivc1.s:109    .text:00000000000000a8 .L0 
+     /tmp/ccylivc1.s:110    .text:00000000000000ac .L0 
+     /tmp/ccylivc1.s:112    .text:00000000000000b0 .L0 
+     /tmp/ccylivc1.s:113    .text:00000000000000b0 .L0 
+     /tmp/ccylivc1.s:115    .text:00000000000000b4 .L0 
+     /tmp/ccylivc1.s:117    .text:00000000000000b8 .L0 
+     /tmp/ccylivc1.s:119    .text:00000000000000bc .L0 
+     /tmp/ccylivc1.s:128    .text:00000000000000bc .L0 
+        src/main.cpp:20     .text:0000000000000068 .L0 
+     /tmp/ccylivc1.s:98     .text:0000000000000088 .L0 
+     /tmp/ccylivc1.s:92     .text:0000000000000080 .L4
+GAS LISTING /tmp/ccylivc1.s 			page 5
+
+
+     /tmp/ccylivc1.s:734    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccylivc1.s:1390   .debug_str:00000000000001cd .LASF67
+     /tmp/ccylivc1.s:1406   .debug_str:00000000000002fc .LASF68
+     /tmp/ccylivc1.s:1348   .debug_str:0000000000000061 .LASF69
+     /tmp/ccylivc1.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccylivc1.s:122    .text:00000000000000bc .Letext0
+     /tmp/ccylivc1.s:1326   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccylivc1.s:1408   .debug_str:0000000000000309 .LASF0
+     /tmp/ccylivc1.s:1380   .debug_str:0000000000000186 .LASF1
+     /tmp/ccylivc1.s:1370   .debug_str:0000000000000136 .LASF2
+     /tmp/ccylivc1.s:1340   .debug_str:0000000000000046 .LASF4
+     /tmp/ccylivc1.s:1378   .debug_str:0000000000000174 .LASF3
+     /tmp/ccylivc1.s:1330   .debug_str:0000000000000013 .LASF5
+     /tmp/ccylivc1.s:1418   .debug_str:000000000000036b .LASF6
+     /tmp/ccylivc1.s:1328   .debug_str:0000000000000000 .LASF7
+     /tmp/ccylivc1.s:1360   .debug_str:00000000000000cc .LASF8
+     /tmp/ccylivc1.s:1420   .debug_str:0000000000000372 .LASF9
+     /tmp/ccylivc1.s:1338   .debug_str:0000000000000038 .LASF10
+     /tmp/ccylivc1.s:1476   .debug_str:0000000000000516 .LASF11
+     /tmp/ccylivc1.s:1364   .debug_str:00000000000000e7 .LASF12
+     /tmp/ccylivc1.s:1460   .debug_str:00000000000004bf .LASF13
+     /tmp/ccylivc1.s:1428   .debug_str:00000000000003a6 .LASF14
+     /tmp/ccylivc1.s:1382   .debug_str:0000000000000199 .LASF15
+     /tmp/ccylivc1.s:1350   .debug_str:000000000000007d .LASF16
+     /tmp/ccylivc1.s:1422   .debug_str:0000000000000382 .LASF17
+     /tmp/ccylivc1.s:1424   .debug_str:0000000000000398 .LASF18
+     /tmp/ccylivc1.s:1446   .debug_str:000000000000047d .LASF70
+     /tmp/ccylivc1.s:1472   .debug_str:0000000000000506 .LASF35
+     /tmp/ccylivc1.s:1384   .debug_str:00000000000001a5 .LASF19
+     /tmp/ccylivc1.s:1368   .debug_str:0000000000000105 .LASF21
+     /tmp/ccylivc1.s:1468   .debug_str:00000000000004ee .LASF49
+     /tmp/ccylivc1.s:1398   .debug_str:00000000000002c3 .LASF51
+     /tmp/ccylivc1.s:1466   .debug_str:00000000000004e8 .LASF20
+     /tmp/ccylivc1.s:1438   .debug_str:000000000000042e .LASF22
+     /tmp/ccylivc1.s:1474   .debug_str:000000000000050e .LASF39
+     /tmp/ccylivc1.s:1352   .debug_str:0000000000000093 .LASF41
+     /tmp/ccylivc1.s:1376   .debug_str:000000000000016e .LASF71
+     /tmp/ccylivc1.s:1386   .debug_str:00000000000001b2 .LASF72
+     /tmp/ccylivc1.s:1342   .debug_str:000000000000004d .LASF23
+     /tmp/ccylivc1.s:1392   .debug_str:0000000000000291 .LASF24
+     /tmp/ccylivc1.s:1354   .debug_str:00000000000000a9 .LASF25
+     /tmp/ccylivc1.s:1410   .debug_str:0000000000000316 .LASF26
+     /tmp/ccylivc1.s:1452   .debug_str:0000000000000498 .LASF27
+     /tmp/ccylivc1.s:1458   .debug_str:00000000000004af .LASF53
+     /tmp/ccylivc1.s:1442   .debug_str:0000000000000452 .LASF28
+     /tmp/ccylivc1.s:1470   .debug_str:00000000000004f9 .LASF29
+     /tmp/ccylivc1.s:1372   .debug_str:0000000000000144 .LASF30
+     /tmp/ccylivc1.s:1356   .debug_str:00000000000000b6 .LASF31
+     /tmp/ccylivc1.s:1402   .debug_str:00000000000002e6 .LASF32
+     /tmp/ccylivc1.s:1416   .debug_str:0000000000000361 .LASF33
+     /tmp/ccylivc1.s:1366   .debug_str:00000000000000f6 .LASF34
+     /tmp/ccylivc1.s:1448   .debug_str:0000000000000485 .LASF55
+     /tmp/ccylivc1.s:1434   .debug_str:00000000000003f0 .LASF57
+     /tmp/ccylivc1.s:1358   .debug_str:00000000000000c2 .LASF59
+     /tmp/ccylivc1.s:1464   .debug_str:00000000000004d8 .LASF36
+     /tmp/ccylivc1.s:1362   .debug_str:00000000000000df .LASF73
+     /tmp/ccylivc1.s:1456   .debug_str:00000000000004aa .LASF37
+GAS LISTING /tmp/ccylivc1.s 			page 6
+
+
+     /tmp/ccylivc1.s:1426   .debug_str:00000000000003a1 .LASF38
+     /tmp/ccylivc1.s:1432   .debug_str:00000000000003e5 .LASF40
+     /tmp/ccylivc1.s:1414   .debug_str:000000000000033e .LASF42
+     /tmp/ccylivc1.s:1454   .debug_str:00000000000004a1 .LASF43
+     /tmp/ccylivc1.s:1374   .debug_str:000000000000014e .LASF44
+     /tmp/ccylivc1.s:1346   .debug_str:0000000000000059 .LASF45
+     /tmp/ccylivc1.s:1412   .debug_str:000000000000031e .LASF46
+     /tmp/ccylivc1.s:1400   .debug_str:00000000000002dd .LASF47
+     /tmp/ccylivc1.s:1444   .debug_str:000000000000045d .LASF48
+     /tmp/ccylivc1.s:1334   .debug_str:0000000000000023 .LASF50
+     /tmp/ccylivc1.s:1436   .debug_str:0000000000000408 .LASF52
+     /tmp/ccylivc1.s:1396   .debug_str:00000000000002aa .LASF54
+     /tmp/ccylivc1.s:1462   .debug_str:00000000000004cf .LASF56
+     /tmp/ccylivc1.s:1430   .debug_str:00000000000003b6 .LASF58
+     /tmp/ccylivc1.s:1336   .debug_str:0000000000000031 .LASF60
+     /tmp/ccylivc1.s:1332   .debug_str:000000000000001a .LASF61
+     /tmp/ccylivc1.s:1394   .debug_str:00000000000002a5 .LASF62
+     /tmp/ccylivc1.s:57     .text:000000000000004c .LFB9
+     /tmp/ccylivc1.s:120    .text:00000000000000bc .LFE9
+     /tmp/ccylivc1.s:1344   .debug_str:0000000000000053 .LASF74
+     /tmp/ccylivc1.s:73     .text:0000000000000068 .LVL4
+     /tmp/ccylivc1.s:90     .text:000000000000007c .LVL5
+     /tmp/ccylivc1.s:101    .text:000000000000009c .LVL6
+     /tmp/ccylivc1.s:107    .text:00000000000000a8 .LVL7
+     /tmp/ccylivc1.s:1450   .debug_str:000000000000048d .LASF63
+     /tmp/ccylivc1.s:10     .text:0000000000000000 .LFB8
+     /tmp/ccylivc1.s:51     .text:000000000000004c .LFE8
+     /tmp/ccylivc1.s:26     .text:000000000000001c .LVL0
+     /tmp/ccylivc1.s:31     .text:0000000000000028 .LVL1
+     /tmp/ccylivc1.s:36     .text:0000000000000034 .LVL2
+     /tmp/ccylivc1.s:40     .text:000000000000003c .LVL3
+     /tmp/ccylivc1.s:1440   .debug_str:0000000000000442 .LASF64
+     /tmp/ccylivc1.s:1388   .debug_str:00000000000001c6 .LASF65
+     /tmp/ccylivc1.s:1404   .debug_str:00000000000002f3 .LASF66
+     /tmp/ccylivc1.s:129    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+__putc
+userMain
+_ZN15MemoryAllocator10initMemoryEv
+trap_handler
+_ZN15MemoryAllocator13allocateStackEv
+_ZN7KThread12threadCreateEPP7_threadPFvPvES3_S3_
+thread_dispatch

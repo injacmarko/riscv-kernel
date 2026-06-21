@@ -1,0 +1,1171 @@
+GAS LISTING /tmp/cc7EenYK.s 			page 1
+
+
+   1              		.file	"KSemaphore.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_ZN10KSemaphore7semOpenEPP4_semj
+   9              	_ZN10KSemaphore7semOpenEPP4_semj:
+  10              	.LFB8:
+  11              		.file 1 "src/kernel/KSemaphore.cpp"
+   1:src/kernel/KSemaphore.cpp **** #include "../../h/kernel/KSemaphore.h"
+   2:src/kernel/KSemaphore.cpp **** 
+   3:src/kernel/KSemaphore.cpp **** int KSemaphore::semOpen(sem_t *handle, unsigned init) {
+  12              		.loc 1 3 55
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FE 		addi	sp,sp,-32
+  16              		.cfi_def_cfa_offset 32
+  17 0004 233C1100 		sd	ra,24(sp)
+  18 0008 23388100 		sd	s0,16(sp)
+  19 000c 23349100 		sd	s1,8(sp)
+  20 0010 23302101 		sd	s2,0(sp)
+  21              		.cfi_offset 1, -8
+  22              		.cfi_offset 8, -16
+  23              		.cfi_offset 9, -24
+  24              		.cfi_offset 18, -32
+  25 0014 13040102 		addi	s0,sp,32
+  26              		.cfi_def_cfa 8, 0
+  27 0018 93040500 		mv	s1,a0
+  28 001c 13890500 		mv	s2,a1
+   4:src/kernel/KSemaphore.cpp ****     (*handle) = (sem_t)MemoryAllocator::memAlloc(MemoryAllocator::blockify(sizeof(KSemaphore)));
+  29              		.loc 1 4 5
+  30              		.loc 1 4 49 is_stmt 0
+  31 0020 13058001 		li	a0,24
+  32              	.LVL1:
+  33 0024 97000000 		call	_ZN15MemoryAllocator8blockifyEm@plt
+  33      E7800000 
+  34              	.LVL2:
+  35 002c 97000000 		call	_ZN15MemoryAllocator8memAllocEm@plt
+  35      E7800000 
+  36              	.LVL3:
+  37              		.loc 1 4 15
+  38 0034 23B0A400 		sd	a0,0(s1)
+   5:src/kernel/KSemaphore.cpp ****     if (*handle == nullptr) return -1;
+  39              		.loc 1 5 5 is_stmt 1
+  40 0038 63060502 		beqz	a0,.L3
+   6:src/kernel/KSemaphore.cpp **** 
+   7:src/kernel/KSemaphore.cpp ****     KSemaphore* s = (KSemaphore*)*handle;
+  41              		.loc 1 7 5
+  42              	.LVL4:
+   8:src/kernel/KSemaphore.cpp **** 
+   9:src/kernel/KSemaphore.cpp ****     s->val = init;
+  43              		.loc 1 9 5
+  44              		.loc 1 9 12 is_stmt 0
+  45 003c 23202501 		sw	s2,0(a0)
+  10:src/kernel/KSemaphore.cpp ****     s->blockedHead = nullptr;
+  46              		.loc 1 10 5 is_stmt 1
+GAS LISTING /tmp/cc7EenYK.s 			page 2
+
+
+  47              		.loc 1 10 20 is_stmt 0
+  48 0040 23340500 		sd	zero,8(a0)
+  11:src/kernel/KSemaphore.cpp ****     s->blockedTail = nullptr;
+  49              		.loc 1 11 5 is_stmt 1
+  50              		.loc 1 11 20 is_stmt 0
+  51 0044 23380500 		sd	zero,16(a0)
+  12:src/kernel/KSemaphore.cpp ****     return 0;
+  52              		.loc 1 12 5 is_stmt 1
+  53              		.loc 1 12 12 is_stmt 0
+  54 0048 13050000 		li	a0,0
+  55              	.LVL5:
+  56              	.L2:
+  13:src/kernel/KSemaphore.cpp **** }
+  57              		.loc 1 13 1
+  58 004c 83308101 		ld	ra,24(sp)
+  59              		.cfi_remember_state
+  60              		.cfi_restore 1
+  61 0050 03340101 		ld	s0,16(sp)
+  62              		.cfi_restore 8
+  63              		.cfi_def_cfa 2, 32
+  64 0054 83348100 		ld	s1,8(sp)
+  65              		.cfi_restore 9
+  66              	.LVL6:
+  67 0058 03390100 		ld	s2,0(sp)
+  68              		.cfi_restore 18
+  69 005c 13010102 		addi	sp,sp,32
+  70              		.cfi_def_cfa_offset 0
+  71 0060 67800000 		jr	ra
+  72              	.LVL7:
+  73              	.L3:
+  74              		.cfi_restore_state
+   5:src/kernel/KSemaphore.cpp **** 
+  75              		.loc 1 5 37
+  76 0064 1305F0FF 		li	a0,-1
+  77 0068 6FF05FFE 		j	.L2
+  78              		.cfi_endproc
+  79              	.LFE8:
+  81              		.align	2
+  82              		.globl	_ZN10KSemaphore8semCloseEP4_sem
+  84              	_ZN10KSemaphore8semCloseEP4_sem:
+  85              	.LFB9:
+  14:src/kernel/KSemaphore.cpp **** 
+  15:src/kernel/KSemaphore.cpp **** int KSemaphore::semClose(sem_t handle) {
+  86              		.loc 1 15 40 is_stmt 1
+  87              		.cfi_startproc
+  88              	.LVL8:
+  89 006c 130101FE 		addi	sp,sp,-32
+  90              		.cfi_def_cfa_offset 32
+  91 0070 233C1100 		sd	ra,24(sp)
+  92 0074 23388100 		sd	s0,16(sp)
+  93 0078 23349100 		sd	s1,8(sp)
+  94              		.cfi_offset 1, -8
+  95              		.cfi_offset 8, -16
+  96              		.cfi_offset 9, -24
+  97 007c 13040102 		addi	s0,sp,32
+  98              		.cfi_def_cfa 8, 0
+  99 0080 93040500 		mv	s1,a0
+GAS LISTING /tmp/cc7EenYK.s 			page 3
+
+
+  16:src/kernel/KSemaphore.cpp ****     if (MemoryAllocator::memFree(handle) != 0) return -1;
+ 100              		.loc 1 16 5
+ 101              		.loc 1 16 33 is_stmt 0
+ 102 0084 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+ 102      E7800000 
+ 103              	.LVL9:
+ 104              		.loc 1 16 5
+ 105 008c 63120502 		bnez	a0,.L7
+  17:src/kernel/KSemaphore.cpp ****     *(uint64*)handle = 0xDEAD;
+ 106              		.loc 1 17 5 is_stmt 1
+ 107              		.loc 1 17 22 is_stmt 0
+ 108 0090 B7E70000 		li	a5,57344
+ 109 0094 9387D7EA 		addi	a5,a5,-339
+ 110 0098 23B0F400 		sd	a5,0(s1)
+  18:src/kernel/KSemaphore.cpp ****     handle = nullptr;
+ 111              		.loc 1 18 5 is_stmt 1
+ 112              	.LVL10:
+  19:src/kernel/KSemaphore.cpp ****     return 0;
+ 113              		.loc 1 19 5
+ 114              	.L6:
+  20:src/kernel/KSemaphore.cpp **** }
+ 115              		.loc 1 20 1 is_stmt 0
+ 116 009c 83308101 		ld	ra,24(sp)
+ 117              		.cfi_remember_state
+ 118              		.cfi_restore 1
+ 119 00a0 03340101 		ld	s0,16(sp)
+ 120              		.cfi_restore 8
+ 121              		.cfi_def_cfa 2, 32
+ 122 00a4 83348100 		ld	s1,8(sp)
+ 123              		.cfi_restore 9
+ 124 00a8 13010102 		addi	sp,sp,32
+ 125              		.cfi_def_cfa_offset 0
+ 126 00ac 67800000 		jr	ra
+ 127              	.LVL11:
+ 128              	.L7:
+ 129              		.cfi_restore_state
+  16:src/kernel/KSemaphore.cpp ****     *(uint64*)handle = 0xDEAD;
+ 130              		.loc 1 16 56
+ 131 00b0 1305F0FF 		li	a0,-1
+ 132 00b4 6FF09FFE 		j	.L6
+ 133              		.cfi_endproc
+ 134              	.LFE9:
+ 136              		.align	2
+ 137              		.globl	_ZN10KSemaphore5blockEv
+ 139              	_ZN10KSemaphore5blockEv:
+ 140              	.LFB14:
+  21:src/kernel/KSemaphore.cpp **** 
+  22:src/kernel/KSemaphore.cpp **** int KSemaphore::wait() {
+  23:src/kernel/KSemaphore.cpp ****     if (val <= 0) block();
+  24:src/kernel/KSemaphore.cpp ****     else val--;
+  25:src/kernel/KSemaphore.cpp ****     return 0;
+  26:src/kernel/KSemaphore.cpp **** }
+  27:src/kernel/KSemaphore.cpp **** 
+  28:src/kernel/KSemaphore.cpp **** int KSemaphore::signal() {
+  29:src/kernel/KSemaphore.cpp ****     val++;
+  30:src/kernel/KSemaphore.cpp ****     unblock();
+  31:src/kernel/KSemaphore.cpp ****     return 0;
+GAS LISTING /tmp/cc7EenYK.s 			page 4
+
+
+  32:src/kernel/KSemaphore.cpp **** }
+  33:src/kernel/KSemaphore.cpp **** 
+  34:src/kernel/KSemaphore.cpp **** int KSemaphore::waitN(unsigned n) {
+  35:src/kernel/KSemaphore.cpp ****     KThread::running->blockedWaiting = n;
+  36:src/kernel/KSemaphore.cpp ****     if (val < (int)n) block();
+  37:src/kernel/KSemaphore.cpp ****     else val -= n;
+  38:src/kernel/KSemaphore.cpp ****     return 0;
+  39:src/kernel/KSemaphore.cpp **** }
+  40:src/kernel/KSemaphore.cpp **** 
+  41:src/kernel/KSemaphore.cpp **** int KSemaphore::signalN(unsigned n) {
+  42:src/kernel/KSemaphore.cpp ****     val += n;
+  43:src/kernel/KSemaphore.cpp ****     unblock();
+  44:src/kernel/KSemaphore.cpp ****     return 0;
+  45:src/kernel/KSemaphore.cpp **** }
+  46:src/kernel/KSemaphore.cpp **** 
+  47:src/kernel/KSemaphore.cpp **** void KSemaphore::block() {
+ 141              		.loc 1 47 26 is_stmt 1
+ 142              		.cfi_startproc
+ 143              	.LVL12:
+ 144 00b8 130101FF 		addi	sp,sp,-16
+ 145              		.cfi_def_cfa_offset 16
+ 146 00bc 23341100 		sd	ra,8(sp)
+ 147 00c0 23308100 		sd	s0,0(sp)
+ 148              		.cfi_offset 1, -8
+ 149              		.cfi_offset 8, -16
+ 150 00c4 13040101 		addi	s0,sp,16
+ 151              		.cfi_def_cfa 8, 0
+  48:src/kernel/KSemaphore.cpp ****     KThread::running->blockedWaiting = 1;
+ 152              		.loc 1 48 5
+ 153              		.loc 1 48 23 is_stmt 0
+ 154 00c8 97070000 		la	a5,_ZN7KThread7runningE
+ 154      83B70700 
+ 155 00d0 83B70700 		ld	a5,0(a5)
+ 156              		.loc 1 48 38
+ 157 00d4 13071000 		li	a4,1
+ 158 00d8 23AEE702 		sw	a4,60(a5)
+  49:src/kernel/KSemaphore.cpp ****     if (blockedHead == nullptr) {
+ 159              		.loc 1 49 5 is_stmt 1
+ 160              		.loc 1 49 9 is_stmt 0
+ 161 00dc 03378500 		ld	a4,8(a0)
+ 162              		.loc 1 49 5
+ 163 00e0 630E0702 		beqz	a4,.L13
+  50:src/kernel/KSemaphore.cpp ****         blockedTail = blockedHead = KThread::running;
+  51:src/kernel/KSemaphore.cpp ****     }
+  52:src/kernel/KSemaphore.cpp ****     else {
+  53:src/kernel/KSemaphore.cpp ****         blockedTail->nextBlocked = KThread::running;
+ 164              		.loc 1 53 9 is_stmt 1
+ 165 00e4 03370501 		ld	a4,16(a0)
+ 166              		.loc 1 53 34 is_stmt 0
+ 167 00e8 2334F702 		sd	a5,40(a4)
+  54:src/kernel/KSemaphore.cpp ****         blockedTail = blockedTail->nextBlocked;
+ 168              		.loc 1 54 9 is_stmt 1
+ 169              		.loc 1 54 23 is_stmt 0
+ 170 00ec 83370501 		ld	a5,16(a0)
+ 171              		.loc 1 54 36
+ 172 00f0 83B78702 		ld	a5,40(a5)
+ 173              		.loc 1 54 21
+GAS LISTING /tmp/cc7EenYK.s 			page 5
+
+
+ 174 00f4 2338F500 		sd	a5,16(a0)
+ 175              	.L11:
+  55:src/kernel/KSemaphore.cpp ****     }
+  56:src/kernel/KSemaphore.cpp ****     KThread::running = nullptr;
+ 176              		.loc 1 56 5 is_stmt 1
+ 177              		.loc 1 56 22 is_stmt 0
+ 178 00f8 97070000 		la	a5,_ZN7KThread7runningE
+ 178      83B70700 
+ 179 0100 23B00700 		sd	zero,0(a5)
+  57:src/kernel/KSemaphore.cpp ****     Scheduler::yield();
+ 180              		.loc 1 57 5 is_stmt 1
+ 181              		.loc 1 57 21 is_stmt 0
+ 182 0104 97000000 		call	_ZN9Scheduler5yieldEv@plt
+ 182      E7800000 
+ 183              	.LVL13:
+  58:src/kernel/KSemaphore.cpp **** }
+ 184              		.loc 1 58 1
+ 185 010c 83308100 		ld	ra,8(sp)
+ 186              		.cfi_remember_state
+ 187              		.cfi_restore 1
+ 188 0110 03340100 		ld	s0,0(sp)
+ 189              		.cfi_restore 8
+ 190              		.cfi_def_cfa 2, 16
+ 191 0114 13010101 		addi	sp,sp,16
+ 192              		.cfi_def_cfa_offset 0
+ 193 0118 67800000 		jr	ra
+ 194              	.LVL14:
+ 195              	.L13:
+ 196              		.cfi_restore_state
+  50:src/kernel/KSemaphore.cpp ****     }
+ 197              		.loc 1 50 9 is_stmt 1
+  50:src/kernel/KSemaphore.cpp ****     }
+ 198              		.loc 1 50 35 is_stmt 0
+ 199 011c 2334F500 		sd	a5,8(a0)
+  50:src/kernel/KSemaphore.cpp ****     }
+ 200              		.loc 1 50 21
+ 201 0120 2338F500 		sd	a5,16(a0)
+ 202 0124 6FF05FFD 		j	.L11
+ 203              		.cfi_endproc
+ 204              	.LFE14:
+ 206              		.align	2
+ 207              		.globl	_ZN10KSemaphore4waitEv
+ 209              	_ZN10KSemaphore4waitEv:
+ 210              	.LFB10:
+  22:src/kernel/KSemaphore.cpp ****     if (val <= 0) block();
+ 211              		.loc 1 22 24 is_stmt 1
+ 212              		.cfi_startproc
+ 213              	.LVL15:
+  23:src/kernel/KSemaphore.cpp ****     else val--;
+ 214              		.loc 1 23 5
+  23:src/kernel/KSemaphore.cpp ****     else val--;
+ 215              		.loc 1 23 9 is_stmt 0
+ 216 0128 83270500 		lw	a5,0(a0)
+  23:src/kernel/KSemaphore.cpp ****     else val--;
+ 217              		.loc 1 23 5
+ 218 012c 635AF000 		blez	a5,.L21
+  24:src/kernel/KSemaphore.cpp ****     return 0;
+GAS LISTING /tmp/cc7EenYK.s 			page 6
+
+
+ 219              		.loc 1 24 10 is_stmt 1
+  24:src/kernel/KSemaphore.cpp ****     return 0;
+ 220              		.loc 1 24 13 is_stmt 0
+ 221 0130 9B87F7FF 		addiw	a5,a5,-1
+ 222 0134 2320F500 		sw	a5,0(a0)
+  25:src/kernel/KSemaphore.cpp **** }
+ 223              		.loc 1 25 5 is_stmt 1
+  26:src/kernel/KSemaphore.cpp **** 
+ 224              		.loc 1 26 1 is_stmt 0
+ 225 0138 13050000 		li	a0,0
+ 226              	.LVL16:
+ 227 013c 67800000 		ret
+ 228              	.LVL17:
+ 229              	.L21:
+  22:src/kernel/KSemaphore.cpp ****     if (val <= 0) block();
+ 230              		.loc 1 22 24 discriminator 1
+ 231 0140 130101FF 		addi	sp,sp,-16
+ 232              		.cfi_def_cfa_offset 16
+ 233 0144 23341100 		sd	ra,8(sp)
+ 234 0148 23308100 		sd	s0,0(sp)
+ 235              		.cfi_offset 1, -8
+ 236              		.cfi_offset 8, -16
+ 237 014c 13040101 		addi	s0,sp,16
+ 238              		.cfi_def_cfa 8, 0
+  23:src/kernel/KSemaphore.cpp ****     else val--;
+ 239              		.loc 1 23 19 is_stmt 1 discriminator 1
+  23:src/kernel/KSemaphore.cpp ****     else val--;
+ 240              		.loc 1 23 24 is_stmt 0 discriminator 1
+ 241 0150 97000000 		call	_ZN10KSemaphore5blockEv
+ 241      E7800000 
+ 242              	.LVL18:
+  25:src/kernel/KSemaphore.cpp **** }
+ 243              		.loc 1 25 5 is_stmt 1 discriminator 1
+  26:src/kernel/KSemaphore.cpp **** 
+ 244              		.loc 1 26 1 is_stmt 0 discriminator 1
+ 245 0158 13050000 		li	a0,0
+ 246 015c 83308100 		ld	ra,8(sp)
+ 247              		.cfi_restore 1
+ 248 0160 03340100 		ld	s0,0(sp)
+ 249              		.cfi_restore 8
+ 250              		.cfi_def_cfa 2, 16
+ 251 0164 13010101 		addi	sp,sp,16
+ 252              		.cfi_def_cfa_offset 0
+ 253 0168 67800000 		jr	ra
+ 254              		.cfi_endproc
+ 255              	.LFE10:
+ 257              		.align	2
+ 258              		.globl	_ZN10KSemaphore5waitNEj
+ 260              	_ZN10KSemaphore5waitNEj:
+ 261              	.LFB12:
+  34:src/kernel/KSemaphore.cpp ****     KThread::running->blockedWaiting = n;
+ 262              		.loc 1 34 35 is_stmt 1
+ 263              		.cfi_startproc
+ 264              	.LVL19:
+  35:src/kernel/KSemaphore.cpp ****     if (val < (int)n) block();
+ 265              		.loc 1 35 5
+  35:src/kernel/KSemaphore.cpp ****     if (val < (int)n) block();
+GAS LISTING /tmp/cc7EenYK.s 			page 7
+
+
+ 266              		.loc 1 35 23 is_stmt 0
+ 267 016c 97070000 		la	a5,_ZN7KThread7runningE
+ 267      83B70700 
+ 268 0174 83B70700 		ld	a5,0(a5)
+  35:src/kernel/KSemaphore.cpp ****     if (val < (int)n) block();
+ 269              		.loc 1 35 38
+ 270 0178 23AEB702 		sw	a1,60(a5)
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 271              		.loc 1 36 5 is_stmt 1
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 272              		.loc 1 36 9 is_stmt 0
+ 273 017c 83270500 		lw	a5,0(a0)
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 274              		.loc 1 36 15
+ 275 0180 1B870500 		sext.w	a4,a1
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 276              		.loc 1 36 5
+ 277 0184 63CAE700 		blt	a5,a4,.L29
+  37:src/kernel/KSemaphore.cpp ****     return 0;
+ 278              		.loc 1 37 10 is_stmt 1
+  37:src/kernel/KSemaphore.cpp ****     return 0;
+ 279              		.loc 1 37 14 is_stmt 0
+ 280 0188 BB85B740 		subw	a1,a5,a1
+ 281              	.LVL20:
+ 282 018c 2320B500 		sw	a1,0(a0)
+ 283              	.LVL21:
+  38:src/kernel/KSemaphore.cpp **** }
+ 284              		.loc 1 38 5 is_stmt 1
+  39:src/kernel/KSemaphore.cpp **** 
+ 285              		.loc 1 39 1 is_stmt 0
+ 286 0190 13050000 		li	a0,0
+ 287              	.LVL22:
+ 288 0194 67800000 		ret
+ 289              	.LVL23:
+ 290              	.L29:
+  34:src/kernel/KSemaphore.cpp ****     KThread::running->blockedWaiting = n;
+ 291              		.loc 1 34 35 discriminator 1
+ 292 0198 130101FF 		addi	sp,sp,-16
+ 293              		.cfi_def_cfa_offset 16
+ 294 019c 23341100 		sd	ra,8(sp)
+ 295 01a0 23308100 		sd	s0,0(sp)
+ 296              		.cfi_offset 1, -8
+ 297              		.cfi_offset 8, -16
+ 298 01a4 13040101 		addi	s0,sp,16
+ 299              		.cfi_def_cfa 8, 0
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 300              		.loc 1 36 23 is_stmt 1 discriminator 1
+  36:src/kernel/KSemaphore.cpp ****     else val -= n;
+ 301              		.loc 1 36 28 is_stmt 0 discriminator 1
+ 302 01a8 97000000 		call	_ZN10KSemaphore5blockEv
+ 302      E7800000 
+ 303              	.LVL24:
+  38:src/kernel/KSemaphore.cpp **** }
+ 304              		.loc 1 38 5 is_stmt 1 discriminator 1
+  39:src/kernel/KSemaphore.cpp **** 
+ 305              		.loc 1 39 1 is_stmt 0 discriminator 1
+ 306 01b0 13050000 		li	a0,0
+GAS LISTING /tmp/cc7EenYK.s 			page 8
+
+
+ 307 01b4 83308100 		ld	ra,8(sp)
+ 308              		.cfi_restore 1
+ 309 01b8 03340100 		ld	s0,0(sp)
+ 310              		.cfi_restore 8
+ 311              		.cfi_def_cfa 2, 16
+ 312 01bc 13010101 		addi	sp,sp,16
+ 313              		.cfi_def_cfa_offset 0
+ 314 01c0 67800000 		jr	ra
+ 315              		.cfi_endproc
+ 316              	.LFE12:
+ 318              		.align	2
+ 319              		.globl	_ZN10KSemaphore7unblockEv
+ 321              	_ZN10KSemaphore7unblockEv:
+ 322              	.LFB15:
+  59:src/kernel/KSemaphore.cpp **** 
+  60:src/kernel/KSemaphore.cpp **** void KSemaphore::unblock() {
+ 323              		.loc 1 60 28 is_stmt 1
+ 324              		.cfi_startproc
+ 325              	.LVL25:
+ 326 01c4 130101FD 		addi	sp,sp,-48
+ 327              		.cfi_def_cfa_offset 48
+ 328 01c8 23341102 		sd	ra,40(sp)
+ 329 01cc 23308102 		sd	s0,32(sp)
+ 330 01d0 233C9100 		sd	s1,24(sp)
+ 331 01d4 23382101 		sd	s2,16(sp)
+ 332 01d8 23343101 		sd	s3,8(sp)
+ 333              		.cfi_offset 1, -8
+ 334              		.cfi_offset 8, -16
+ 335              		.cfi_offset 9, -24
+ 336              		.cfi_offset 18, -32
+ 337              		.cfi_offset 19, -40
+ 338 01dc 13040103 		addi	s0,sp,48
+ 339              		.cfi_def_cfa 8, 0
+ 340 01e0 13090500 		mv	s2,a0
+  61:src/kernel/KSemaphore.cpp ****     KThread* tek = blockedHead;
+ 341              		.loc 1 61 5
+ 342              		.loc 1 61 14 is_stmt 0
+ 343 01e4 83348500 		ld	s1,8(a0)
+ 344              	.LVL26:
+  62:src/kernel/KSemaphore.cpp ****     KThread* ptek = nullptr;
+ 345              		.loc 1 62 5 is_stmt 1
+ 346              		.loc 1 62 14 is_stmt 0
+ 347 01e8 93090000 		li	s3,0
+ 348 01ec 6F004003 		j	.L31
+ 349              	.LVL27:
+ 350              	.L39:
+ 351              	.LBB2:
+ 352              	.LBB3:
+  63:src/kernel/KSemaphore.cpp ****     while (tek && val > 0) {
+  64:src/kernel/KSemaphore.cpp ****         if ((int)tek->blockedWaiting <= val) {
+  65:src/kernel/KSemaphore.cpp ****             val -= tek->blockedWaiting;
+ 353              		.loc 1 65 13 is_stmt 1
+ 354              		.loc 1 65 17 is_stmt 0
+ 355 01f0 BB87E740 		subw	a5,a5,a4
+ 356 01f4 2320F900 		sw	a5,0(s2)
+  66:src/kernel/KSemaphore.cpp ****             Scheduler::put(tek);
+ 357              		.loc 1 66 13 is_stmt 1
+GAS LISTING /tmp/cc7EenYK.s 			page 9
+
+
+ 358              		.loc 1 66 27 is_stmt 0
+ 359 01f8 13850400 		mv	a0,s1
+ 360 01fc 97000000 		call	_ZN9Scheduler3putEP7KThread@plt
+ 360      E7800000 
+ 361              	.LVL28:
+  67:src/kernel/KSemaphore.cpp ****             if (!ptek) blockedHead = tek->nextBlocked;
+ 362              		.loc 1 67 13 is_stmt 1
+ 363 0204 63800904 		beqz	s3,.L38
+  68:src/kernel/KSemaphore.cpp ****             else ptek->nextBlocked = tek->nextBlocked;
+ 364              		.loc 1 68 18
+ 365              		.loc 1 68 43 is_stmt 0
+ 366 0208 83B78402 		ld	a5,40(s1)
+ 367              		.loc 1 68 36
+ 368 020c 23B4F902 		sd	a5,40(s3)
+ 369              	.L35:
+  69:src/kernel/KSemaphore.cpp ****             KThread* t = tek;
+ 370              		.loc 1 69 13 is_stmt 1
+ 371              	.LVL29:
+  70:src/kernel/KSemaphore.cpp ****             tek = tek->nextBlocked;
+ 372              		.loc 1 70 13
+ 373              		.loc 1 70 17 is_stmt 0
+ 374 0210 83B78402 		ld	a5,40(s1)
+ 375              	.LVL30:
+  71:src/kernel/KSemaphore.cpp ****             t->nextBlocked = nullptr;
+ 376              		.loc 1 71 13 is_stmt 1
+ 377              		.loc 1 71 28 is_stmt 0
+ 378 0214 23B40402 		sd	zero,40(s1)
+  72:src/kernel/KSemaphore.cpp ****             t->blockedWaiting = 0;
+ 379              		.loc 1 72 13 is_stmt 1
+ 380              		.loc 1 72 31 is_stmt 0
+ 381 0218 23AE0402 		sw	zero,60(s1)
+  70:src/kernel/KSemaphore.cpp ****             tek = tek->nextBlocked;
+ 382              		.loc 1 70 17
+ 383 021c 93840700 		mv	s1,a5
+ 384              	.LVL31:
+ 385              	.L31:
+ 386              	.LBE3:
+ 387              	.LBE2:
+  63:src/kernel/KSemaphore.cpp ****         if ((int)tek->blockedWaiting <= val) {
+ 388              		.loc 1 63 5 is_stmt 1
+  63:src/kernel/KSemaphore.cpp ****         if ((int)tek->blockedWaiting <= val) {
+ 389              		.loc 1 63 16
+ 390 0220 63880402 		beqz	s1,.L30
+  63:src/kernel/KSemaphore.cpp ****         if ((int)tek->blockedWaiting <= val) {
+ 391              		.loc 1 63 19 is_stmt 0 discriminator 1
+ 392 0224 83270900 		lw	a5,0(s2)
+  63:src/kernel/KSemaphore.cpp ****         if ((int)tek->blockedWaiting <= val) {
+ 393              		.loc 1 63 16 discriminator 1
+ 394 0228 6354F002 		blez	a5,.L30
+  64:src/kernel/KSemaphore.cpp ****             val -= tek->blockedWaiting;
+ 395              		.loc 1 64 9 is_stmt 1
+ 396              	.LBB5:
+  64:src/kernel/KSemaphore.cpp ****             val -= tek->blockedWaiting;
+ 397              		.loc 1 64 23 is_stmt 0
+ 398 022c 03A7C403 		lw	a4,60(s1)
+  64:src/kernel/KSemaphore.cpp ****             val -= tek->blockedWaiting;
+ 399              		.loc 1 64 13
+GAS LISTING /tmp/cc7EenYK.s 			page 10
+
+
+ 400 0230 9B060700 		sext.w	a3,a4
+  64:src/kernel/KSemaphore.cpp ****             val -= tek->blockedWaiting;
+ 401              		.loc 1 64 9
+ 402 0234 E3DED7FA 		bge	a5,a3,.L39
+  73:src/kernel/KSemaphore.cpp ****         }
+  74:src/kernel/KSemaphore.cpp ****         else {
+  75:src/kernel/KSemaphore.cpp ****             ptek = tek;
+ 403              		.loc 1 75 13 is_stmt 1
+ 404              	.LVL32:
+  76:src/kernel/KSemaphore.cpp ****             tek = tek->nextBlocked;
+ 405              		.loc 1 76 13
+  75:src/kernel/KSemaphore.cpp ****             tek = tek->nextBlocked;
+ 406              		.loc 1 75 18 is_stmt 0
+ 407 0238 93890400 		mv	s3,s1
+ 408              		.loc 1 76 17
+ 409 023c 83B48402 		ld	s1,40(s1)
+ 410              	.LVL33:
+ 411 0240 6FF01FFE 		j	.L31
+ 412              	.L38:
+ 413              	.LBB4:
+  67:src/kernel/KSemaphore.cpp ****             else ptek->nextBlocked = tek->nextBlocked;
+ 414              		.loc 1 67 24 is_stmt 1 discriminator 1
+  67:src/kernel/KSemaphore.cpp ****             else ptek->nextBlocked = tek->nextBlocked;
+ 415              		.loc 1 67 43 is_stmt 0 discriminator 1
+ 416 0244 83B78402 		ld	a5,40(s1)
+  67:src/kernel/KSemaphore.cpp ****             else ptek->nextBlocked = tek->nextBlocked;
+ 417              		.loc 1 67 36 discriminator 1
+ 418 0248 2334F900 		sd	a5,8(s2)
+ 419 024c 6FF05FFC 		j	.L35
+ 420              	.L30:
+ 421              	.LBE4:
+ 422              	.LBE5:
+  77:src/kernel/KSemaphore.cpp ****         }
+  78:src/kernel/KSemaphore.cpp ****     }
+  79:src/kernel/KSemaphore.cpp **** }
+ 423              		.loc 1 79 1
+ 424 0250 83308102 		ld	ra,40(sp)
+ 425              		.cfi_restore 1
+ 426 0254 03340102 		ld	s0,32(sp)
+ 427              		.cfi_restore 8
+ 428              		.cfi_def_cfa 2, 48
+ 429 0258 83348101 		ld	s1,24(sp)
+ 430              		.cfi_restore 9
+ 431              	.LVL34:
+ 432 025c 03390101 		ld	s2,16(sp)
+ 433              		.cfi_restore 18
+ 434              	.LVL35:
+ 435 0260 83398100 		ld	s3,8(sp)
+ 436              		.cfi_restore 19
+ 437              	.LVL36:
+ 438 0264 13010103 		addi	sp,sp,48
+ 439              		.cfi_def_cfa_offset 0
+ 440 0268 67800000 		jr	ra
+ 441              		.cfi_endproc
+ 442              	.LFE15:
+ 444              		.align	2
+ 445              		.globl	_ZN10KSemaphore6signalEv
+GAS LISTING /tmp/cc7EenYK.s 			page 11
+
+
+ 447              	_ZN10KSemaphore6signalEv:
+ 448              	.LFB11:
+  28:src/kernel/KSemaphore.cpp ****     val++;
+ 449              		.loc 1 28 26 is_stmt 1
+ 450              		.cfi_startproc
+ 451              	.LVL37:
+ 452 026c 130101FF 		addi	sp,sp,-16
+ 453              		.cfi_def_cfa_offset 16
+ 454 0270 23341100 		sd	ra,8(sp)
+ 455 0274 23308100 		sd	s0,0(sp)
+ 456              		.cfi_offset 1, -8
+ 457              		.cfi_offset 8, -16
+ 458 0278 13040101 		addi	s0,sp,16
+ 459              		.cfi_def_cfa 8, 0
+  29:src/kernel/KSemaphore.cpp ****     unblock();
+ 460              		.loc 1 29 5
+ 461 027c 03270500 		lw	a4,0(a0)
+  29:src/kernel/KSemaphore.cpp ****     unblock();
+ 462              		.loc 1 29 8 is_stmt 0
+ 463 0280 1B071700 		addiw	a4,a4,1
+ 464 0284 2320E500 		sw	a4,0(a0)
+  30:src/kernel/KSemaphore.cpp ****     return 0;
+ 465              		.loc 1 30 5 is_stmt 1
+  30:src/kernel/KSemaphore.cpp ****     return 0;
+ 466              		.loc 1 30 12 is_stmt 0
+ 467 0288 97000000 		call	_ZN10KSemaphore7unblockEv
+ 467      E7800000 
+ 468              	.LVL38:
+  31:src/kernel/KSemaphore.cpp **** }
+ 469              		.loc 1 31 5 is_stmt 1
+  32:src/kernel/KSemaphore.cpp **** 
+ 470              		.loc 1 32 1 is_stmt 0
+ 471 0290 13050000 		li	a0,0
+ 472 0294 83308100 		ld	ra,8(sp)
+ 473              		.cfi_restore 1
+ 474 0298 03340100 		ld	s0,0(sp)
+ 475              		.cfi_restore 8
+ 476              		.cfi_def_cfa 2, 16
+ 477 029c 13010101 		addi	sp,sp,16
+ 478              		.cfi_def_cfa_offset 0
+ 479 02a0 67800000 		jr	ra
+ 480              		.cfi_endproc
+ 481              	.LFE11:
+ 483              		.align	2
+ 484              		.globl	_ZN10KSemaphore7signalNEj
+ 486              	_ZN10KSemaphore7signalNEj:
+ 487              	.LFB13:
+  41:src/kernel/KSemaphore.cpp ****     val += n;
+ 488              		.loc 1 41 37 is_stmt 1
+ 489              		.cfi_startproc
+ 490              	.LVL39:
+ 491 02a4 130101FF 		addi	sp,sp,-16
+ 492              		.cfi_def_cfa_offset 16
+ 493 02a8 23341100 		sd	ra,8(sp)
+ 494 02ac 23308100 		sd	s0,0(sp)
+ 495              		.cfi_offset 1, -8
+ 496              		.cfi_offset 8, -16
+GAS LISTING /tmp/cc7EenYK.s 			page 12
+
+
+ 497 02b0 13040101 		addi	s0,sp,16
+ 498              		.cfi_def_cfa 8, 0
+  42:src/kernel/KSemaphore.cpp ****     unblock();
+ 499              		.loc 1 42 5
+  42:src/kernel/KSemaphore.cpp ****     unblock();
+ 500              		.loc 1 42 9 is_stmt 0
+ 501 02b4 03270500 		lw	a4,0(a0)
+ 502 02b8 3B07B700 		addw	a4,a4,a1
+ 503 02bc 2320E500 		sw	a4,0(a0)
+  43:src/kernel/KSemaphore.cpp ****     return 0;
+ 504              		.loc 1 43 5 is_stmt 1
+  43:src/kernel/KSemaphore.cpp ****     return 0;
+ 505              		.loc 1 43 12 is_stmt 0
+ 506 02c0 97000000 		call	_ZN10KSemaphore7unblockEv
+ 506      E7800000 
+ 507              	.LVL40:
+  44:src/kernel/KSemaphore.cpp **** }
+ 508              		.loc 1 44 5 is_stmt 1
+  45:src/kernel/KSemaphore.cpp **** 
+ 509              		.loc 1 45 1 is_stmt 0
+ 510 02c8 13050000 		li	a0,0
+ 511 02cc 83308100 		ld	ra,8(sp)
+ 512              		.cfi_restore 1
+ 513 02d0 03340100 		ld	s0,0(sp)
+ 514              		.cfi_restore 8
+ 515              		.cfi_def_cfa 2, 16
+ 516 02d4 13010101 		addi	sp,sp,16
+ 517              		.cfi_def_cfa_offset 0
+ 518 02d8 67800000 		jr	ra
+ 519              		.cfi_endproc
+ 520              	.LFE13:
+ 522              	.Letext0:
+ 523              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
+ 524              		.file 3 "src/kernel/../../h/kernel/../syscall_c.h"
+ 525              		.file 4 "src/kernel/../../h/kernel/KThread.h"
+ 526              		.file 5 "src/kernel/../../h/kernel/MemoryAllocator.h"
+ 527              		.file 6 "src/kernel/../../h/kernel/Scheduler.h"
+ 528              		.file 7 "src/kernel/../../h/kernel/KSemaphore.h"
+GAS LISTING /tmp/cc7EenYK.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 KSemaphore.cpp
+     /tmp/cc7EenYK.s:9      .text:0000000000000000 _ZN10KSemaphore7semOpenEPP4_semj
+     /tmp/cc7EenYK.s:13     .text:0000000000000000 .L0 
+     /tmp/cc7EenYK.s:15     .text:0000000000000000 .L0 
+     /tmp/cc7EenYK.s:16     .text:0000000000000004 .L0 
+     /tmp/cc7EenYK.s:21     .text:0000000000000014 .L0 
+     /tmp/cc7EenYK.s:22     .text:0000000000000014 .L0 
+     /tmp/cc7EenYK.s:23     .text:0000000000000014 .L0 
+     /tmp/cc7EenYK.s:24     .text:0000000000000014 .L0 
+     /tmp/cc7EenYK.s:26     .text:0000000000000018 .L0 
+     /tmp/cc7EenYK.s:30     .text:0000000000000020 .L0 
+     /tmp/cc7EenYK.s:31     .text:0000000000000020 .L0 
+     /tmp/cc7EenYK.s:38     .text:0000000000000034 .L0 
+     /tmp/cc7EenYK.s:40     .text:0000000000000038 .L0 
+     /tmp/cc7EenYK.s:43     .text:000000000000003c .L0 
+     /tmp/cc7EenYK.s:44     .text:000000000000003c .L0 
+     /tmp/cc7EenYK.s:45     .text:000000000000003c .L0 
+     /tmp/cc7EenYK.s:47     .text:0000000000000040 .L0 
+     /tmp/cc7EenYK.s:48     .text:0000000000000040 .L0 
+     /tmp/cc7EenYK.s:50     .text:0000000000000044 .L0 
+     /tmp/cc7EenYK.s:51     .text:0000000000000044 .L0 
+     /tmp/cc7EenYK.s:53     .text:0000000000000048 .L0 
+     /tmp/cc7EenYK.s:54     .text:0000000000000048 .L0 
+     /tmp/cc7EenYK.s:58     .text:000000000000004c .L0 
+     /tmp/cc7EenYK.s:59     .text:0000000000000050 .L0 
+     /tmp/cc7EenYK.s:60     .text:0000000000000050 .L0 
+     /tmp/cc7EenYK.s:62     .text:0000000000000054 .L0 
+     /tmp/cc7EenYK.s:63     .text:0000000000000054 .L0 
+     /tmp/cc7EenYK.s:65     .text:0000000000000058 .L0 
+     /tmp/cc7EenYK.s:68     .text:000000000000005c .L0 
+     /tmp/cc7EenYK.s:70     .text:0000000000000060 .L0 
+     /tmp/cc7EenYK.s:74     .text:0000000000000064 .L0 
+     /tmp/cc7EenYK.s:76     .text:0000000000000064 .L0 
+     /tmp/cc7EenYK.s:78     .text:000000000000006c .L0 
+     /tmp/cc7EenYK.s:84     .text:000000000000006c _ZN10KSemaphore8semCloseEP4_sem
+     /tmp/cc7EenYK.s:87     .text:000000000000006c .L0 
+     /tmp/cc7EenYK.s:89     .text:000000000000006c .L0 
+     /tmp/cc7EenYK.s:90     .text:0000000000000070 .L0 
+     /tmp/cc7EenYK.s:94     .text:000000000000007c .L0 
+     /tmp/cc7EenYK.s:95     .text:000000000000007c .L0 
+     /tmp/cc7EenYK.s:96     .text:000000000000007c .L0 
+     /tmp/cc7EenYK.s:98     .text:0000000000000080 .L0 
+     /tmp/cc7EenYK.s:101    .text:0000000000000084 .L0 
+     /tmp/cc7EenYK.s:102    .text:0000000000000084 .L0 
+     /tmp/cc7EenYK.s:105    .text:000000000000008c .L0 
+     /tmp/cc7EenYK.s:107    .text:0000000000000090 .L0 
+     /tmp/cc7EenYK.s:108    .text:0000000000000090 .L0 
+     /tmp/cc7EenYK.s:113    .text:000000000000009c .L0 
+     /tmp/cc7EenYK.s:115    .text:000000000000009c .L0 
+     /tmp/cc7EenYK.s:116    .text:000000000000009c .L0 
+     /tmp/cc7EenYK.s:117    .text:00000000000000a0 .L0 
+     /tmp/cc7EenYK.s:118    .text:00000000000000a0 .L0 
+     /tmp/cc7EenYK.s:120    .text:00000000000000a4 .L0 
+     /tmp/cc7EenYK.s:121    .text:00000000000000a4 .L0 
+     /tmp/cc7EenYK.s:123    .text:00000000000000a8 .L0 
+     /tmp/cc7EenYK.s:125    .text:00000000000000ac .L0 
+GAS LISTING /tmp/cc7EenYK.s 			page 14
+
+
+     /tmp/cc7EenYK.s:129    .text:00000000000000b0 .L0 
+     /tmp/cc7EenYK.s:131    .text:00000000000000b0 .L0 
+     /tmp/cc7EenYK.s:133    .text:00000000000000b8 .L0 
+     /tmp/cc7EenYK.s:139    .text:00000000000000b8 _ZN10KSemaphore5blockEv
+     /tmp/cc7EenYK.s:142    .text:00000000000000b8 .L0 
+     /tmp/cc7EenYK.s:144    .text:00000000000000b8 .L0 
+     /tmp/cc7EenYK.s:145    .text:00000000000000bc .L0 
+     /tmp/cc7EenYK.s:148    .text:00000000000000c4 .L0 
+     /tmp/cc7EenYK.s:149    .text:00000000000000c4 .L0 
+     /tmp/cc7EenYK.s:151    .text:00000000000000c8 .L0 
+     /tmp/cc7EenYK.s:153    .text:00000000000000c8 .L0 
+     /tmp/cc7EenYK.s:154    .text:00000000000000c8 .L0 
+     /tmp/cc7EenYK.s:157    .text:00000000000000d4 .L0 
+     /tmp/cc7EenYK.s:160    .text:00000000000000dc .L0 
+     /tmp/cc7EenYK.s:161    .text:00000000000000dc .L0 
+     /tmp/cc7EenYK.s:163    .text:00000000000000e0 .L0 
+     /tmp/cc7EenYK.s:165    .text:00000000000000e4 .L0 
+     /tmp/cc7EenYK.s:167    .text:00000000000000e8 .L0 
+     /tmp/cc7EenYK.s:169    .text:00000000000000ec .L0 
+     /tmp/cc7EenYK.s:170    .text:00000000000000ec .L0 
+     /tmp/cc7EenYK.s:172    .text:00000000000000f0 .L0 
+     /tmp/cc7EenYK.s:174    .text:00000000000000f4 .L0 
+     /tmp/cc7EenYK.s:177    .text:00000000000000f8 .L0 
+     /tmp/cc7EenYK.s:178    .text:00000000000000f8 .L0 
+     /tmp/cc7EenYK.s:181    .text:0000000000000104 .L0 
+     /tmp/cc7EenYK.s:182    .text:0000000000000104 .L0 
+     /tmp/cc7EenYK.s:185    .text:000000000000010c .L0 
+     /tmp/cc7EenYK.s:186    .text:0000000000000110 .L0 
+     /tmp/cc7EenYK.s:187    .text:0000000000000110 .L0 
+     /tmp/cc7EenYK.s:189    .text:0000000000000114 .L0 
+     /tmp/cc7EenYK.s:190    .text:0000000000000114 .L0 
+     /tmp/cc7EenYK.s:192    .text:0000000000000118 .L0 
+     /tmp/cc7EenYK.s:196    .text:000000000000011c .L0 
+     /tmp/cc7EenYK.s:198    .text:000000000000011c .L0 
+     /tmp/cc7EenYK.s:199    .text:000000000000011c .L0 
+     /tmp/cc7EenYK.s:201    .text:0000000000000120 .L0 
+     /tmp/cc7EenYK.s:203    .text:0000000000000128 .L0 
+     /tmp/cc7EenYK.s:209    .text:0000000000000128 _ZN10KSemaphore4waitEv
+     /tmp/cc7EenYK.s:212    .text:0000000000000128 .L0 
+     /tmp/cc7EenYK.s:214    .text:0000000000000128 .L0 
+     /tmp/cc7EenYK.s:215    .text:0000000000000128 .L0 
+     /tmp/cc7EenYK.s:216    .text:0000000000000128 .L0 
+     /tmp/cc7EenYK.s:218    .text:000000000000012c .L0 
+     /tmp/cc7EenYK.s:220    .text:0000000000000130 .L0 
+     /tmp/cc7EenYK.s:221    .text:0000000000000130 .L0 
+     /tmp/cc7EenYK.s:224    .text:0000000000000138 .L0 
+     /tmp/cc7EenYK.s:225    .text:0000000000000138 .L0 
+     /tmp/cc7EenYK.s:231    .text:0000000000000140 .L0 
+     /tmp/cc7EenYK.s:232    .text:0000000000000144 .L0 
+     /tmp/cc7EenYK.s:235    .text:000000000000014c .L0 
+     /tmp/cc7EenYK.s:236    .text:000000000000014c .L0 
+     /tmp/cc7EenYK.s:238    .text:0000000000000150 .L0 
+     /tmp/cc7EenYK.s:240    .text:0000000000000150 .L0 
+     /tmp/cc7EenYK.s:241    .text:0000000000000150 .L0 
+     /tmp/cc7EenYK.s:244    .text:0000000000000158 .L0 
+     /tmp/cc7EenYK.s:245    .text:0000000000000158 .L0 
+     /tmp/cc7EenYK.s:247    .text:0000000000000160 .L0 
+GAS LISTING /tmp/cc7EenYK.s 			page 15
+
+
+     /tmp/cc7EenYK.s:249    .text:0000000000000164 .L0 
+     /tmp/cc7EenYK.s:250    .text:0000000000000164 .L0 
+     /tmp/cc7EenYK.s:252    .text:0000000000000168 .L0 
+     /tmp/cc7EenYK.s:254    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:260    .text:000000000000016c _ZN10KSemaphore5waitNEj
+     /tmp/cc7EenYK.s:263    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:265    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:266    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:267    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:270    .text:0000000000000178 .L0 
+     /tmp/cc7EenYK.s:272    .text:000000000000017c .L0 
+     /tmp/cc7EenYK.s:273    .text:000000000000017c .L0 
+     /tmp/cc7EenYK.s:275    .text:0000000000000180 .L0 
+     /tmp/cc7EenYK.s:277    .text:0000000000000184 .L0 
+     /tmp/cc7EenYK.s:279    .text:0000000000000188 .L0 
+     /tmp/cc7EenYK.s:280    .text:0000000000000188 .L0 
+     /tmp/cc7EenYK.s:285    .text:0000000000000190 .L0 
+     /tmp/cc7EenYK.s:286    .text:0000000000000190 .L0 
+     /tmp/cc7EenYK.s:292    .text:0000000000000198 .L0 
+     /tmp/cc7EenYK.s:293    .text:000000000000019c .L0 
+     /tmp/cc7EenYK.s:296    .text:00000000000001a4 .L0 
+     /tmp/cc7EenYK.s:297    .text:00000000000001a4 .L0 
+     /tmp/cc7EenYK.s:299    .text:00000000000001a8 .L0 
+     /tmp/cc7EenYK.s:301    .text:00000000000001a8 .L0 
+     /tmp/cc7EenYK.s:302    .text:00000000000001a8 .L0 
+     /tmp/cc7EenYK.s:305    .text:00000000000001b0 .L0 
+     /tmp/cc7EenYK.s:306    .text:00000000000001b0 .L0 
+     /tmp/cc7EenYK.s:308    .text:00000000000001b8 .L0 
+     /tmp/cc7EenYK.s:310    .text:00000000000001bc .L0 
+     /tmp/cc7EenYK.s:311    .text:00000000000001bc .L0 
+     /tmp/cc7EenYK.s:313    .text:00000000000001c0 .L0 
+     /tmp/cc7EenYK.s:315    .text:00000000000001c4 .L0 
+     /tmp/cc7EenYK.s:321    .text:00000000000001c4 _ZN10KSemaphore7unblockEv
+     /tmp/cc7EenYK.s:324    .text:00000000000001c4 .L0 
+     /tmp/cc7EenYK.s:326    .text:00000000000001c4 .L0 
+     /tmp/cc7EenYK.s:327    .text:00000000000001c8 .L0 
+     /tmp/cc7EenYK.s:333    .text:00000000000001dc .L0 
+     /tmp/cc7EenYK.s:334    .text:00000000000001dc .L0 
+     /tmp/cc7EenYK.s:335    .text:00000000000001dc .L0 
+     /tmp/cc7EenYK.s:336    .text:00000000000001dc .L0 
+     /tmp/cc7EenYK.s:337    .text:00000000000001dc .L0 
+     /tmp/cc7EenYK.s:339    .text:00000000000001e0 .L0 
+     /tmp/cc7EenYK.s:342    .text:00000000000001e4 .L0 
+     /tmp/cc7EenYK.s:343    .text:00000000000001e4 .L0 
+     /tmp/cc7EenYK.s:346    .text:00000000000001e8 .L0 
+     /tmp/cc7EenYK.s:347    .text:00000000000001e8 .L0 
+     /tmp/cc7EenYK.s:354    .text:00000000000001f0 .L0 
+     /tmp/cc7EenYK.s:355    .text:00000000000001f0 .L0 
+     /tmp/cc7EenYK.s:358    .text:00000000000001f8 .L0 
+     /tmp/cc7EenYK.s:359    .text:00000000000001f8 .L0 
+     /tmp/cc7EenYK.s:363    .text:0000000000000204 .L0 
+     /tmp/cc7EenYK.s:365    .text:0000000000000208 .L0 
+     /tmp/cc7EenYK.s:366    .text:0000000000000208 .L0 
+     /tmp/cc7EenYK.s:368    .text:000000000000020c .L0 
+     /tmp/cc7EenYK.s:372    .text:0000000000000210 .L0 
+     /tmp/cc7EenYK.s:373    .text:0000000000000210 .L0 
+     /tmp/cc7EenYK.s:374    .text:0000000000000210 .L0 
+GAS LISTING /tmp/cc7EenYK.s 			page 16
+
+
+     /tmp/cc7EenYK.s:377    .text:0000000000000214 .L0 
+     /tmp/cc7EenYK.s:378    .text:0000000000000214 .L0 
+     /tmp/cc7EenYK.s:380    .text:0000000000000218 .L0 
+     /tmp/cc7EenYK.s:381    .text:0000000000000218 .L0 
+     /tmp/cc7EenYK.s:383    .text:000000000000021c .L0 
+     /tmp/cc7EenYK.s:389    .text:0000000000000220 .L0 
+     /tmp/cc7EenYK.s:390    .text:0000000000000220 .L0 
+     /tmp/cc7EenYK.s:392    .text:0000000000000224 .L0 
+     /tmp/cc7EenYK.s:394    .text:0000000000000228 .L0 
+     /tmp/cc7EenYK.s:397    .text:000000000000022c .L0 
+     /tmp/cc7EenYK.s:398    .text:000000000000022c .L0 
+     /tmp/cc7EenYK.s:400    .text:0000000000000230 .L0 
+     /tmp/cc7EenYK.s:402    .text:0000000000000234 .L0 
+     /tmp/cc7EenYK.s:405    .text:0000000000000238 .L0 
+     /tmp/cc7EenYK.s:406    .text:0000000000000238 .L0 
+     /tmp/cc7EenYK.s:407    .text:0000000000000238 .L0 
+     /tmp/cc7EenYK.s:409    .text:000000000000023c .L0 
+     /tmp/cc7EenYK.s:415    .text:0000000000000244 .L0 
+     /tmp/cc7EenYK.s:416    .text:0000000000000244 .L0 
+     /tmp/cc7EenYK.s:418    .text:0000000000000248 .L0 
+     /tmp/cc7EenYK.s:424    .text:0000000000000250 .L0 
+     /tmp/cc7EenYK.s:425    .text:0000000000000254 .L0 
+     /tmp/cc7EenYK.s:427    .text:0000000000000258 .L0 
+     /tmp/cc7EenYK.s:428    .text:0000000000000258 .L0 
+     /tmp/cc7EenYK.s:430    .text:000000000000025c .L0 
+     /tmp/cc7EenYK.s:433    .text:0000000000000260 .L0 
+     /tmp/cc7EenYK.s:436    .text:0000000000000264 .L0 
+     /tmp/cc7EenYK.s:439    .text:0000000000000268 .L0 
+     /tmp/cc7EenYK.s:441    .text:000000000000026c .L0 
+     /tmp/cc7EenYK.s:447    .text:000000000000026c _ZN10KSemaphore6signalEv
+     /tmp/cc7EenYK.s:450    .text:000000000000026c .L0 
+     /tmp/cc7EenYK.s:452    .text:000000000000026c .L0 
+     /tmp/cc7EenYK.s:453    .text:0000000000000270 .L0 
+     /tmp/cc7EenYK.s:456    .text:0000000000000278 .L0 
+     /tmp/cc7EenYK.s:457    .text:0000000000000278 .L0 
+     /tmp/cc7EenYK.s:459    .text:000000000000027c .L0 
+     /tmp/cc7EenYK.s:461    .text:000000000000027c .L0 
+     /tmp/cc7EenYK.s:463    .text:0000000000000280 .L0 
+     /tmp/cc7EenYK.s:466    .text:0000000000000288 .L0 
+     /tmp/cc7EenYK.s:467    .text:0000000000000288 .L0 
+     /tmp/cc7EenYK.s:470    .text:0000000000000290 .L0 
+     /tmp/cc7EenYK.s:471    .text:0000000000000290 .L0 
+     /tmp/cc7EenYK.s:473    .text:0000000000000298 .L0 
+     /tmp/cc7EenYK.s:475    .text:000000000000029c .L0 
+     /tmp/cc7EenYK.s:476    .text:000000000000029c .L0 
+     /tmp/cc7EenYK.s:478    .text:00000000000002a0 .L0 
+     /tmp/cc7EenYK.s:480    .text:00000000000002a4 .L0 
+     /tmp/cc7EenYK.s:486    .text:00000000000002a4 _ZN10KSemaphore7signalNEj
+     /tmp/cc7EenYK.s:489    .text:00000000000002a4 .L0 
+     /tmp/cc7EenYK.s:491    .text:00000000000002a4 .L0 
+     /tmp/cc7EenYK.s:492    .text:00000000000002a8 .L0 
+     /tmp/cc7EenYK.s:495    .text:00000000000002b0 .L0 
+     /tmp/cc7EenYK.s:496    .text:00000000000002b0 .L0 
+     /tmp/cc7EenYK.s:498    .text:00000000000002b4 .L0 
+     /tmp/cc7EenYK.s:500    .text:00000000000002b4 .L0 
+     /tmp/cc7EenYK.s:501    .text:00000000000002b4 .L0 
+     /tmp/cc7EenYK.s:505    .text:00000000000002c0 .L0 
+GAS LISTING /tmp/cc7EenYK.s 			page 17
+
+
+     /tmp/cc7EenYK.s:506    .text:00000000000002c0 .L0 
+     /tmp/cc7EenYK.s:509    .text:00000000000002c8 .L0 
+     /tmp/cc7EenYK.s:510    .text:00000000000002c8 .L0 
+     /tmp/cc7EenYK.s:512    .text:00000000000002d0 .L0 
+     /tmp/cc7EenYK.s:514    .text:00000000000002d4 .L0 
+     /tmp/cc7EenYK.s:515    .text:00000000000002d4 .L0 
+     /tmp/cc7EenYK.s:517    .text:00000000000002d8 .L0 
+     /tmp/cc7EenYK.s:519    .text:00000000000002dc .L0 
+     /tmp/cc7EenYK.s:529    .text:00000000000002dc .L0 
+     /tmp/cc7EenYK.s:154    .text:00000000000000c8 .L0 
+     /tmp/cc7EenYK.s:178    .text:00000000000000f8 .L0 
+     /tmp/cc7EenYK.s:267    .text:000000000000016c .L0 
+     /tmp/cc7EenYK.s:73     .text:0000000000000064 .L3
+     /tmp/cc7EenYK.s:56     .text:000000000000004c .L2
+     /tmp/cc7EenYK.s:128    .text:00000000000000b0 .L7
+     /tmp/cc7EenYK.s:114    .text:000000000000009c .L6
+     /tmp/cc7EenYK.s:195    .text:000000000000011c .L13
+     /tmp/cc7EenYK.s:175    .text:00000000000000f8 .L11
+     /tmp/cc7EenYK.s:229    .text:0000000000000140 .L21
+     /tmp/cc7EenYK.s:290    .text:0000000000000198 .L29
+     /tmp/cc7EenYK.s:385    .text:0000000000000220 .L31
+     /tmp/cc7EenYK.s:412    .text:0000000000000244 .L38
+     /tmp/cc7EenYK.s:420    .text:0000000000000250 .L30
+     /tmp/cc7EenYK.s:350    .text:00000000000001f0 .L39
+     /tmp/cc7EenYK.s:369    .text:0000000000000210 .L35
+     /tmp/cc7EenYK.s:1471   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cc7EenYK.s:2652   .debug_str:000000000000051e .LASF97
+     /tmp/cc7EenYK.s:2522   .debug_str:0000000000000155 .LASF98
+     /tmp/cc7EenYK.s:2508   .debug_str:00000000000000da .LASF99
+     /tmp/cc7EenYK.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cc7EenYK.s:522    .text:00000000000002dc .Letext0
+     /tmp/cc7EenYK.s:2478   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cc7EenYK.s:2596   .debug_str:000000000000037d .LASF0
+     /tmp/cc7EenYK.s:2604   .debug_str:00000000000003b5 .LASF1
+     /tmp/cc7EenYK.s:2580   .debug_str:0000000000000312 .LASF2
+     /tmp/cc7EenYK.s:2558   .debug_str:0000000000000269 .LASF4
+     /tmp/cc7EenYK.s:2636   .debug_str:00000000000004bd .LASF3
+     /tmp/cc7EenYK.s:2500   .debug_str:00000000000000a7 .LASF5
+     /tmp/cc7EenYK.s:2520   .debug_str:000000000000014e .LASF6
+     /tmp/cc7EenYK.s:2608   .debug_str:00000000000003cf .LASF7
+     /tmp/cc7EenYK.s:2594   .debug_str:000000000000036a .LASF8
+     /tmp/cc7EenYK.s:2664   .debug_str:000000000000061c .LASF9
+     /tmp/cc7EenYK.s:2544   .debug_str:00000000000001e0 .LASF10
+     /tmp/cc7EenYK.s:2618   .debug_str:000000000000042b .LASF11
+     /tmp/cc7EenYK.s:2654   .debug_str:00000000000005e2 .LASF12
+     /tmp/cc7EenYK.s:2504   .debug_str:00000000000000b6 .LASF13
+     /tmp/cc7EenYK.s:2486   .debug_str:0000000000000029 .LASF14
+     /tmp/cc7EenYK.s:2510   .debug_str:00000000000000f6 .LASF15
+     /tmp/cc7EenYK.s:2628   .debug_str:000000000000047a .LASF16
+     /tmp/cc7EenYK.s:2518   .debug_str:0000000000000138 .LASF17
+     /tmp/cc7EenYK.s:2480   .debug_str:0000000000000000 .LASF18
+     /tmp/cc7EenYK.s:2554   .debug_str:000000000000025c .LASF20
+     /tmp/cc7EenYK.s:2530   .debug_str:0000000000000196 .LASF19
+     /tmp/cc7EenYK.s:2556   .debug_str:0000000000000264 .LASF21
+     /tmp/cc7EenYK.s:2528   .debug_str:000000000000018e .LASF38
+     /tmp/cc7EenYK.s:2490   .debug_str:000000000000003f .LASF22
+     /tmp/cc7EenYK.s:2546   .debug_str:00000000000001ee .LASF24
+GAS LISTING /tmp/cc7EenYK.s 			page 18
+
+
+     /tmp/cc7EenYK.s:2670   .debug_str:0000000000000664 .LASF52
+     /tmp/cc7EenYK.s:2614   .debug_str:0000000000000408 .LASF54
+     /tmp/cc7EenYK.s:2602   .debug_str:00000000000003af .LASF23
+     /tmp/cc7EenYK.s:2658   .debug_str:00000000000005f6 .LASF25
+     /tmp/cc7EenYK.s:2560   .debug_str:0000000000000270 .LASF42
+     /tmp/cc7EenYK.s:2592   .debug_str:0000000000000354 .LASF44
+     /tmp/cc7EenYK.s:2590   .debug_str:000000000000034e .LASF77
+     /tmp/cc7EenYK.s:2484   .debug_str:0000000000000015 .LASF79
+     /tmp/cc7EenYK.s:2524   .debug_str:000000000000016f .LASF26
+     /tmp/cc7EenYK.s:2582   .debug_str:0000000000000320 .LASF27
+     /tmp/cc7EenYK.s:2598   .debug_str:000000000000038a .LASF28
+     /tmp/cc7EenYK.s:2532   .debug_str:000000000000019c .LASF29
+     /tmp/cc7EenYK.s:2566   .debug_str:000000000000028a .LASF30
+     /tmp/cc7EenYK.s:2572   .debug_str:00000000000002a9 .LASF56
+     /tmp/cc7EenYK.s:2634   .debug_str:00000000000004b2 .LASF31
+     /tmp/cc7EenYK.s:2550   .debug_str:0000000000000240 .LASF32
+     /tmp/cc7EenYK.s:2680   .debug_str:00000000000006bd .LASF33
+     /tmp/cc7EenYK.s:2562   .debug_str:0000000000000278 .LASF34
+     /tmp/cc7EenYK.s:2612   .debug_str:00000000000003fb .LASF35
+     /tmp/cc7EenYK.s:2662   .debug_str:0000000000000612 .LASF36
+     /tmp/cc7EenYK.s:2552   .debug_str:000000000000024d .LASF37
+     /tmp/cc7EenYK.s:2644   .debug_str:0000000000000503 .LASF58
+     /tmp/cc7EenYK.s:2668   .debug_str:000000000000064c .LASF60
+     /tmp/cc7EenYK.s:2620   .debug_str:000000000000043a .LASF62
+     /tmp/cc7EenYK.s:2576   .debug_str:00000000000002e8 .LASF39
+     /tmp/cc7EenYK.s:2536   .debug_str:00000000000001a9 .LASF100
+     /tmp/cc7EenYK.s:2648   .debug_str:0000000000000512 .LASF40
+     /tmp/cc7EenYK.s:2682   .debug_str:00000000000006c7 .LASF41
+     /tmp/cc7EenYK.s:2494   .debug_str:000000000000006c .LASF43
+     /tmp/cc7EenYK.s:2622   .debug_str:0000000000000444 .LASF45
+     /tmp/cc7EenYK.s:2588   .debug_str:0000000000000345 .LASF46
+     /tmp/cc7EenYK.s:2666   .debug_str:000000000000062c .LASF47
+     /tmp/cc7EenYK.s:2586   .debug_str:000000000000033d .LASF48
+     /tmp/cc7EenYK.s:2492   .debug_str:000000000000004c .LASF49
+     /tmp/cc7EenYK.s:2516   .debug_str:000000000000012f .LASF50
+     /tmp/cc7EenYK.s:2676   .debug_str:000000000000067d .LASF51
+     /tmp/cc7EenYK.s:2538   .debug_str:00000000000001b1 .LASF53
+     /tmp/cc7EenYK.s:2512   .debug_str:0000000000000102 .LASF55
+     /tmp/cc7EenYK.s:2526   .debug_str:0000000000000175 .LASF57
+     /tmp/cc7EenYK.s:2674   .debug_str:0000000000000674 .LASF59
+     /tmp/cc7EenYK.s:2574   .debug_str:00000000000002b9 .LASF61
+     /tmp/cc7EenYK.s:2606   .debug_str:00000000000003c8 .LASF63
+     /tmp/cc7EenYK.s:2584   .debug_str:0000000000000334 .LASF64
+     /tmp/cc7EenYK.s:2640   .debug_str:00000000000004e1 .LASF65
+     /tmp/cc7EenYK.s:2506   .debug_str:00000000000000c6 .LASF101
+     /tmp/cc7EenYK.s:2632   .debug_str:0000000000000496 .LASF102
+     /tmp/cc7EenYK.s:2630   .debug_str:0000000000000490 .LASF66
+     /tmp/cc7EenYK.s:2498   .debug_str:0000000000000091 .LASF67
+     /tmp/cc7EenYK.s:2650   .debug_str:0000000000000517 .LASF68
+     /tmp/cc7EenYK.s:2638   .debug_str:00000000000004cf .LASF69
+     /tmp/cc7EenYK.s:2570   .debug_str:000000000000029f .LASF70
+     /tmp/cc7EenYK.s:2540   .debug_str:00000000000001bf .LASF71
+     /tmp/cc7EenYK.s:2624   .debug_str:0000000000000467 .LASF72
+     /tmp/cc7EenYK.s:2660   .debug_str:000000000000060a .LASF73
+     /tmp/cc7EenYK.s:2548   .debug_str:000000000000021f .LASF74
+     /tmp/cc7EenYK.s:2616   .debug_str:0000000000000422 .LASF75
+     /tmp/cc7EenYK.s:2678   .debug_str:000000000000069d .LASF76
+GAS LISTING /tmp/cc7EenYK.s 			page 19
+
+
+     /tmp/cc7EenYK.s:2534   .debug_str:00000000000001a4 .LASF78
+     /tmp/cc7EenYK.s:2542   .debug_str:00000000000001c9 .LASF80
+     /tmp/cc7EenYK.s:2514   .debug_str:0000000000000128 .LASF81
+     /tmp/cc7EenYK.s:2610   .debug_str:00000000000003e2 .LASF82
+     /tmp/cc7EenYK.s:2488   .debug_str:0000000000000039 .LASF83
+     /tmp/cc7EenYK.s:2642   .debug_str:00000000000004eb .LASF84
+     /tmp/cc7EenYK.s:2626   .debug_str:0000000000000472 .LASF85
+     /tmp/cc7EenYK.s:2496   .debug_str:0000000000000077 .LASF86
+     /tmp/cc7EenYK.s:2564   .debug_str:0000000000000284 .LASF87
+     /tmp/cc7EenYK.s:2600   .debug_str:0000000000000397 .LASF88
+     /tmp/cc7EenYK.s:2502   .debug_str:00000000000000ae .LASF89
+     /tmp/cc7EenYK.s:2578   .debug_str:00000000000002f8 .LASF90
+     /tmp/cc7EenYK.s:2482   .debug_str:0000000000000009 .LASF91
+     /tmp/cc7EenYK.s:2568   .debug_str:0000000000000293 .LASF92
+     /tmp/cc7EenYK.s:322    .text:00000000000001c4 .LFB15
+     /tmp/cc7EenYK.s:442    .text:000000000000026c .LFE15
+     /tmp/cc7EenYK.s:2672   .debug_str:000000000000066f .LASF94
+     /tmp/cc7EenYK.s:2198   .debug_loc:0000000000000000 .LLST8
+     /tmp/cc7EenYK.s:2216   .debug_loc:000000000000004c .LLST9
+     /tmp/cc7EenYK.s:2656   .debug_str:00000000000005f1 .LASF93
+     /tmp/cc7EenYK.s:2240   .debug_loc:00000000000000bc .LLST10
+     /tmp/cc7EenYK.s:2470   .debug_ranges:0000000000000000 .Ldebug_ranges0
+     /tmp/cc7EenYK.s:2260   .debug_loc:0000000000000119 .LLST11
+     /tmp/cc7EenYK.s:361    .text:0000000000000204 .LVL28
+     /tmp/cc7EenYK.s:140    .text:00000000000000b8 .LFB14
+     /tmp/cc7EenYK.s:204    .text:0000000000000128 .LFE14
+     /tmp/cc7EenYK.s:2267   .debug_loc:000000000000013c .LLST4
+     /tmp/cc7EenYK.s:183    .text:000000000000010c .LVL13
+     /tmp/cc7EenYK.s:487    .text:00000000000002a4 .LFB13
+     /tmp/cc7EenYK.s:520    .text:00000000000002dc .LFE13
+     /tmp/cc7EenYK.s:2285   .debug_loc:0000000000000188 .LLST13
+     /tmp/cc7EenYK.s:2299   .debug_loc:00000000000001c1 .LLST14
+     /tmp/cc7EenYK.s:507    .text:00000000000002c8 .LVL40
+     /tmp/cc7EenYK.s:261    .text:000000000000016c .LFB12
+     /tmp/cc7EenYK.s:316    .text:00000000000001c4 .LFE12
+     /tmp/cc7EenYK.s:2313   .debug_loc:00000000000001fa .LLST6
+     /tmp/cc7EenYK.s:2338   .debug_loc:000000000000025c .LLST7
+     /tmp/cc7EenYK.s:303    .text:00000000000001b0 .LVL24
+     /tmp/cc7EenYK.s:448    .text:000000000000026c .LFB11
+     /tmp/cc7EenYK.s:481    .text:00000000000002a4 .LFE11
+     /tmp/cc7EenYK.s:2360   .debug_loc:00000000000002bb .LLST12
+     /tmp/cc7EenYK.s:468    .text:0000000000000290 .LVL38
+     /tmp/cc7EenYK.s:210    .text:0000000000000128 .LFB10
+     /tmp/cc7EenYK.s:255    .text:000000000000016c .LFE10
+     /tmp/cc7EenYK.s:2374   .debug_loc:00000000000002f4 .LLST5
+     /tmp/cc7EenYK.s:242    .text:0000000000000158 .LVL18
+     /tmp/cc7EenYK.s:85     .text:000000000000006c .LFB9
+     /tmp/cc7EenYK.s:134    .text:00000000000000b8 .LFE9
+     /tmp/cc7EenYK.s:2646   .debug_str:000000000000050b .LASF95
+     /tmp/cc7EenYK.s:2399   .debug_loc:0000000000000356 .LLST3
+     /tmp/cc7EenYK.s:103    .text:000000000000008c .LVL9
+     /tmp/cc7EenYK.s:10     .text:0000000000000000 .LFB8
+     /tmp/cc7EenYK.s:79     .text:000000000000006c .LFE8
+     /tmp/cc7EenYK.s:2414   .debug_loc:000000000000039f .LLST0
+     /tmp/cc7EenYK.s:2684   .debug_str:00000000000006cc .LASF96
+     /tmp/cc7EenYK.s:2436   .debug_loc:00000000000003fe .LLST1
+     /tmp/cc7EenYK.s:2450   .debug_loc:0000000000000437 .LLST2
+GAS LISTING /tmp/cc7EenYK.s 			page 20
+
+
+     /tmp/cc7EenYK.s:34     .text:000000000000002c .LVL2
+     /tmp/cc7EenYK.s:36     .text:0000000000000034 .LVL3
+     /tmp/cc7EenYK.s:325    .text:00000000000001c4 .LVL25
+     /tmp/cc7EenYK.s:349    .text:00000000000001f0 .LVL27
+     /tmp/cc7EenYK.s:434    .text:0000000000000260 .LVL35
+     /tmp/cc7EenYK.s:344    .text:00000000000001e8 .LVL26
+     /tmp/cc7EenYK.s:375    .text:0000000000000214 .LVL30
+     /tmp/cc7EenYK.s:384    .text:0000000000000220 .LVL31
+     /tmp/cc7EenYK.s:404    .text:0000000000000238 .LVL32
+     /tmp/cc7EenYK.s:410    .text:0000000000000240 .LVL33
+     /tmp/cc7EenYK.s:431    .text:000000000000025c .LVL34
+     /tmp/cc7EenYK.s:437    .text:0000000000000264 .LVL36
+     /tmp/cc7EenYK.s:371    .text:0000000000000210 .LVL29
+     /tmp/cc7EenYK.s:143    .text:00000000000000b8 .LVL12
+     /tmp/cc7EenYK.s:194    .text:000000000000011c .LVL14
+     /tmp/cc7EenYK.s:490    .text:00000000000002a4 .LVL39
+     /tmp/cc7EenYK.s:264    .text:000000000000016c .LVL19
+     /tmp/cc7EenYK.s:287    .text:0000000000000194 .LVL22
+     /tmp/cc7EenYK.s:289    .text:0000000000000198 .LVL23
+     /tmp/cc7EenYK.s:281    .text:000000000000018c .LVL20
+     /tmp/cc7EenYK.s:283    .text:0000000000000190 .LVL21
+     /tmp/cc7EenYK.s:451    .text:000000000000026c .LVL37
+     /tmp/cc7EenYK.s:213    .text:0000000000000128 .LVL15
+     /tmp/cc7EenYK.s:226    .text:000000000000013c .LVL16
+     /tmp/cc7EenYK.s:228    .text:0000000000000140 .LVL17
+     /tmp/cc7EenYK.s:88     .text:000000000000006c .LVL8
+     /tmp/cc7EenYK.s:112    .text:000000000000009c .LVL10
+     /tmp/cc7EenYK.s:127    .text:00000000000000b0 .LVL11
+     /tmp/cc7EenYK.s:14     .text:0000000000000000 .LVL0
+     /tmp/cc7EenYK.s:32     .text:0000000000000024 .LVL1
+     /tmp/cc7EenYK.s:66     .text:0000000000000058 .LVL6
+     /tmp/cc7EenYK.s:72     .text:0000000000000064 .LVL7
+     /tmp/cc7EenYK.s:42     .text:000000000000003c .LVL4
+     /tmp/cc7EenYK.s:55     .text:000000000000004c .LVL5
+     /tmp/cc7EenYK.s:530    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/cc7EenYK.s:352    .text:00000000000001f0 .LBB3
+     /tmp/cc7EenYK.s:386    .text:0000000000000220 .LBE3
+     /tmp/cc7EenYK.s:413    .text:0000000000000244 .LBB4
+     /tmp/cc7EenYK.s:421    .text:0000000000000250 .LBE4
+
+UNDEFINED SYMBOLS
+_ZN15MemoryAllocator8blockifyEm
+_ZN15MemoryAllocator8memAllocEm
+_ZN15MemoryAllocator7memFreeEPv
+_ZN7KThread7runningE
+_ZN9Scheduler5yieldEv
+_ZN9Scheduler3putEP7KThread

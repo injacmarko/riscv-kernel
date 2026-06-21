@@ -2,10 +2,44 @@
 #include "../../h/kernel/Scheduler.h"
 #include "../../h/kernel/MemoryAllocator.h"
 
+KThread* KThread::sleepingHead = nullptr;
 KThread* KThread::running = nullptr;
 time_t KThread::timeLeft = 0;
-
 int KThread::lockLevel = 0;
+
+int KThread::sleep(time_t time) {
+    if (time == 0) return -1;
+    KThread* tek = sleepingHead;
+    KThread* ptek = nullptr;
+    while (tek && tek->sleepTime < time) {
+        time -= tek->sleepTime;
+        ptek = tek;
+        tek = tek->nextSleeping;
+    }
+
+    if (!ptek) sleepingHead = running;
+    else ptek->nextSleeping = running;
+    running->nextSleeping = tek;
+
+    running->sleepTime = time;
+    if (tek) tek->sleepTime -= time;
+
+    running = nullptr;
+    Scheduler::yield();
+    return 0;
+}
+
+void KThread::tryWake() {
+    if (!sleepingHead) return;
+    sleepingHead->sleepTime--;
+    while (sleepingHead && sleepingHead->sleepTime == 0) {
+        KThread* t = sleepingHead;
+        sleepingHead = sleepingHead->nextSleeping;
+        t->nextSleeping = nullptr;
+
+        Scheduler::put(sleepingHead);
+    }
+}
 
 void KThread::wrapper(KThread* t) {
     t->startRoutine(t->arg);
@@ -34,6 +68,8 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     t->arg = arg;
     t->nextReady = nullptr;
     t->nextBlocked = nullptr;
+    t->nextSleeping = nullptr;
+    t->sleepTime = 0;
 
     uint64 sstatus = (1 << 5);
 

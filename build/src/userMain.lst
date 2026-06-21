@@ -1,0 +1,807 @@
+GAS LISTING /tmp/cc6jvg9p.s 			page 1
+
+
+   1              		.file	"userMain.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_Z1aPv
+   9              	_Z1aPv:
+  10              	.LFB0:
+  11              		.file 1 "src/userMain.cpp"
+   1:src/userMain.cpp **** #include "../h/syscall_c.h"
+   2:src/userMain.cpp **** #include "../lib/console.h"
+   3:src/userMain.cpp **** 
+   4:src/userMain.cpp **** static int x, y, z;
+   5:src/userMain.cpp **** static sem_t mutex, xyReady, zReady, finished;
+   6:src/userMain.cpp **** 
+   7:src/userMain.cpp **** void a(void*) {
+  12              		.loc 1 7 15
+  13              		.cfi_startproc
+  14 0000 130101FE 		addi	sp,sp,-32
+  15              		.cfi_def_cfa_offset 32
+  16 0004 233C1100 		sd	ra,24(sp)
+  17 0008 23388100 		sd	s0,16(sp)
+  18 000c 23349100 		sd	s1,8(sp)
+  19 0010 23302101 		sd	s2,0(sp)
+  20              		.cfi_offset 1, -8
+  21              		.cfi_offset 8, -16
+  22              		.cfi_offset 9, -24
+  23              		.cfi_offset 18, -32
+  24 0014 13040102 		addi	s0,sp,32
+  25              		.cfi_def_cfa 8, 0
+   8:src/userMain.cpp ****     for (int i = 0; i < 20; i++) {
+  26              		.loc 1 8 5
+  27              	.LVL0:
+  28              	.LBB2:
+  29              		.loc 1 8 14 is_stmt 0
+  30 0018 13090000 		li	s2,0
+  31 001c 6F008007 		j	.L3
+  32              	.LVL1:
+  33              	.L5:
+   9:src/userMain.cpp ****         sem_wait(zReady);
+  34              		.loc 1 9 9 is_stmt 1 discriminator 2
+  35              		.loc 1 9 17 is_stmt 0 discriminator 2
+  36 0020 97040000 		lla	s1,.LANCHOR0
+  36      93840400 
+  37 0028 03B50400 		ld	a0,0(s1)
+  38 002c 97000000 		call	sem_wait@plt
+  38      E7800000 
+  39              	.LVL2:
+  10:src/userMain.cpp ****         sem_wait(mutex);
+  40              		.loc 1 10 9 is_stmt 1 discriminator 2
+  41              		.loc 1 10 17 is_stmt 0 discriminator 2
+  42 0034 03B58400 		ld	a0,8(s1)
+  43 0038 97000000 		call	sem_wait@plt
+  43      E7800000 
+  44              	.LVL3:
+  11:src/userMain.cpp ****         x = i;
+GAS LISTING /tmp/cc6jvg9p.s 			page 2
+
+
+  45              		.loc 1 11 9 is_stmt 1 discriminator 2
+  46              		.loc 1 11 11 is_stmt 0 discriminator 2
+  47 0040 23A82401 		sw	s2,16(s1)
+  12:src/userMain.cpp ****         y = 10;
+  48              		.loc 1 12 9 is_stmt 1 discriminator 2
+  49              		.loc 1 12 11 is_stmt 0 discriminator 2
+  50 0044 9307A000 		li	a5,10
+  51 0048 23AAF400 		sw	a5,20(s1)
+  13:src/userMain.cpp ****         __putc('x');
+  52              		.loc 1 13 9 is_stmt 1 discriminator 2
+  53              		.loc 1 13 15 is_stmt 0 discriminator 2
+  54 004c 13058007 		li	a0,120
+  55 0050 97000000 		call	__putc@plt
+  55      E7800000 
+  56              	.LVL4:
+  14:src/userMain.cpp ****         __putc(x+48);
+  57              		.loc 1 14 9 is_stmt 1 discriminator 2
+  58              		.loc 1 14 15 is_stmt 0 discriminator 2
+  59 0058 03A50401 		lw	a0,16(s1)
+  60 005c 1B050503 		addiw	a0,a0,48
+  61 0060 1375F50F 		andi	a0,a0,0xff
+  62 0064 97000000 		call	__putc@plt
+  62      E7800000 
+  63              	.LVL5:
+  15:src/userMain.cpp ****         __putc('\n');
+  64              		.loc 1 15 9 is_stmt 1 discriminator 2
+  65              		.loc 1 15 15 is_stmt 0 discriminator 2
+  66 006c 1305A000 		li	a0,10
+  67 0070 97000000 		call	__putc@plt
+  67      E7800000 
+  68              	.LVL6:
+  16:src/userMain.cpp ****         sem_signal(mutex);
+  69              		.loc 1 16 9 is_stmt 1 discriminator 2
+  70              		.loc 1 16 19 is_stmt 0 discriminator 2
+  71 0078 03B58400 		ld	a0,8(s1)
+  72 007c 97000000 		call	sem_signal@plt
+  72      E7800000 
+  73              	.LVL7:
+  17:src/userMain.cpp ****         sem_signal(xyReady);
+  74              		.loc 1 17 9 is_stmt 1 discriminator 2
+  75              		.loc 1 17 19 is_stmt 0 discriminator 2
+  76 0084 03B58401 		ld	a0,24(s1)
+  77 0088 97000000 		call	sem_signal@plt
+  77      E7800000 
+  78              	.LVL8:
+   8:src/userMain.cpp ****         sem_wait(zReady);
+  79              		.loc 1 8 5 is_stmt 1 discriminator 2
+  80 0090 1B091900 		addiw	s2,s2,1
+  81              	.LVL9:
+  82              	.L3:
+   8:src/userMain.cpp ****         sem_wait(zReady);
+  83              		.loc 1 8 23 discriminator 3
+  84 0094 93073001 		li	a5,19
+  85 0098 E3D427F9 		ble	s2,a5,.L5
+  86              	.LBE2:
+  18:src/userMain.cpp ****         //time_sleep(10);
+  19:src/userMain.cpp ****     }
+GAS LISTING /tmp/cc6jvg9p.s 			page 3
+
+
+  20:src/userMain.cpp ****     sem_signal_n(finished, 2);
+  87              		.loc 1 20 5
+  88              		.loc 1 20 17 is_stmt 0
+  89 009c 93052000 		li	a1,2
+  90 00a0 17050000 		ld	a0,.LANCHOR0+32
+  90      03350500 
+  91 00a8 97000000 		call	sem_signal_n@plt
+  91      E7800000 
+  92              	.LVL10:
+  21:src/userMain.cpp **** }
+  93              		.loc 1 21 1
+  94 00b0 83308101 		ld	ra,24(sp)
+  95              		.cfi_restore 1
+  96 00b4 03340101 		ld	s0,16(sp)
+  97              		.cfi_restore 8
+  98              		.cfi_def_cfa 2, 32
+  99 00b8 83348100 		ld	s1,8(sp)
+ 100              		.cfi_restore 9
+ 101 00bc 03390100 		ld	s2,0(sp)
+ 102              		.cfi_restore 18
+ 103              	.LVL11:
+ 104 00c0 13010102 		addi	sp,sp,32
+ 105              		.cfi_def_cfa_offset 0
+ 106 00c4 67800000 		jr	ra
+ 107              		.cfi_endproc
+ 108              	.LFE0:
+ 110              		.align	2
+ 111              		.globl	_Z1bPv
+ 113              	_Z1bPv:
+ 114              	.LFB1:
+  22:src/userMain.cpp **** 
+  23:src/userMain.cpp **** void b(void*) {
+ 115              		.loc 1 23 15 is_stmt 1
+ 116              		.cfi_startproc
+ 117 00c8 130101FE 		addi	sp,sp,-32
+ 118              		.cfi_def_cfa_offset 32
+ 119 00cc 233C1100 		sd	ra,24(sp)
+ 120 00d0 23388100 		sd	s0,16(sp)
+ 121 00d4 23349100 		sd	s1,8(sp)
+ 122 00d8 23302101 		sd	s2,0(sp)
+ 123              		.cfi_offset 1, -8
+ 124              		.cfi_offset 8, -16
+ 125              		.cfi_offset 9, -24
+ 126              		.cfi_offset 18, -32
+ 127 00dc 13040102 		addi	s0,sp,32
+ 128              		.cfi_def_cfa 8, 0
+  24:src/userMain.cpp ****     for (int i = 0; i < 20; i++) {
+ 129              		.loc 1 24 5
+ 130              	.LVL12:
+ 131              	.LBB3:
+ 132              		.loc 1 24 14 is_stmt 0
+ 133 00e0 13090000 		li	s2,0
+ 134 00e4 6F004004 		j	.L10
+ 135              	.LVL13:
+ 136              	.L8:
+  25:src/userMain.cpp ****         sem_wait(xyReady);
+  26:src/userMain.cpp ****         sem_wait(mutex);
+GAS LISTING /tmp/cc6jvg9p.s 			page 4
+
+
+  27:src/userMain.cpp ****         z = x + y;
+  28:src/userMain.cpp ****         __putc('z');
+  29:src/userMain.cpp ****         if (z >= 10) {
+  30:src/userMain.cpp ****             __putc(z/10+48);
+  31:src/userMain.cpp ****             __putc(z%10+48);
+  32:src/userMain.cpp ****         }
+  33:src/userMain.cpp ****         else __putc(z+48);
+ 137              		.loc 1 33 14 is_stmt 1
+ 138              		.loc 1 33 20 is_stmt 0
+ 139 00e8 1B050503 		addiw	a0,a0,48
+ 140 00ec 1375F50F 		andi	a0,a0,0xff
+ 141 00f0 97000000 		call	__putc@plt
+ 141      E7800000 
+ 142              	.LVL14:
+ 143              	.L9:
+  34:src/userMain.cpp ****         __putc('\n');
+ 144              		.loc 1 34 9 is_stmt 1 discriminator 2
+ 145              		.loc 1 34 15 is_stmt 0 discriminator 2
+ 146 00f8 1305A000 		li	a0,10
+ 147 00fc 97000000 		call	__putc@plt
+ 147      E7800000 
+ 148              	.LVL15:
+  35:src/userMain.cpp ****         sem_signal(mutex);
+ 149              		.loc 1 35 9 is_stmt 1 discriminator 2
+ 150              		.loc 1 35 19 is_stmt 0 discriminator 2
+ 151 0104 97040000 		lla	s1,.LANCHOR0
+ 151      93840400 
+ 152 010c 03B58400 		ld	a0,8(s1)
+ 153 0110 97000000 		call	sem_signal@plt
+ 153      E7800000 
+ 154              	.LVL16:
+  36:src/userMain.cpp ****         sem_signal(zReady);
+ 155              		.loc 1 36 9 is_stmt 1 discriminator 2
+ 156              		.loc 1 36 19 is_stmt 0 discriminator 2
+ 157 0118 03B50400 		ld	a0,0(s1)
+ 158 011c 97000000 		call	sem_signal@plt
+ 158      E7800000 
+ 159              	.LVL17:
+  24:src/userMain.cpp ****         sem_wait(xyReady);
+ 160              		.loc 1 24 5 is_stmt 1 discriminator 2
+ 161 0124 1B091900 		addiw	s2,s2,1
+ 162              	.LVL18:
+ 163              	.L10:
+  24:src/userMain.cpp ****         sem_wait(xyReady);
+ 164              		.loc 1 24 23 discriminator 1
+ 165 0128 93073001 		li	a5,19
+ 166 012c 63C22709 		bgt	s2,a5,.L7
+  25:src/userMain.cpp ****         sem_wait(mutex);
+ 167              		.loc 1 25 9
+  25:src/userMain.cpp ****         sem_wait(mutex);
+ 168              		.loc 1 25 17 is_stmt 0
+ 169 0130 97040000 		lla	s1,.LANCHOR0
+ 169      93840400 
+ 170 0138 03B58401 		ld	a0,24(s1)
+ 171 013c 97000000 		call	sem_wait@plt
+ 171      E7800000 
+ 172              	.LVL19:
+GAS LISTING /tmp/cc6jvg9p.s 			page 5
+
+
+  26:src/userMain.cpp ****         z = x + y;
+ 173              		.loc 1 26 9 is_stmt 1
+  26:src/userMain.cpp ****         z = x + y;
+ 174              		.loc 1 26 17 is_stmt 0
+ 175 0144 03B58400 		ld	a0,8(s1)
+ 176 0148 97000000 		call	sem_wait@plt
+ 176      E7800000 
+ 177              	.LVL20:
+  27:src/userMain.cpp ****         __putc('z');
+ 178              		.loc 1 27 9 is_stmt 1
+  27:src/userMain.cpp ****         __putc('z');
+ 179              		.loc 1 27 15 is_stmt 0
+ 180 0150 83A70401 		lw	a5,16(s1)
+ 181 0154 03A74401 		lw	a4,20(s1)
+ 182 0158 BB87E700 		addw	a5,a5,a4
+  27:src/userMain.cpp ****         __putc('z');
+ 183              		.loc 1 27 11
+ 184 015c 23A4F402 		sw	a5,40(s1)
+  28:src/userMain.cpp ****         if (z >= 10) {
+ 185              		.loc 1 28 9 is_stmt 1
+  28:src/userMain.cpp ****         if (z >= 10) {
+ 186              		.loc 1 28 15 is_stmt 0
+ 187 0160 1305A007 		li	a0,122
+ 188 0164 97000000 		call	__putc@plt
+ 188      E7800000 
+ 189              	.LVL21:
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 190              		.loc 1 29 9 is_stmt 1
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 191              		.loc 1 29 15 is_stmt 0
+ 192 016c 03A58402 		lw	a0,40(s1)
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 193              		.loc 1 29 9
+ 194 0170 93079000 		li	a5,9
+ 195 0174 E3DAA7F6 		ble	a0,a5,.L8
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 196              		.loc 1 30 13 is_stmt 1
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 197              		.loc 1 30 21 is_stmt 0
+ 198 0178 9304A000 		li	s1,10
+ 199 017c 3B459502 		divw	a0,a0,s1
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 200              		.loc 1 30 19
+ 201 0180 1B050503 		addiw	a0,a0,48
+ 202 0184 1375F50F 		andi	a0,a0,0xff
+ 203 0188 97000000 		call	__putc@plt
+ 203      E7800000 
+ 204              	.LVL22:
+  31:src/userMain.cpp ****         }
+ 205              		.loc 1 31 13 is_stmt 1
+  31:src/userMain.cpp ****         }
+ 206              		.loc 1 31 21 is_stmt 0
+ 207 0190 17050000 		lw	a0,.LANCHOR0+40
+ 207      03250500 
+ 208 0198 3B659502 		remw	a0,a0,s1
+  31:src/userMain.cpp ****         }
+ 209              		.loc 1 31 19
+GAS LISTING /tmp/cc6jvg9p.s 			page 6
+
+
+ 210 019c 1B050503 		addiw	a0,a0,48
+ 211 01a0 1375F50F 		andi	a0,a0,0xff
+ 212 01a4 97000000 		call	__putc@plt
+ 212      E7800000 
+ 213              	.LVL23:
+ 214 01ac 6FF0DFF4 		j	.L9
+ 215              	.L7:
+ 216              	.LBE3:
+  37:src/userMain.cpp ****         //time_sleep(10);
+  38:src/userMain.cpp ****     }
+  39:src/userMain.cpp ****     sem_signal_n(finished, 2);
+ 217              		.loc 1 39 5 is_stmt 1
+ 218              		.loc 1 39 17 is_stmt 0
+ 219 01b0 93052000 		li	a1,2
+ 220 01b4 17050000 		ld	a0,.LANCHOR0+32
+ 220      03350500 
+ 221 01bc 97000000 		call	sem_signal_n@plt
+ 221      E7800000 
+ 222              	.LVL24:
+  40:src/userMain.cpp **** }
+ 223              		.loc 1 40 1
+ 224 01c4 83308101 		ld	ra,24(sp)
+ 225              		.cfi_restore 1
+ 226 01c8 03340101 		ld	s0,16(sp)
+ 227              		.cfi_restore 8
+ 228              		.cfi_def_cfa 2, 32
+ 229 01cc 83348100 		ld	s1,8(sp)
+ 230              		.cfi_restore 9
+ 231 01d0 03390100 		ld	s2,0(sp)
+ 232              		.cfi_restore 18
+ 233              	.LVL25:
+ 234 01d4 13010102 		addi	sp,sp,32
+ 235              		.cfi_def_cfa_offset 0
+ 236 01d8 67800000 		jr	ra
+ 237              		.cfi_endproc
+ 238              	.LFE1:
+ 240              		.align	2
+ 241              		.globl	userMain
+ 243              	userMain:
+ 244              	.LFB2:
+  41:src/userMain.cpp **** 
+  42:src/userMain.cpp **** extern "C" void userMain() {
+ 245              		.loc 1 42 28 is_stmt 1
+ 246              		.cfi_startproc
+ 247 01dc 130101FD 		addi	sp,sp,-48
+ 248              		.cfi_def_cfa_offset 48
+ 249 01e0 23341102 		sd	ra,40(sp)
+ 250 01e4 23308102 		sd	s0,32(sp)
+ 251 01e8 233C9100 		sd	s1,24(sp)
+ 252              		.cfi_offset 1, -8
+ 253              		.cfi_offset 8, -16
+ 254              		.cfi_offset 9, -24
+ 255 01ec 13040103 		addi	s0,sp,48
+ 256              		.cfi_def_cfa 8, 0
+  43:src/userMain.cpp ****     sem_open(&mutex, 1);
+ 257              		.loc 1 43 5
+ 258              		.loc 1 43 13 is_stmt 0
+GAS LISTING /tmp/cc6jvg9p.s 			page 7
+
+
+ 259 01f0 97040000 		lla	s1,.LANCHOR0
+ 259      93840400 
+ 260 01f8 93051000 		li	a1,1
+ 261 01fc 17050000 		lla	a0,.LANCHOR0+8
+ 261      13050500 
+ 262 0204 97000000 		call	sem_open@plt
+ 262      E7800000 
+ 263              	.LVL26:
+  44:src/userMain.cpp ****     sem_open(&xyReady, 0);
+ 264              		.loc 1 44 5 is_stmt 1
+ 265              		.loc 1 44 13 is_stmt 0
+ 266 020c 93050000 		li	a1,0
+ 267 0210 17050000 		lla	a0,.LANCHOR0+24
+ 267      13050500 
+ 268 0218 97000000 		call	sem_open@plt
+ 268      E7800000 
+ 269              	.LVL27:
+  45:src/userMain.cpp ****     sem_open(&zReady, 1);
+ 270              		.loc 1 45 5 is_stmt 1
+ 271              		.loc 1 45 13 is_stmt 0
+ 272 0220 93051000 		li	a1,1
+ 273 0224 13850400 		mv	a0,s1
+ 274 0228 97000000 		call	sem_open@plt
+ 274      E7800000 
+ 275              	.LVL28:
+  46:src/userMain.cpp ****     sem_open(&finished, 0);
+ 276              		.loc 1 46 5 is_stmt 1
+ 277              		.loc 1 46 13 is_stmt 0
+ 278 0230 93050000 		li	a1,0
+ 279 0234 17050000 		lla	a0,.LANCHOR0+32
+ 279      13050500 
+ 280 023c 97000000 		call	sem_open@plt
+ 280      E7800000 
+ 281              	.LVL29:
+  47:src/userMain.cpp **** 
+  48:src/userMain.cpp ****     thread_t t1, t2;
+ 282              		.loc 1 48 5 is_stmt 1
+  49:src/userMain.cpp ****     thread_create(&t1, &a, 0);
+ 283              		.loc 1 49 5
+ 284              		.loc 1 49 18 is_stmt 0
+ 285 0244 13060000 		li	a2,0
+ 286 0248 97050000 		lla	a1,_Z1aPv
+ 286      93850500 
+ 287 0250 130584FD 		addi	a0,s0,-40
+ 288 0254 97000000 		call	thread_create@plt
+ 288      E7800000 
+ 289              	.LVL30:
+  50:src/userMain.cpp ****     thread_create(&t2, &b, 0);
+ 290              		.loc 1 50 5 is_stmt 1
+ 291              		.loc 1 50 18 is_stmt 0
+ 292 025c 13060000 		li	a2,0
+ 293 0260 97050000 		lla	a1,_Z1bPv
+ 293      93850500 
+ 294 0268 130504FD 		addi	a0,s0,-48
+ 295 026c 97000000 		call	thread_create@plt
+ 295      E7800000 
+ 296              	.LVL31:
+GAS LISTING /tmp/cc6jvg9p.s 			page 8
+
+
+  51:src/userMain.cpp **** 
+  52:src/userMain.cpp ****     sem_wait_n(finished, 4);
+ 297              		.loc 1 52 5 is_stmt 1
+ 298              		.loc 1 52 15 is_stmt 0
+ 299 0274 93054000 		li	a1,4
+ 300 0278 03B50402 		ld	a0,32(s1)
+ 301 027c 97000000 		call	sem_wait_n@plt
+ 301      E7800000 
+ 302              	.LVL32:
+  53:src/userMain.cpp ****     __putc('f');
+ 303              		.loc 1 53 5 is_stmt 1
+ 304              		.loc 1 53 11 is_stmt 0
+ 305 0284 13056006 		li	a0,102
+ 306 0288 97000000 		call	__putc@plt
+ 306      E7800000 
+ 307              	.LVL33:
+  54:src/userMain.cpp ****     __putc('i');
+ 308              		.loc 1 54 5 is_stmt 1
+ 309              		.loc 1 54 11 is_stmt 0
+ 310 0290 13059006 		li	a0,105
+ 311 0294 97000000 		call	__putc@plt
+ 311      E7800000 
+ 312              	.LVL34:
+  55:src/userMain.cpp ****     __putc('n');
+ 313              		.loc 1 55 5 is_stmt 1
+ 314              		.loc 1 55 11 is_stmt 0
+ 315 029c 1305E006 		li	a0,110
+ 316 02a0 97000000 		call	__putc@plt
+ 316      E7800000 
+ 317              	.LVL35:
+  56:src/userMain.cpp ****     __putc('\n');
+ 318              		.loc 1 56 5 is_stmt 1
+ 319              		.loc 1 56 11 is_stmt 0
+ 320 02a8 1305A000 		li	a0,10
+ 321 02ac 97000000 		call	__putc@plt
+ 321      E7800000 
+ 322              	.LVL36:
+  57:src/userMain.cpp **** 
+  58:src/userMain.cpp ****     sem_close(mutex);
+ 323              		.loc 1 58 5 is_stmt 1
+ 324              		.loc 1 58 14 is_stmt 0
+ 325 02b4 03B58400 		ld	a0,8(s1)
+ 326 02b8 97000000 		call	sem_close@plt
+ 326      E7800000 
+ 327              	.LVL37:
+  59:src/userMain.cpp ****     sem_close(xyReady);
+ 328              		.loc 1 59 5 is_stmt 1
+ 329              		.loc 1 59 14 is_stmt 0
+ 330 02c0 03B58401 		ld	a0,24(s1)
+ 331 02c4 97000000 		call	sem_close@plt
+ 331      E7800000 
+ 332              	.LVL38:
+  60:src/userMain.cpp ****     sem_close(zReady);
+ 333              		.loc 1 60 5 is_stmt 1
+ 334              		.loc 1 60 14 is_stmt 0
+ 335 02cc 03B50400 		ld	a0,0(s1)
+ 336 02d0 97000000 		call	sem_close@plt
+GAS LISTING /tmp/cc6jvg9p.s 			page 9
+
+
+ 336      E7800000 
+ 337              	.LVL39:
+  61:src/userMain.cpp **** }
+ 338              		.loc 1 61 1
+ 339 02d8 83308102 		ld	ra,40(sp)
+ 340              		.cfi_restore 1
+ 341 02dc 03340102 		ld	s0,32(sp)
+ 342              		.cfi_restore 8
+ 343              		.cfi_def_cfa 2, 48
+ 344 02e0 83348101 		ld	s1,24(sp)
+ 345              		.cfi_restore 9
+ 346 02e4 13010103 		addi	sp,sp,48
+ 347              		.cfi_def_cfa_offset 0
+ 348 02e8 67800000 		jr	ra
+ 349              		.cfi_endproc
+ 350              	.LFE2:
+ 352              		.bss
+ 353              		.align	3
+ 354              		.set	.LANCHOR0,. + 0
+ 357              	_ZL6zReady:
+ 358 0000 00000000 		.zero	8
+ 358      00000000 
+ 361              	_ZL5mutex:
+ 362 0008 00000000 		.zero	8
+ 362      00000000 
+ 365              	_ZL1x:
+ 366 0010 00000000 		.zero	4
+ 369              	_ZL1y:
+ 370 0014 00000000 		.zero	4
+ 373              	_ZL7xyReady:
+ 374 0018 00000000 		.zero	8
+ 374      00000000 
+ 377              	_ZL8finished:
+ 378 0020 00000000 		.zero	8
+ 378      00000000 
+ 381              	_ZL1z:
+ 382 0028 00000000 		.zero	4
+ 383              		.text
+ 384              	.Letext0:
+ 385              		.file 2 "src/../h/../lib/hw.h"
+ 386              		.file 3 "src/../h/syscall_c.h"
+ 387              		.file 4 "src/../lib/console.h"
+GAS LISTING /tmp/cc6jvg9p.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 userMain.cpp
+     /tmp/cc6jvg9p.s:9      .text:0000000000000000 _Z1aPv
+     /tmp/cc6jvg9p.s:13     .text:0000000000000000 .L0 
+     /tmp/cc6jvg9p.s:14     .text:0000000000000000 .L0 
+     /tmp/cc6jvg9p.s:15     .text:0000000000000004 .L0 
+     /tmp/cc6jvg9p.s:20     .text:0000000000000014 .L0 
+     /tmp/cc6jvg9p.s:21     .text:0000000000000014 .L0 
+     /tmp/cc6jvg9p.s:22     .text:0000000000000014 .L0 
+     /tmp/cc6jvg9p.s:23     .text:0000000000000014 .L0 
+     /tmp/cc6jvg9p.s:25     .text:0000000000000018 .L0 
+     /tmp/cc6jvg9p.s:29     .text:0000000000000018 .L0 
+     /tmp/cc6jvg9p.s:30     .text:0000000000000018 .L0 
+     /tmp/cc6jvg9p.s:35     .text:0000000000000020 .L0 
+     /tmp/cc6jvg9p.s:36     .text:0000000000000020 .L0 
+     /tmp/cc6jvg9p.s:41     .text:0000000000000034 .L0 
+     /tmp/cc6jvg9p.s:42     .text:0000000000000034 .L0 
+     /tmp/cc6jvg9p.s:46     .text:0000000000000040 .L0 
+     /tmp/cc6jvg9p.s:47     .text:0000000000000040 .L0 
+     /tmp/cc6jvg9p.s:49     .text:0000000000000044 .L0 
+     /tmp/cc6jvg9p.s:50     .text:0000000000000044 .L0 
+     /tmp/cc6jvg9p.s:53     .text:000000000000004c .L0 
+     /tmp/cc6jvg9p.s:54     .text:000000000000004c .L0 
+     /tmp/cc6jvg9p.s:58     .text:0000000000000058 .L0 
+     /tmp/cc6jvg9p.s:59     .text:0000000000000058 .L0 
+     /tmp/cc6jvg9p.s:65     .text:000000000000006c .L0 
+     /tmp/cc6jvg9p.s:66     .text:000000000000006c .L0 
+     /tmp/cc6jvg9p.s:70     .text:0000000000000078 .L0 
+     /tmp/cc6jvg9p.s:71     .text:0000000000000078 .L0 
+     /tmp/cc6jvg9p.s:75     .text:0000000000000084 .L0 
+     /tmp/cc6jvg9p.s:76     .text:0000000000000084 .L0 
+     /tmp/cc6jvg9p.s:80     .text:0000000000000090 .L0 
+     /tmp/cc6jvg9p.s:84     .text:0000000000000094 .L0 
+     /tmp/cc6jvg9p.s:88     .text:000000000000009c .L0 
+     /tmp/cc6jvg9p.s:89     .text:000000000000009c .L0 
+     /tmp/cc6jvg9p.s:94     .text:00000000000000b0 .L0 
+     /tmp/cc6jvg9p.s:95     .text:00000000000000b4 .L0 
+     /tmp/cc6jvg9p.s:97     .text:00000000000000b8 .L0 
+     /tmp/cc6jvg9p.s:98     .text:00000000000000b8 .L0 
+     /tmp/cc6jvg9p.s:100    .text:00000000000000bc .L0 
+     /tmp/cc6jvg9p.s:102    .text:00000000000000c0 .L0 
+     /tmp/cc6jvg9p.s:105    .text:00000000000000c4 .L0 
+     /tmp/cc6jvg9p.s:107    .text:00000000000000c8 .L0 
+     /tmp/cc6jvg9p.s:113    .text:00000000000000c8 _Z1bPv
+     /tmp/cc6jvg9p.s:116    .text:00000000000000c8 .L0 
+     /tmp/cc6jvg9p.s:117    .text:00000000000000c8 .L0 
+     /tmp/cc6jvg9p.s:118    .text:00000000000000cc .L0 
+     /tmp/cc6jvg9p.s:123    .text:00000000000000dc .L0 
+     /tmp/cc6jvg9p.s:124    .text:00000000000000dc .L0 
+     /tmp/cc6jvg9p.s:125    .text:00000000000000dc .L0 
+     /tmp/cc6jvg9p.s:126    .text:00000000000000dc .L0 
+     /tmp/cc6jvg9p.s:128    .text:00000000000000e0 .L0 
+     /tmp/cc6jvg9p.s:132    .text:00000000000000e0 .L0 
+     /tmp/cc6jvg9p.s:133    .text:00000000000000e0 .L0 
+     /tmp/cc6jvg9p.s:138    .text:00000000000000e8 .L0 
+     /tmp/cc6jvg9p.s:139    .text:00000000000000e8 .L0 
+     /tmp/cc6jvg9p.s:145    .text:00000000000000f8 .L0 
+GAS LISTING /tmp/cc6jvg9p.s 			page 11
+
+
+     /tmp/cc6jvg9p.s:146    .text:00000000000000f8 .L0 
+     /tmp/cc6jvg9p.s:150    .text:0000000000000104 .L0 
+     /tmp/cc6jvg9p.s:151    .text:0000000000000104 .L0 
+     /tmp/cc6jvg9p.s:156    .text:0000000000000118 .L0 
+     /tmp/cc6jvg9p.s:157    .text:0000000000000118 .L0 
+     /tmp/cc6jvg9p.s:161    .text:0000000000000124 .L0 
+     /tmp/cc6jvg9p.s:165    .text:0000000000000128 .L0 
+     /tmp/cc6jvg9p.s:168    .text:0000000000000130 .L0 
+     /tmp/cc6jvg9p.s:169    .text:0000000000000130 .L0 
+     /tmp/cc6jvg9p.s:174    .text:0000000000000144 .L0 
+     /tmp/cc6jvg9p.s:175    .text:0000000000000144 .L0 
+     /tmp/cc6jvg9p.s:179    .text:0000000000000150 .L0 
+     /tmp/cc6jvg9p.s:180    .text:0000000000000150 .L0 
+     /tmp/cc6jvg9p.s:184    .text:000000000000015c .L0 
+     /tmp/cc6jvg9p.s:186    .text:0000000000000160 .L0 
+     /tmp/cc6jvg9p.s:187    .text:0000000000000160 .L0 
+     /tmp/cc6jvg9p.s:191    .text:000000000000016c .L0 
+     /tmp/cc6jvg9p.s:192    .text:000000000000016c .L0 
+     /tmp/cc6jvg9p.s:194    .text:0000000000000170 .L0 
+     /tmp/cc6jvg9p.s:197    .text:0000000000000178 .L0 
+     /tmp/cc6jvg9p.s:198    .text:0000000000000178 .L0 
+     /tmp/cc6jvg9p.s:201    .text:0000000000000180 .L0 
+     /tmp/cc6jvg9p.s:206    .text:0000000000000190 .L0 
+     /tmp/cc6jvg9p.s:207    .text:0000000000000190 .L0 
+     /tmp/cc6jvg9p.s:210    .text:000000000000019c .L0 
+     /tmp/cc6jvg9p.s:218    .text:00000000000001b0 .L0 
+     /tmp/cc6jvg9p.s:219    .text:00000000000001b0 .L0 
+     /tmp/cc6jvg9p.s:224    .text:00000000000001c4 .L0 
+     /tmp/cc6jvg9p.s:225    .text:00000000000001c8 .L0 
+     /tmp/cc6jvg9p.s:227    .text:00000000000001cc .L0 
+     /tmp/cc6jvg9p.s:228    .text:00000000000001cc .L0 
+     /tmp/cc6jvg9p.s:230    .text:00000000000001d0 .L0 
+     /tmp/cc6jvg9p.s:232    .text:00000000000001d4 .L0 
+     /tmp/cc6jvg9p.s:235    .text:00000000000001d8 .L0 
+     /tmp/cc6jvg9p.s:237    .text:00000000000001dc .L0 
+     /tmp/cc6jvg9p.s:243    .text:00000000000001dc userMain
+     /tmp/cc6jvg9p.s:246    .text:00000000000001dc .L0 
+     /tmp/cc6jvg9p.s:247    .text:00000000000001dc .L0 
+     /tmp/cc6jvg9p.s:248    .text:00000000000001e0 .L0 
+     /tmp/cc6jvg9p.s:252    .text:00000000000001ec .L0 
+     /tmp/cc6jvg9p.s:253    .text:00000000000001ec .L0 
+     /tmp/cc6jvg9p.s:254    .text:00000000000001ec .L0 
+     /tmp/cc6jvg9p.s:256    .text:00000000000001f0 .L0 
+     /tmp/cc6jvg9p.s:258    .text:00000000000001f0 .L0 
+     /tmp/cc6jvg9p.s:259    .text:00000000000001f0 .L0 
+     /tmp/cc6jvg9p.s:265    .text:000000000000020c .L0 
+     /tmp/cc6jvg9p.s:266    .text:000000000000020c .L0 
+     /tmp/cc6jvg9p.s:271    .text:0000000000000220 .L0 
+     /tmp/cc6jvg9p.s:272    .text:0000000000000220 .L0 
+     /tmp/cc6jvg9p.s:277    .text:0000000000000230 .L0 
+     /tmp/cc6jvg9p.s:278    .text:0000000000000230 .L0 
+     /tmp/cc6jvg9p.s:283    .text:0000000000000244 .L0 
+     /tmp/cc6jvg9p.s:284    .text:0000000000000244 .L0 
+     /tmp/cc6jvg9p.s:285    .text:0000000000000244 .L0 
+     /tmp/cc6jvg9p.s:291    .text:000000000000025c .L0 
+     /tmp/cc6jvg9p.s:292    .text:000000000000025c .L0 
+     /tmp/cc6jvg9p.s:298    .text:0000000000000274 .L0 
+GAS LISTING /tmp/cc6jvg9p.s 			page 12
+
+
+     /tmp/cc6jvg9p.s:299    .text:0000000000000274 .L0 
+     /tmp/cc6jvg9p.s:304    .text:0000000000000284 .L0 
+     /tmp/cc6jvg9p.s:305    .text:0000000000000284 .L0 
+     /tmp/cc6jvg9p.s:309    .text:0000000000000290 .L0 
+     /tmp/cc6jvg9p.s:310    .text:0000000000000290 .L0 
+     /tmp/cc6jvg9p.s:314    .text:000000000000029c .L0 
+     /tmp/cc6jvg9p.s:315    .text:000000000000029c .L0 
+     /tmp/cc6jvg9p.s:319    .text:00000000000002a8 .L0 
+     /tmp/cc6jvg9p.s:320    .text:00000000000002a8 .L0 
+     /tmp/cc6jvg9p.s:324    .text:00000000000002b4 .L0 
+     /tmp/cc6jvg9p.s:325    .text:00000000000002b4 .L0 
+     /tmp/cc6jvg9p.s:329    .text:00000000000002c0 .L0 
+     /tmp/cc6jvg9p.s:330    .text:00000000000002c0 .L0 
+     /tmp/cc6jvg9p.s:334    .text:00000000000002cc .L0 
+     /tmp/cc6jvg9p.s:335    .text:00000000000002cc .L0 
+     /tmp/cc6jvg9p.s:339    .text:00000000000002d8 .L0 
+     /tmp/cc6jvg9p.s:340    .text:00000000000002dc .L0 
+     /tmp/cc6jvg9p.s:342    .text:00000000000002e0 .L0 
+     /tmp/cc6jvg9p.s:343    .text:00000000000002e0 .L0 
+     /tmp/cc6jvg9p.s:345    .text:00000000000002e4 .L0 
+     /tmp/cc6jvg9p.s:347    .text:00000000000002e8 .L0 
+     /tmp/cc6jvg9p.s:349    .text:00000000000002ec .L0 
+     /tmp/cc6jvg9p.s:354    .bss:0000000000000000 .LANCHOR0
+     /tmp/cc6jvg9p.s:357    .bss:0000000000000000 _ZL6zReady
+     /tmp/cc6jvg9p.s:361    .bss:0000000000000008 _ZL5mutex
+     /tmp/cc6jvg9p.s:365    .bss:0000000000000010 _ZL1x
+     /tmp/cc6jvg9p.s:369    .bss:0000000000000014 _ZL1y
+     /tmp/cc6jvg9p.s:373    .bss:0000000000000018 _ZL7xyReady
+     /tmp/cc6jvg9p.s:377    .bss:0000000000000020 _ZL8finished
+     /tmp/cc6jvg9p.s:381    .bss:0000000000000028 _ZL1z
+     /tmp/cc6jvg9p.s:388    .text:00000000000002ec .L0 
+     /tmp/cc6jvg9p.s:36     .text:0000000000000020 .L0 
+     /tmp/cc6jvg9p.s:90     .text:00000000000000a0 .L0 
+     /tmp/cc6jvg9p.s:151    .text:0000000000000104 .L0 
+     /tmp/cc6jvg9p.s:169    .text:0000000000000130 .L0 
+     /tmp/cc6jvg9p.s:207    .text:0000000000000190 .L0 
+     /tmp/cc6jvg9p.s:220    .text:00000000000001b4 .L0 
+     /tmp/cc6jvg9p.s:259    .text:00000000000001f0 .L0 
+     /tmp/cc6jvg9p.s:261    .text:00000000000001fc .L0 
+     /tmp/cc6jvg9p.s:267    .text:0000000000000210 .L0 
+     /tmp/cc6jvg9p.s:279    .text:0000000000000234 .L0 
+     /tmp/cc6jvg9p.s:286    .text:0000000000000248 .L0 
+     /tmp/cc6jvg9p.s:293    .text:0000000000000260 .L0 
+     /tmp/cc6jvg9p.s:82     .text:0000000000000094 .L3
+     /tmp/cc6jvg9p.s:33     .text:0000000000000020 .L5
+     /tmp/cc6jvg9p.s:163    .text:0000000000000128 .L10
+     /tmp/cc6jvg9p.s:215    .text:00000000000001b0 .L7
+     /tmp/cc6jvg9p.s:136    .text:00000000000000e8 .L8
+     /tmp/cc6jvg9p.s:143    .text:00000000000000f8 .L9
+     /tmp/cc6jvg9p.s:1002   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cc6jvg9p.s:1413   .debug_str:000000000000011a .LASF35
+     /tmp/cc6jvg9p.s:1445   .debug_str:000000000000027e .LASF36
+     /tmp/cc6jvg9p.s:1387   .debug_str:0000000000000054 .LASF37
+     /tmp/cc6jvg9p.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cc6jvg9p.s:384    .text:00000000000002ec .Letext0
+     /tmp/cc6jvg9p.s:1369   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cc6jvg9p.s:1421   .debug_str:00000000000001f7 .LASF0
+GAS LISTING /tmp/cc6jvg9p.s 			page 13
+
+
+     /tmp/cc6jvg9p.s:1403   .debug_str:00000000000000d9 .LASF1
+     /tmp/cc6jvg9p.s:1397   .debug_str:00000000000000af .LASF2
+     /tmp/cc6jvg9p.s:1383   .debug_str:0000000000000040 .LASF4
+     /tmp/cc6jvg9p.s:1401   .debug_str:00000000000000c7 .LASF3
+     /tmp/cc6jvg9p.s:1373   .debug_str:0000000000000013 .LASF5
+     /tmp/cc6jvg9p.s:1371   .debug_str:0000000000000000 .LASF6
+     /tmp/cc6jvg9p.s:1393   .debug_str:000000000000008d .LASF7
+     /tmp/cc6jvg9p.s:1427   .debug_str:0000000000000210 .LASF8
+     /tmp/cc6jvg9p.s:1381   .debug_str:0000000000000032 .LASF9
+     /tmp/cc6jvg9p.s:1447   .debug_str:000000000000028f .LASF10
+     /tmp/cc6jvg9p.s:1395   .debug_str:00000000000000a0 .LASF11
+     /tmp/cc6jvg9p.s:1443   .debug_str:000000000000026e .LASF12
+     /tmp/cc6jvg9p.s:1433   .debug_str:000000000000023f .LASF13
+     /tmp/cc6jvg9p.s:1409   .debug_str:0000000000000103 .LASF14
+     /tmp/cc6jvg9p.s:1389   .debug_str:0000000000000070 .LASF15
+     /tmp/cc6jvg9p.s:1429   .debug_str:0000000000000220 .LASF16
+     /tmp/cc6jvg9p.s:1431   .debug_str:0000000000000236 .LASF17
+     /tmp/cc6jvg9p.s:1439   .debug_str:000000000000025d .LASF19
+     /tmp/cc6jvg9p.s:1377   .debug_str:0000000000000021 .LASF18
+     /tmp/cc6jvg9p.s:1425   .debug_str:000000000000020b .LASF20
+     /tmp/cc6jvg9p.s:1435   .debug_str:000000000000024f .LASF21
+     /tmp/cc6jvg9p.s:1437   .debug_str:0000000000000255 .LASF22
+     /tmp/cc6jvg9p.s:1415   .debug_str:00000000000001de .LASF23
+     /tmp/cc6jvg9p.s:1407   .debug_str:00000000000000fa .LASF24
+     /tmp/cc6jvg9p.s:1419   .debug_str:00000000000001ee .LASF38
+     /tmp/cc6jvg9p.s:244    .text:00000000000001dc .LFB2
+     /tmp/cc6jvg9p.s:350    .text:00000000000002ec .LFE2
+     /tmp/cc6jvg9p.s:263    .text:000000000000020c .LVL26
+     /tmp/cc6jvg9p.s:269    .text:0000000000000220 .LVL27
+     /tmp/cc6jvg9p.s:275    .text:0000000000000230 .LVL28
+     /tmp/cc6jvg9p.s:281    .text:0000000000000244 .LVL29
+     /tmp/cc6jvg9p.s:289    .text:000000000000025c .LVL30
+     /tmp/cc6jvg9p.s:296    .text:0000000000000274 .LVL31
+     /tmp/cc6jvg9p.s:302    .text:0000000000000284 .LVL32
+     /tmp/cc6jvg9p.s:307    .text:0000000000000290 .LVL33
+     /tmp/cc6jvg9p.s:312    .text:000000000000029c .LVL34
+     /tmp/cc6jvg9p.s:317    .text:00000000000002a8 .LVL35
+     /tmp/cc6jvg9p.s:322    .text:00000000000002b4 .LVL36
+     /tmp/cc6jvg9p.s:327    .text:00000000000002c0 .LVL37
+     /tmp/cc6jvg9p.s:332    .text:00000000000002cc .LVL38
+     /tmp/cc6jvg9p.s:337    .text:00000000000002d8 .LVL39
+     /tmp/cc6jvg9p.s:1423   .debug_str:0000000000000204 .LASF25
+     /tmp/cc6jvg9p.s:114    .text:00000000000000c8 .LFB1
+     /tmp/cc6jvg9p.s:238    .text:00000000000001dc .LFE1
+     /tmp/cc6jvg9p.s:131    .text:00000000000000e0 .LBB3
+     /tmp/cc6jvg9p.s:216    .text:00000000000001b0 .LBE3
+     /tmp/cc6jvg9p.s:1332   .debug_loc:0000000000000000 .LLST1
+     /tmp/cc6jvg9p.s:142    .text:00000000000000f8 .LVL14
+     /tmp/cc6jvg9p.s:148    .text:0000000000000104 .LVL15
+     /tmp/cc6jvg9p.s:154    .text:0000000000000118 .LVL16
+     /tmp/cc6jvg9p.s:159    .text:0000000000000124 .LVL17
+     /tmp/cc6jvg9p.s:172    .text:0000000000000144 .LVL19
+     /tmp/cc6jvg9p.s:177    .text:0000000000000150 .LVL20
+     /tmp/cc6jvg9p.s:189    .text:000000000000016c .LVL21
+     /tmp/cc6jvg9p.s:204    .text:0000000000000190 .LVL22
+     /tmp/cc6jvg9p.s:213    .text:00000000000001ac .LVL23
+     /tmp/cc6jvg9p.s:222    .text:00000000000001c4 .LVL24
+GAS LISTING /tmp/cc6jvg9p.s 			page 14
+
+
+     /tmp/cc6jvg9p.s:1391   .debug_str:0000000000000086 .LASF26
+     /tmp/cc6jvg9p.s:10     .text:0000000000000000 .LFB0
+     /tmp/cc6jvg9p.s:108    .text:00000000000000c8 .LFE0
+     /tmp/cc6jvg9p.s:28     .text:0000000000000018 .LBB2
+     /tmp/cc6jvg9p.s:86     .text:000000000000009c .LBE2
+     /tmp/cc6jvg9p.s:1344   .debug_loc:0000000000000037 .LLST0
+     /tmp/cc6jvg9p.s:39     .text:0000000000000034 .LVL2
+     /tmp/cc6jvg9p.s:44     .text:0000000000000040 .LVL3
+     /tmp/cc6jvg9p.s:56     .text:0000000000000058 .LVL4
+     /tmp/cc6jvg9p.s:63     .text:000000000000006c .LVL5
+     /tmp/cc6jvg9p.s:68     .text:0000000000000078 .LVL6
+     /tmp/cc6jvg9p.s:73     .text:0000000000000084 .LVL7
+     /tmp/cc6jvg9p.s:78     .text:0000000000000090 .LVL8
+     /tmp/cc6jvg9p.s:92     .text:00000000000000b0 .LVL10
+     /tmp/cc6jvg9p.s:1441   .debug_str:0000000000000265 .LASF27
+     /tmp/cc6jvg9p.s:1405   .debug_str:00000000000000ec .LASF28
+     /tmp/cc6jvg9p.s:1379   .debug_str:0000000000000027 .LASF29
+     /tmp/cc6jvg9p.s:1375   .debug_str:000000000000001a .LASF30
+     /tmp/cc6jvg9p.s:1399   .debug_str:00000000000000bd .LASF31
+     /tmp/cc6jvg9p.s:1411   .debug_str:000000000000010f .LASF32
+     /tmp/cc6jvg9p.s:1417   .debug_str:00000000000001e5 .LASF33
+     /tmp/cc6jvg9p.s:1385   .debug_str:0000000000000047 .LASF34
+     /tmp/cc6jvg9p.s:130    .text:00000000000000e0 .LVL12
+     /tmp/cc6jvg9p.s:135    .text:00000000000000e8 .LVL13
+     /tmp/cc6jvg9p.s:233    .text:00000000000001d4 .LVL25
+     /tmp/cc6jvg9p.s:27     .text:0000000000000018 .LVL0
+     /tmp/cc6jvg9p.s:32     .text:0000000000000020 .LVL1
+     /tmp/cc6jvg9p.s:103    .text:00000000000000c0 .LVL11
+     /tmp/cc6jvg9p.s:389    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+sem_wait
+__putc
+sem_signal
+sem_signal_n
+sem_open
+thread_create
+sem_wait_n
+sem_close

@@ -28,3 +28,5 @@ extern "C" int sem_signal(sem_t id);
 extern "C" int sem_wait_n(sem_t id, unsigned n);
 
 extern "C" int sem_signal_n(sem_t id, unsigned n);
+
+extern "C" int time_sleep(time_t time);

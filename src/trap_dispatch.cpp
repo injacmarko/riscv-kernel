@@ -50,7 +50,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                         tf->a0 = (uint64)MemoryAllocator::memFree((void*)tf->a1);
                         break;
                 case 0x11:
-                        tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3, (void*)tf->a4);
+                        tf->a0 = KThread::threadCreate((thread_t*)tf->a1, (void(*)(void*))tf->a2, (void*)tf->a3, MemoryAllocator::allocateStack());
                         break;
                 case 0x12:
                         tf->a0 = KThread::threadExit();
@@ -69,8 +69,6 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                         else {
                             KSemaphore* sem = (KSemaphore*)tf->a1;
                             tf->a0 = sem->wait();
-                            tf->a7 = sem->val;
-                            tf->a7 = sem->val;
                         }
                         break;
                 case 0x24:
@@ -78,8 +76,6 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                         else {
                             KSemaphore* sem = (KSemaphore*)tf->a1;
                             tf->a0 = sem->signal();
-                            tf->a7 = sem->val;
-                            tf->a7 = sem->val;
                         }
                         break;
                 case 0x25:
@@ -116,7 +112,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
             asm volatile("li t0, 0x2");
             asm volatile("csrc sip, t0");
             if (--KThread::timeLeft == 0) Scheduler::yield();
-            //KThread::tryWake();
+            KThread::tryWake();
         }
         if (cause == 9) {
             asm volatile("li t0, 0x200");

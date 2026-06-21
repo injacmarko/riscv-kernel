@@ -1,4 +1,4 @@
-GAS LISTING /tmp/ccylivc1.s 			page 1
+GAS LISTING /tmp/cciBSKAE.s 			page 1
 
 
    1              		.file	"main.cpp"
@@ -58,7 +58,7 @@ GAS LISTING /tmp/ccylivc1.s 			page 1
   39      E7800000 
   40              	.LVL3:
   14:src/main.cpp  **** }
-GAS LISTING /tmp/ccylivc1.s 			page 2
+GAS LISTING /tmp/cciBSKAE.s 			page 2
 
 
   41              		.loc 1 14 1
@@ -118,7 +118,7 @@ GAS LISTING /tmp/ccylivc1.s 			page 1
   25:src/main.cpp  ****     void* stack = MemoryAllocator::allocateStack();
   86              		.loc 1 25 5
   87              		.loc 1 25 49 is_stmt 0
-GAS LISTING /tmp/ccylivc1.s 			page 3
+GAS LISTING /tmp/cciBSKAE.s 			page 3
 
 
   88              	#NO_APP
@@ -169,164 +169,164 @@ GAS LISTING /tmp/ccylivc1.s 			page 1
  125              		.file 4 "src/../h/kernel/KThread.h"
  126              		.file 5 "src/../h/kernel/MemoryAllocator.h"
  127              		.file 6 "src/../lib/console.h"
-GAS LISTING /tmp/ccylivc1.s 			page 4
+GAS LISTING /tmp/cciBSKAE.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 main.cpp
-     /tmp/ccylivc1.s:9      .text:0000000000000000 user_entry
-     /tmp/ccylivc1.s:13     .text:0000000000000000 .L0 
-     /tmp/ccylivc1.s:14     .text:0000000000000000 .L0 
-     /tmp/ccylivc1.s:15     .text:0000000000000004 .L0 
-     /tmp/ccylivc1.s:18     .text:000000000000000c .L0 
-     /tmp/ccylivc1.s:19     .text:000000000000000c .L0 
-     /tmp/ccylivc1.s:21     .text:0000000000000010 .L0 
-     /tmp/ccylivc1.s:23     .text:0000000000000010 .L0 
-     /tmp/ccylivc1.s:24     .text:0000000000000010 .L0 
-     /tmp/ccylivc1.s:28     .text:000000000000001c .L0 
-     /tmp/ccylivc1.s:29     .text:000000000000001c .L0 
-     /tmp/ccylivc1.s:33     .text:0000000000000028 .L0 
-     /tmp/ccylivc1.s:34     .text:0000000000000028 .L0 
-     /tmp/ccylivc1.s:38     .text:0000000000000034 .L0 
-     /tmp/ccylivc1.s:39     .text:0000000000000034 .L0 
-     /tmp/ccylivc1.s:42     .text:000000000000003c .L0 
-     /tmp/ccylivc1.s:43     .text:0000000000000040 .L0 
-     /tmp/ccylivc1.s:45     .text:0000000000000044 .L0 
-     /tmp/ccylivc1.s:46     .text:0000000000000044 .L0 
-     /tmp/ccylivc1.s:48     .text:0000000000000048 .L0 
-     /tmp/ccylivc1.s:50     .text:000000000000004c .L0 
-     /tmp/ccylivc1.s:56     .text:000000000000004c main
-     /tmp/ccylivc1.s:59     .text:000000000000004c .L0 
-     /tmp/ccylivc1.s:60     .text:000000000000004c .L0 
-     /tmp/ccylivc1.s:61     .text:0000000000000050 .L0 
-     /tmp/ccylivc1.s:65     .text:000000000000005c .L0 
-     /tmp/ccylivc1.s:66     .text:000000000000005c .L0 
-     /tmp/ccylivc1.s:67     .text:000000000000005c .L0 
-     /tmp/ccylivc1.s:69     .text:0000000000000060 .L0 
-     /tmp/ccylivc1.s:71     .text:0000000000000060 .L0 
-     /tmp/ccylivc1.s:72     .text:0000000000000060 .L0 
-     /tmp/ccylivc1.s:75     .text:0000000000000068 .L0 
+     /tmp/cciBSKAE.s:9      .text:0000000000000000 user_entry
+     /tmp/cciBSKAE.s:13     .text:0000000000000000 .L0 
+     /tmp/cciBSKAE.s:14     .text:0000000000000000 .L0 
+     /tmp/cciBSKAE.s:15     .text:0000000000000004 .L0 
+     /tmp/cciBSKAE.s:18     .text:000000000000000c .L0 
+     /tmp/cciBSKAE.s:19     .text:000000000000000c .L0 
+     /tmp/cciBSKAE.s:21     .text:0000000000000010 .L0 
+     /tmp/cciBSKAE.s:23     .text:0000000000000010 .L0 
+     /tmp/cciBSKAE.s:24     .text:0000000000000010 .L0 
+     /tmp/cciBSKAE.s:28     .text:000000000000001c .L0 
+     /tmp/cciBSKAE.s:29     .text:000000000000001c .L0 
+     /tmp/cciBSKAE.s:33     .text:0000000000000028 .L0 
+     /tmp/cciBSKAE.s:34     .text:0000000000000028 .L0 
+     /tmp/cciBSKAE.s:38     .text:0000000000000034 .L0 
+     /tmp/cciBSKAE.s:39     .text:0000000000000034 .L0 
+     /tmp/cciBSKAE.s:42     .text:000000000000003c .L0 
+     /tmp/cciBSKAE.s:43     .text:0000000000000040 .L0 
+     /tmp/cciBSKAE.s:45     .text:0000000000000044 .L0 
+     /tmp/cciBSKAE.s:46     .text:0000000000000044 .L0 
+     /tmp/cciBSKAE.s:48     .text:0000000000000048 .L0 
+     /tmp/cciBSKAE.s:50     .text:000000000000004c .L0 
+     /tmp/cciBSKAE.s:56     .text:000000000000004c main
+     /tmp/cciBSKAE.s:59     .text:000000000000004c .L0 
+     /tmp/cciBSKAE.s:60     .text:000000000000004c .L0 
+     /tmp/cciBSKAE.s:61     .text:0000000000000050 .L0 
+     /tmp/cciBSKAE.s:65     .text:000000000000005c .L0 
+     /tmp/cciBSKAE.s:66     .text:000000000000005c .L0 
+     /tmp/cciBSKAE.s:67     .text:000000000000005c .L0 
+     /tmp/cciBSKAE.s:69     .text:0000000000000060 .L0 
+     /tmp/cciBSKAE.s:71     .text:0000000000000060 .L0 
+     /tmp/cciBSKAE.s:72     .text:0000000000000060 .L0 
+     /tmp/cciBSKAE.s:75     .text:0000000000000068 .L0 
         src/main.cpp:20     .text:0000000000000068 .L0 
-     /tmp/ccylivc1.s:81     .text:0000000000000070 .L0 
+     /tmp/cciBSKAE.s:81     .text:0000000000000070 .L0 
         src/main.cpp:21     .text:0000000000000070 .L0 
-     /tmp/ccylivc1.s:86     .text:0000000000000074 .L0 
-     /tmp/ccylivc1.s:87     .text:0000000000000074 .L0 
-     /tmp/ccylivc1.s:89     .text:0000000000000074 .L0 
-     /tmp/ccylivc1.s:94     .text:0000000000000080 .L0 
-     /tmp/ccylivc1.s:95     .text:0000000000000080 .L0 
-     /tmp/ccylivc1.s:96     .text:0000000000000080 .L0 
-     /tmp/ccylivc1.s:103    .text:000000000000009c .L0 
-     /tmp/ccylivc1.s:105    .text:00000000000000a0 .L0 
-     /tmp/ccylivc1.s:106    .text:00000000000000a0 .L0 
-     /tmp/ccylivc1.s:109    .text:00000000000000a8 .L0 
-     /tmp/ccylivc1.s:110    .text:00000000000000ac .L0 
-     /tmp/ccylivc1.s:112    .text:00000000000000b0 .L0 
-     /tmp/ccylivc1.s:113    .text:00000000000000b0 .L0 
-     /tmp/ccylivc1.s:115    .text:00000000000000b4 .L0 
-     /tmp/ccylivc1.s:117    .text:00000000000000b8 .L0 
-     /tmp/ccylivc1.s:119    .text:00000000000000bc .L0 
-     /tmp/ccylivc1.s:128    .text:00000000000000bc .L0 
+     /tmp/cciBSKAE.s:86     .text:0000000000000074 .L0 
+     /tmp/cciBSKAE.s:87     .text:0000000000000074 .L0 
+     /tmp/cciBSKAE.s:89     .text:0000000000000074 .L0 
+     /tmp/cciBSKAE.s:94     .text:0000000000000080 .L0 
+     /tmp/cciBSKAE.s:95     .text:0000000000000080 .L0 
+     /tmp/cciBSKAE.s:96     .text:0000000000000080 .L0 
+     /tmp/cciBSKAE.s:103    .text:000000000000009c .L0 
+     /tmp/cciBSKAE.s:105    .text:00000000000000a0 .L0 
+     /tmp/cciBSKAE.s:106    .text:00000000000000a0 .L0 
+     /tmp/cciBSKAE.s:109    .text:00000000000000a8 .L0 
+     /tmp/cciBSKAE.s:110    .text:00000000000000ac .L0 
+     /tmp/cciBSKAE.s:112    .text:00000000000000b0 .L0 
+     /tmp/cciBSKAE.s:113    .text:00000000000000b0 .L0 
+     /tmp/cciBSKAE.s:115    .text:00000000000000b4 .L0 
+     /tmp/cciBSKAE.s:117    .text:00000000000000b8 .L0 
+     /tmp/cciBSKAE.s:119    .text:00000000000000bc .L0 
+     /tmp/cciBSKAE.s:128    .text:00000000000000bc .L0 
         src/main.cpp:20     .text:0000000000000068 .L0 
-     /tmp/ccylivc1.s:98     .text:0000000000000088 .L0 
-     /tmp/ccylivc1.s:92     .text:0000000000000080 .L4
-GAS LISTING /tmp/ccylivc1.s 			page 5
+     /tmp/cciBSKAE.s:98     .text:0000000000000088 .L0 
+     /tmp/cciBSKAE.s:92     .text:0000000000000080 .L4
+GAS LISTING /tmp/cciBSKAE.s 			page 5
 
 
-     /tmp/ccylivc1.s:734    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
-     /tmp/ccylivc1.s:1390   .debug_str:00000000000001cd .LASF67
-     /tmp/ccylivc1.s:1406   .debug_str:00000000000002fc .LASF68
-     /tmp/ccylivc1.s:1348   .debug_str:0000000000000061 .LASF69
-     /tmp/ccylivc1.s:5      .text:0000000000000000 .Ltext0
-     /tmp/ccylivc1.s:122    .text:00000000000000bc .Letext0
-     /tmp/ccylivc1.s:1326   .debug_line:0000000000000000 .Ldebug_line0
-     /tmp/ccylivc1.s:1408   .debug_str:0000000000000309 .LASF0
-     /tmp/ccylivc1.s:1380   .debug_str:0000000000000186 .LASF1
-     /tmp/ccylivc1.s:1370   .debug_str:0000000000000136 .LASF2
-     /tmp/ccylivc1.s:1340   .debug_str:0000000000000046 .LASF4
-     /tmp/ccylivc1.s:1378   .debug_str:0000000000000174 .LASF3
-     /tmp/ccylivc1.s:1330   .debug_str:0000000000000013 .LASF5
-     /tmp/ccylivc1.s:1418   .debug_str:000000000000036b .LASF6
-     /tmp/ccylivc1.s:1328   .debug_str:0000000000000000 .LASF7
-     /tmp/ccylivc1.s:1360   .debug_str:00000000000000cc .LASF8
-     /tmp/ccylivc1.s:1420   .debug_str:0000000000000372 .LASF9
-     /tmp/ccylivc1.s:1338   .debug_str:0000000000000038 .LASF10
-     /tmp/ccylivc1.s:1476   .debug_str:0000000000000516 .LASF11
-     /tmp/ccylivc1.s:1364   .debug_str:00000000000000e7 .LASF12
-     /tmp/ccylivc1.s:1460   .debug_str:00000000000004bf .LASF13
-     /tmp/ccylivc1.s:1428   .debug_str:00000000000003a6 .LASF14
-     /tmp/ccylivc1.s:1382   .debug_str:0000000000000199 .LASF15
-     /tmp/ccylivc1.s:1350   .debug_str:000000000000007d .LASF16
-     /tmp/ccylivc1.s:1422   .debug_str:0000000000000382 .LASF17
-     /tmp/ccylivc1.s:1424   .debug_str:0000000000000398 .LASF18
-     /tmp/ccylivc1.s:1446   .debug_str:000000000000047d .LASF70
-     /tmp/ccylivc1.s:1472   .debug_str:0000000000000506 .LASF35
-     /tmp/ccylivc1.s:1384   .debug_str:00000000000001a5 .LASF19
-     /tmp/ccylivc1.s:1368   .debug_str:0000000000000105 .LASF21
-     /tmp/ccylivc1.s:1468   .debug_str:00000000000004ee .LASF49
-     /tmp/ccylivc1.s:1398   .debug_str:00000000000002c3 .LASF51
-     /tmp/ccylivc1.s:1466   .debug_str:00000000000004e8 .LASF20
-     /tmp/ccylivc1.s:1438   .debug_str:000000000000042e .LASF22
-     /tmp/ccylivc1.s:1474   .debug_str:000000000000050e .LASF39
-     /tmp/ccylivc1.s:1352   .debug_str:0000000000000093 .LASF41
-     /tmp/ccylivc1.s:1376   .debug_str:000000000000016e .LASF71
-     /tmp/ccylivc1.s:1386   .debug_str:00000000000001b2 .LASF72
-     /tmp/ccylivc1.s:1342   .debug_str:000000000000004d .LASF23
-     /tmp/ccylivc1.s:1392   .debug_str:0000000000000291 .LASF24
-     /tmp/ccylivc1.s:1354   .debug_str:00000000000000a9 .LASF25
-     /tmp/ccylivc1.s:1410   .debug_str:0000000000000316 .LASF26
-     /tmp/ccylivc1.s:1452   .debug_str:0000000000000498 .LASF27
-     /tmp/ccylivc1.s:1458   .debug_str:00000000000004af .LASF53
-     /tmp/ccylivc1.s:1442   .debug_str:0000000000000452 .LASF28
-     /tmp/ccylivc1.s:1470   .debug_str:00000000000004f9 .LASF29
-     /tmp/ccylivc1.s:1372   .debug_str:0000000000000144 .LASF30
-     /tmp/ccylivc1.s:1356   .debug_str:00000000000000b6 .LASF31
-     /tmp/ccylivc1.s:1402   .debug_str:00000000000002e6 .LASF32
-     /tmp/ccylivc1.s:1416   .debug_str:0000000000000361 .LASF33
-     /tmp/ccylivc1.s:1366   .debug_str:00000000000000f6 .LASF34
-     /tmp/ccylivc1.s:1448   .debug_str:0000000000000485 .LASF55
-     /tmp/ccylivc1.s:1434   .debug_str:00000000000003f0 .LASF57
-     /tmp/ccylivc1.s:1358   .debug_str:00000000000000c2 .LASF59
-     /tmp/ccylivc1.s:1464   .debug_str:00000000000004d8 .LASF36
-     /tmp/ccylivc1.s:1362   .debug_str:00000000000000df .LASF73
-     /tmp/ccylivc1.s:1456   .debug_str:00000000000004aa .LASF37
-GAS LISTING /tmp/ccylivc1.s 			page 6
+     /tmp/cciBSKAE.s:734    .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cciBSKAE.s:1390   .debug_str:00000000000001cd .LASF67
+     /tmp/cciBSKAE.s:1406   .debug_str:00000000000002fc .LASF68
+     /tmp/cciBSKAE.s:1348   .debug_str:0000000000000061 .LASF69
+     /tmp/cciBSKAE.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cciBSKAE.s:122    .text:00000000000000bc .Letext0
+     /tmp/cciBSKAE.s:1326   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cciBSKAE.s:1408   .debug_str:0000000000000309 .LASF0
+     /tmp/cciBSKAE.s:1380   .debug_str:0000000000000186 .LASF1
+     /tmp/cciBSKAE.s:1370   .debug_str:0000000000000136 .LASF2
+     /tmp/cciBSKAE.s:1340   .debug_str:0000000000000046 .LASF4
+     /tmp/cciBSKAE.s:1378   .debug_str:0000000000000174 .LASF3
+     /tmp/cciBSKAE.s:1330   .debug_str:0000000000000013 .LASF5
+     /tmp/cciBSKAE.s:1418   .debug_str:000000000000036b .LASF6
+     /tmp/cciBSKAE.s:1328   .debug_str:0000000000000000 .LASF7
+     /tmp/cciBSKAE.s:1360   .debug_str:00000000000000cc .LASF8
+     /tmp/cciBSKAE.s:1420   .debug_str:0000000000000372 .LASF9
+     /tmp/cciBSKAE.s:1338   .debug_str:0000000000000038 .LASF10
+     /tmp/cciBSKAE.s:1476   .debug_str:0000000000000516 .LASF11
+     /tmp/cciBSKAE.s:1364   .debug_str:00000000000000e7 .LASF12
+     /tmp/cciBSKAE.s:1460   .debug_str:00000000000004bf .LASF13
+     /tmp/cciBSKAE.s:1428   .debug_str:00000000000003a6 .LASF14
+     /tmp/cciBSKAE.s:1382   .debug_str:0000000000000199 .LASF15
+     /tmp/cciBSKAE.s:1350   .debug_str:000000000000007d .LASF16
+     /tmp/cciBSKAE.s:1422   .debug_str:0000000000000382 .LASF17
+     /tmp/cciBSKAE.s:1424   .debug_str:0000000000000398 .LASF18
+     /tmp/cciBSKAE.s:1446   .debug_str:000000000000047d .LASF70
+     /tmp/cciBSKAE.s:1472   .debug_str:0000000000000506 .LASF35
+     /tmp/cciBSKAE.s:1384   .debug_str:00000000000001a5 .LASF19
+     /tmp/cciBSKAE.s:1368   .debug_str:0000000000000105 .LASF21
+     /tmp/cciBSKAE.s:1468   .debug_str:00000000000004ee .LASF49
+     /tmp/cciBSKAE.s:1398   .debug_str:00000000000002c3 .LASF51
+     /tmp/cciBSKAE.s:1466   .debug_str:00000000000004e8 .LASF20
+     /tmp/cciBSKAE.s:1438   .debug_str:000000000000042e .LASF22
+     /tmp/cciBSKAE.s:1474   .debug_str:000000000000050e .LASF39
+     /tmp/cciBSKAE.s:1352   .debug_str:0000000000000093 .LASF41
+     /tmp/cciBSKAE.s:1376   .debug_str:000000000000016e .LASF71
+     /tmp/cciBSKAE.s:1386   .debug_str:00000000000001b2 .LASF72
+     /tmp/cciBSKAE.s:1342   .debug_str:000000000000004d .LASF23
+     /tmp/cciBSKAE.s:1392   .debug_str:0000000000000291 .LASF24
+     /tmp/cciBSKAE.s:1354   .debug_str:00000000000000a9 .LASF25
+     /tmp/cciBSKAE.s:1410   .debug_str:0000000000000316 .LASF26
+     /tmp/cciBSKAE.s:1452   .debug_str:0000000000000498 .LASF27
+     /tmp/cciBSKAE.s:1458   .debug_str:00000000000004af .LASF53
+     /tmp/cciBSKAE.s:1442   .debug_str:0000000000000452 .LASF28
+     /tmp/cciBSKAE.s:1470   .debug_str:00000000000004f9 .LASF29
+     /tmp/cciBSKAE.s:1372   .debug_str:0000000000000144 .LASF30
+     /tmp/cciBSKAE.s:1356   .debug_str:00000000000000b6 .LASF31
+     /tmp/cciBSKAE.s:1402   .debug_str:00000000000002e6 .LASF32
+     /tmp/cciBSKAE.s:1416   .debug_str:0000000000000361 .LASF33
+     /tmp/cciBSKAE.s:1366   .debug_str:00000000000000f6 .LASF34
+     /tmp/cciBSKAE.s:1448   .debug_str:0000000000000485 .LASF55
+     /tmp/cciBSKAE.s:1434   .debug_str:00000000000003f0 .LASF57
+     /tmp/cciBSKAE.s:1358   .debug_str:00000000000000c2 .LASF59
+     /tmp/cciBSKAE.s:1464   .debug_str:00000000000004d8 .LASF36
+     /tmp/cciBSKAE.s:1362   .debug_str:00000000000000df .LASF73
+     /tmp/cciBSKAE.s:1456   .debug_str:00000000000004aa .LASF37
+GAS LISTING /tmp/cciBSKAE.s 			page 6
 
 
-     /tmp/ccylivc1.s:1426   .debug_str:00000000000003a1 .LASF38
-     /tmp/ccylivc1.s:1432   .debug_str:00000000000003e5 .LASF40
-     /tmp/ccylivc1.s:1414   .debug_str:000000000000033e .LASF42
-     /tmp/ccylivc1.s:1454   .debug_str:00000000000004a1 .LASF43
-     /tmp/ccylivc1.s:1374   .debug_str:000000000000014e .LASF44
-     /tmp/ccylivc1.s:1346   .debug_str:0000000000000059 .LASF45
-     /tmp/ccylivc1.s:1412   .debug_str:000000000000031e .LASF46
-     /tmp/ccylivc1.s:1400   .debug_str:00000000000002dd .LASF47
-     /tmp/ccylivc1.s:1444   .debug_str:000000000000045d .LASF48
-     /tmp/ccylivc1.s:1334   .debug_str:0000000000000023 .LASF50
-     /tmp/ccylivc1.s:1436   .debug_str:0000000000000408 .LASF52
-     /tmp/ccylivc1.s:1396   .debug_str:00000000000002aa .LASF54
-     /tmp/ccylivc1.s:1462   .debug_str:00000000000004cf .LASF56
-     /tmp/ccylivc1.s:1430   .debug_str:00000000000003b6 .LASF58
-     /tmp/ccylivc1.s:1336   .debug_str:0000000000000031 .LASF60
-     /tmp/ccylivc1.s:1332   .debug_str:000000000000001a .LASF61
-     /tmp/ccylivc1.s:1394   .debug_str:00000000000002a5 .LASF62
-     /tmp/ccylivc1.s:57     .text:000000000000004c .LFB9
-     /tmp/ccylivc1.s:120    .text:00000000000000bc .LFE9
-     /tmp/ccylivc1.s:1344   .debug_str:0000000000000053 .LASF74
-     /tmp/ccylivc1.s:73     .text:0000000000000068 .LVL4
-     /tmp/ccylivc1.s:90     .text:000000000000007c .LVL5
-     /tmp/ccylivc1.s:101    .text:000000000000009c .LVL6
-     /tmp/ccylivc1.s:107    .text:00000000000000a8 .LVL7
-     /tmp/ccylivc1.s:1450   .debug_str:000000000000048d .LASF63
-     /tmp/ccylivc1.s:10     .text:0000000000000000 .LFB8
-     /tmp/ccylivc1.s:51     .text:000000000000004c .LFE8
-     /tmp/ccylivc1.s:26     .text:000000000000001c .LVL0
-     /tmp/ccylivc1.s:31     .text:0000000000000028 .LVL1
-     /tmp/ccylivc1.s:36     .text:0000000000000034 .LVL2
-     /tmp/ccylivc1.s:40     .text:000000000000003c .LVL3
-     /tmp/ccylivc1.s:1440   .debug_str:0000000000000442 .LASF64
-     /tmp/ccylivc1.s:1388   .debug_str:00000000000001c6 .LASF65
-     /tmp/ccylivc1.s:1404   .debug_str:00000000000002f3 .LASF66
-     /tmp/ccylivc1.s:129    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/cciBSKAE.s:1426   .debug_str:00000000000003a1 .LASF38
+     /tmp/cciBSKAE.s:1432   .debug_str:00000000000003e5 .LASF40
+     /tmp/cciBSKAE.s:1414   .debug_str:000000000000033e .LASF42
+     /tmp/cciBSKAE.s:1454   .debug_str:00000000000004a1 .LASF43
+     /tmp/cciBSKAE.s:1374   .debug_str:000000000000014e .LASF44
+     /tmp/cciBSKAE.s:1346   .debug_str:0000000000000059 .LASF45
+     /tmp/cciBSKAE.s:1412   .debug_str:000000000000031e .LASF46
+     /tmp/cciBSKAE.s:1400   .debug_str:00000000000002dd .LASF47
+     /tmp/cciBSKAE.s:1444   .debug_str:000000000000045d .LASF48
+     /tmp/cciBSKAE.s:1334   .debug_str:0000000000000023 .LASF50
+     /tmp/cciBSKAE.s:1436   .debug_str:0000000000000408 .LASF52
+     /tmp/cciBSKAE.s:1396   .debug_str:00000000000002aa .LASF54
+     /tmp/cciBSKAE.s:1462   .debug_str:00000000000004cf .LASF56
+     /tmp/cciBSKAE.s:1430   .debug_str:00000000000003b6 .LASF58
+     /tmp/cciBSKAE.s:1336   .debug_str:0000000000000031 .LASF60
+     /tmp/cciBSKAE.s:1332   .debug_str:000000000000001a .LASF61
+     /tmp/cciBSKAE.s:1394   .debug_str:00000000000002a5 .LASF62
+     /tmp/cciBSKAE.s:57     .text:000000000000004c .LFB9
+     /tmp/cciBSKAE.s:120    .text:00000000000000bc .LFE9
+     /tmp/cciBSKAE.s:1344   .debug_str:0000000000000053 .LASF74
+     /tmp/cciBSKAE.s:73     .text:0000000000000068 .LVL4
+     /tmp/cciBSKAE.s:90     .text:000000000000007c .LVL5
+     /tmp/cciBSKAE.s:101    .text:000000000000009c .LVL6
+     /tmp/cciBSKAE.s:107    .text:00000000000000a8 .LVL7
+     /tmp/cciBSKAE.s:1450   .debug_str:000000000000048d .LASF63
+     /tmp/cciBSKAE.s:10     .text:0000000000000000 .LFB8
+     /tmp/cciBSKAE.s:51     .text:000000000000004c .LFE8
+     /tmp/cciBSKAE.s:26     .text:000000000000001c .LVL0
+     /tmp/cciBSKAE.s:31     .text:0000000000000028 .LVL1
+     /tmp/cciBSKAE.s:36     .text:0000000000000034 .LVL2
+     /tmp/cciBSKAE.s:40     .text:000000000000003c .LVL3
+     /tmp/cciBSKAE.s:1440   .debug_str:0000000000000442 .LASF64
+     /tmp/cciBSKAE.s:1388   .debug_str:00000000000001c6 .LASF65
+     /tmp/cciBSKAE.s:1404   .debug_str:00000000000002f3 .LASF66
+     /tmp/cciBSKAE.s:129    .debug_info:0000000000000000 .Ldebug_info0
 
 UNDEFINED SYMBOLS
 __putc

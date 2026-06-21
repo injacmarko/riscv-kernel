@@ -15,11 +15,10 @@ public:
     int waitN(unsigned n);
     int signalN(unsigned n);
 
-    int val = 0;
-
 private:
     void block();
     void unblock();
+    int val = 0;
     KThread* blockedHead;
     KThread* blockedTail;
 };

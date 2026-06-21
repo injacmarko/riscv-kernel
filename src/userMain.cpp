@@ -15,7 +15,7 @@ void a(void*) {
         __putc('\n');
         sem_signal(mutex);
         sem_signal(xyReady);
-        //time_sleep(10);
+        time_sleep(10);
     }
     sem_signal_n(finished, 2);
 }
@@ -34,7 +34,7 @@ void b(void*) {
         __putc('\n');
         sem_signal(mutex);
         sem_signal(zReady);
-        //time_sleep(10);
+        time_sleep(10);
     }
     sem_signal_n(finished, 2);
 }

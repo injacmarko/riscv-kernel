@@ -1,0 +1,770 @@
+GAS LISTING /tmp/cc74vhiy.s 			page 1
+
+
+   1              		.file	"BoundedBuffer.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_ZN13BoundedBuffer6createEv
+   9              	_ZN13BoundedBuffer6createEv:
+  10              	.LFB8:
+  11              		.file 1 "src/kernel/BoundedBuffer.cpp"
+   1:src/kernel/BoundedBuffer.cpp **** #include "../../h/kernel/BoundedBuffer.h"
+   2:src/kernel/BoundedBuffer.cpp **** 
+   3:src/kernel/BoundedBuffer.cpp **** BoundedBuffer* BoundedBuffer::create() {
+  12              		.loc 1 3 40
+  13              		.cfi_startproc
+  14 0000 130101FE 		addi	sp,sp,-32
+  15              		.cfi_def_cfa_offset 32
+  16 0004 233C1100 		sd	ra,24(sp)
+  17 0008 23388100 		sd	s0,16(sp)
+  18 000c 23349100 		sd	s1,8(sp)
+  19              		.cfi_offset 1, -8
+  20              		.cfi_offset 8, -16
+  21              		.cfi_offset 9, -24
+  22 0010 13040102 		addi	s0,sp,32
+  23              		.cfi_def_cfa 8, 0
+   4:src/kernel/BoundedBuffer.cpp ****     BoundedBuffer* bb = (BoundedBuffer*)MemoryAllocator::memAlloc(MemoryAllocator::blockify(sizeof(
+  24              		.loc 1 4 5
+  25              		.loc 1 4 66 is_stmt 0
+  26 0014 13050012 		li	a0,288
+  27 0018 97000000 		call	_ZN15MemoryAllocator8blockifyEm@plt
+  27      E7800000 
+  28              	.LVL0:
+  29 0020 97000000 		call	_ZN15MemoryAllocator8memAllocEm@plt
+  29      E7800000 
+  30              	.LVL1:
+  31 0028 93040500 		mv	s1,a0
+  32              	.LVL2:
+   5:src/kernel/BoundedBuffer.cpp **** 
+   6:src/kernel/BoundedBuffer.cpp ****     if (bb) {
+  33              		.loc 1 6 5 is_stmt 1
+  34 002c 630A0504 		beqz	a0,.L1
+   7:src/kernel/BoundedBuffer.cpp ****         bb->head = 0;
+  35              		.loc 1 7 9
+  36              		.loc 1 7 18 is_stmt 0
+  37 0030 232C0510 		sw	zero,280(a0)
+   8:src/kernel/BoundedBuffer.cpp ****         bb->tail = 0;
+  38              		.loc 1 8 9 is_stmt 1
+  39              		.loc 1 8 18 is_stmt 0
+  40 0034 232E0510 		sw	zero,284(a0)
+   9:src/kernel/BoundedBuffer.cpp ****         if (KSemaphore::semOpen((sem_t*)&bb->mutex, 1) ||
+  41              		.loc 1 9 9 is_stmt 1
+  42              		.loc 1 9 32 is_stmt 0
+  43 0038 93051000 		li	a1,1
+  44 003c 97000000 		call	_ZN10KSemaphore7semOpenEPP4_semj@plt
+  44      E7800000 
+  45              	.LVL3:
+  10:src/kernel/BoundedBuffer.cpp ****         KSemaphore::semOpen((sem_t*)&bb->itemAvailable, 0) ||
+GAS LISTING /tmp/cc74vhiy.s 			page 2
+
+
+  46              		.loc 1 10 60
+  47 0044 63160502 		bnez	a0,.L3
+  48              		.loc 1 10 28 discriminator 2
+  49 0048 93050000 		li	a1,0
+  50 004c 13858400 		addi	a0,s1,8
+  51 0050 97000000 		call	_ZN10KSemaphore7semOpenEPP4_semj@plt
+  51      E7800000 
+  52              	.LVL4:
+   9:src/kernel/BoundedBuffer.cpp ****         if (KSemaphore::semOpen((sem_t*)&bb->mutex, 1) ||
+  53              		.loc 1 9 56 discriminator 2
+  54 0058 631C0500 		bnez	a0,.L3
+  11:src/kernel/BoundedBuffer.cpp ****         KSemaphore::semOpen((sem_t*)&bb->spaceAvailable, BUFFER_SIZE)) {
+  55              		.loc 1 11 28 discriminator 3
+  56 005c 93050010 		li	a1,256
+  57 0060 13850401 		addi	a0,s1,16
+  58 0064 97000000 		call	_ZN10KSemaphore7semOpenEPP4_semj@plt
+  58      E7800000 
+  59              	.LVL5:
+  10:src/kernel/BoundedBuffer.cpp ****         KSemaphore::semOpen((sem_t*)&bb->itemAvailable, 0) ||
+  60              		.loc 1 10 60 discriminator 3
+  61 006c 630A0500 		beqz	a0,.L1
+  62              	.L3:
+  12:src/kernel/BoundedBuffer.cpp ****             MemoryAllocator::memFree(bb);
+  63              		.loc 1 12 13 is_stmt 1 discriminator 1
+  64              		.loc 1 12 37 is_stmt 0 discriminator 1
+  65 0070 13850400 		mv	a0,s1
+  66 0074 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+  66      E7800000 
+  67              	.LVL6:
+  13:src/kernel/BoundedBuffer.cpp ****             bb = nullptr;
+  68              		.loc 1 13 13 is_stmt 1 discriminator 1
+  69              		.loc 1 13 16 is_stmt 0 discriminator 1
+  70 007c 93040000 		li	s1,0
+  14:src/kernel/BoundedBuffer.cpp ****         }
+  15:src/kernel/BoundedBuffer.cpp ****     }
+  16:src/kernel/BoundedBuffer.cpp ****     return bb;
+  71              		.loc 1 16 5 is_stmt 1 discriminator 1
+  72              	.LVL7:
+  73              	.L1:
+  17:src/kernel/BoundedBuffer.cpp **** }
+  74              		.loc 1 17 1 is_stmt 0
+  75 0080 13850400 		mv	a0,s1
+  76 0084 83308101 		ld	ra,24(sp)
+  77              		.cfi_restore 1
+  78 0088 03340101 		ld	s0,16(sp)
+  79              		.cfi_restore 8
+  80              		.cfi_def_cfa 2, 32
+  81 008c 83348100 		ld	s1,8(sp)
+  82              		.cfi_restore 9
+  83 0090 13010102 		addi	sp,sp,32
+  84              		.cfi_def_cfa_offset 0
+  85 0094 67800000 		jr	ra
+  86              		.cfi_endproc
+  87              	.LFE8:
+  89              		.align	2
+  90              		.globl	_ZN13BoundedBuffer7destroyEPS_
+  92              	_ZN13BoundedBuffer7destroyEPS_:
+GAS LISTING /tmp/cc74vhiy.s 			page 3
+
+
+  93              	.LFB9:
+  18:src/kernel/BoundedBuffer.cpp **** 
+  19:src/kernel/BoundedBuffer.cpp **** int BoundedBuffer::destroy(BoundedBuffer* bb) {
+  94              		.loc 1 19 47 is_stmt 1
+  95              		.cfi_startproc
+  96              	.LVL8:
+  20:src/kernel/BoundedBuffer.cpp ****     if (!bb) return -1;
+  97              		.loc 1 20 5
+  98 0098 630C0506 		beqz	a0,.L9
+  19:src/kernel/BoundedBuffer.cpp ****     if (!bb) return -1;
+  99              		.loc 1 19 47 is_stmt 0
+ 100 009c 130101FE 		addi	sp,sp,-32
+ 101              		.cfi_def_cfa_offset 32
+ 102 00a0 233C1100 		sd	ra,24(sp)
+ 103 00a4 23388100 		sd	s0,16(sp)
+ 104 00a8 23349100 		sd	s1,8(sp)
+ 105              		.cfi_offset 1, -8
+ 106              		.cfi_offset 8, -16
+ 107              		.cfi_offset 9, -24
+ 108 00ac 13040102 		addi	s0,sp,32
+ 109              		.cfi_def_cfa 8, 0
+ 110 00b0 93040500 		mv	s1,a0
+  21:src/kernel/BoundedBuffer.cpp ****     if (KSemaphore::semClose((sem_t)bb->mutex) || KSemaphore::semClose((sem_t)bb->itemAvailable) ||
+ 111              		.loc 1 21 5 is_stmt 1
+ 112              		.loc 1 21 29 is_stmt 0
+ 113 00b4 03350500 		ld	a0,0(a0)
+ 114              	.LVL9:
+ 115 00b8 97000000 		call	_ZN10KSemaphore8semCloseEP4_sem@plt
+ 115      E7800000 
+ 116              	.LVL10:
+ 117              		.loc 1 21 98
+ 118 00c0 63140504 		bnez	a0,.L7
+ 119              		.loc 1 21 71 discriminator 2
+ 120 00c4 03B58400 		ld	a0,8(s1)
+ 121 00c8 97000000 		call	_ZN10KSemaphore8semCloseEP4_sem@plt
+ 121      E7800000 
+ 122              	.LVL11:
+ 123              		.loc 1 21 48 discriminator 2
+ 124 00d0 631C0502 		bnez	a0,.L7
+ 125              		.loc 1 21 121 discriminator 4
+ 126 00d4 03B50401 		ld	a0,16(s1)
+ 127 00d8 97000000 		call	_ZN10KSemaphore8semCloseEP4_sem@plt
+ 127      E7800000 
+ 128              	.LVL12:
+ 129              		.loc 1 21 98 discriminator 4
+ 130 00e0 63140502 		bnez	a0,.L7
+  22:src/kernel/BoundedBuffer.cpp **** 
+  23:src/kernel/BoundedBuffer.cpp ****     if (MemoryAllocator::memFree(bb)) return -2;
+ 131              		.loc 1 23 5 is_stmt 1
+ 132              		.loc 1 23 33 is_stmt 0
+ 133 00e4 13850400 		mv	a0,s1
+ 134 00e8 97000000 		call	_ZN15MemoryAllocator7memFreeEPv@plt
+ 134      E7800000 
+ 135              	.LVL13:
+ 136              		.loc 1 23 5
+ 137 00f0 63140502 		bnez	a0,.L15
+ 138              	.L6:
+GAS LISTING /tmp/cc74vhiy.s 			page 4
+
+
+  24:src/kernel/BoundedBuffer.cpp ****     return 0;
+  25:src/kernel/BoundedBuffer.cpp **** }
+ 139              		.loc 1 25 1
+ 140 00f4 83308101 		ld	ra,24(sp)
+ 141              		.cfi_remember_state
+ 142              		.cfi_restore 1
+ 143 00f8 03340101 		ld	s0,16(sp)
+ 144              		.cfi_restore 8
+ 145              		.cfi_def_cfa 2, 32
+ 146 00fc 83348100 		ld	s1,8(sp)
+ 147              		.cfi_restore 9
+ 148              	.LVL14:
+ 149 0100 13010102 		addi	sp,sp,32
+ 150              		.cfi_def_cfa_offset 0
+ 151 0104 67800000 		jr	ra
+ 152              	.LVL15:
+ 153              	.L7:
+ 154              		.cfi_restore_state
+  21:src/kernel/BoundedBuffer.cpp **** 
+ 155              		.loc 1 21 150 is_stmt 1 discriminator 5
+  21:src/kernel/BoundedBuffer.cpp **** 
+ 156              		.loc 1 21 158 is_stmt 0 discriminator 5
+ 157 0108 1305D0FF 		li	a0,-3
+ 158 010c 6FF09FFE 		j	.L6
+ 159              	.LVL16:
+ 160              	.L9:
+ 161              		.cfi_def_cfa_register 2
+ 162              		.cfi_restore 1
+ 163              		.cfi_restore 8
+ 164              		.cfi_restore 9
+  20:src/kernel/BoundedBuffer.cpp ****     if (KSemaphore::semClose((sem_t)bb->mutex) || KSemaphore::semClose((sem_t)bb->itemAvailable) ||
+ 165              		.loc 1 20 22
+ 166 0110 1305F0FF 		li	a0,-1
+ 167              	.LVL17:
+ 168              		.loc 1 25 1
+ 169 0114 67800000 		ret
+ 170              	.LVL18:
+ 171              	.L15:
+ 172              		.cfi_def_cfa_register 8
+ 173              		.cfi_offset 1, -8
+ 174              		.cfi_offset 8, -16
+ 175              		.cfi_offset 9, -24
+  23:src/kernel/BoundedBuffer.cpp ****     return 0;
+ 176              		.loc 1 23 47
+ 177 0118 1305E0FF 		li	a0,-2
+ 178 011c 6FF09FFD 		j	.L6
+ 179              		.cfi_endproc
+ 180              	.LFE9:
+ 182              		.align	2
+ 183              		.globl	_ZN13BoundedBuffer3addEh
+ 185              	_ZN13BoundedBuffer3addEh:
+ 186              	.LFB10:
+  26:src/kernel/BoundedBuffer.cpp **** 
+  27:src/kernel/BoundedBuffer.cpp **** void BoundedBuffer::add(uint8 data) {
+ 187              		.loc 1 27 37 is_stmt 1
+ 188              		.cfi_startproc
+ 189              	.LVL19:
+GAS LISTING /tmp/cc74vhiy.s 			page 5
+
+
+ 190 0120 130101FE 		addi	sp,sp,-32
+ 191              		.cfi_def_cfa_offset 32
+ 192 0124 233C1100 		sd	ra,24(sp)
+ 193 0128 23388100 		sd	s0,16(sp)
+ 194 012c 23349100 		sd	s1,8(sp)
+ 195 0130 23302101 		sd	s2,0(sp)
+ 196              		.cfi_offset 1, -8
+ 197              		.cfi_offset 8, -16
+ 198              		.cfi_offset 9, -24
+ 199              		.cfi_offset 18, -32
+ 200 0134 13040102 		addi	s0,sp,32
+ 201              		.cfi_def_cfa 8, 0
+ 202 0138 93040500 		mv	s1,a0
+ 203 013c 13890500 		mv	s2,a1
+  28:src/kernel/BoundedBuffer.cpp ****     spaceAvailable->wait();
+ 204              		.loc 1 28 5
+ 205              		.loc 1 28 25 is_stmt 0
+ 206 0140 03350501 		ld	a0,16(a0)
+ 207              	.LVL20:
+ 208 0144 97000000 		call	_ZN10KSemaphore4waitEv@plt
+ 208      E7800000 
+ 209              	.LVL21:
+  29:src/kernel/BoundedBuffer.cpp ****     mutex->wait();
+ 210              		.loc 1 29 5 is_stmt 1
+ 211              		.loc 1 29 16 is_stmt 0
+ 212 014c 03B50400 		ld	a0,0(s1)
+ 213 0150 97000000 		call	_ZN10KSemaphore4waitEv@plt
+ 213      E7800000 
+ 214              	.LVL22:
+  30:src/kernel/BoundedBuffer.cpp ****     buffer[tail] = data;
+ 215              		.loc 1 30 5 is_stmt 1
+ 216              		.loc 1 30 12 is_stmt 0
+ 217 0158 83A7C411 		lw	a5,284(s1)
+ 218              		.loc 1 30 18
+ 219 015c 3387F400 		add	a4,s1,a5
+ 220 0160 230C2701 		sb	s2,24(a4)
+  31:src/kernel/BoundedBuffer.cpp ****     tail = (tail+1)%BUFFER_SIZE;
+ 221              		.loc 1 31 5 is_stmt 1
+ 222              		.loc 1 31 17 is_stmt 0
+ 223 0164 9B871700 		addiw	a5,a5,1
+ 224              		.loc 1 31 20
+ 225 0168 1BD7F741 		sraiw	a4,a5,31
+ 226 016c 1B578701 		srliw	a4,a4,24
+ 227 0170 BB87E700 		addw	a5,a5,a4
+ 228 0174 93F7F70F 		andi	a5,a5,255
+ 229 0178 BB87E740 		subw	a5,a5,a4
+ 230              		.loc 1 31 10
+ 231 017c 23AEF410 		sw	a5,284(s1)
+  32:src/kernel/BoundedBuffer.cpp ****     mutex->signal();
+ 232              		.loc 1 32 5 is_stmt 1
+ 233              		.loc 1 32 18 is_stmt 0
+ 234 0180 03B50400 		ld	a0,0(s1)
+ 235 0184 97000000 		call	_ZN10KSemaphore6signalEv@plt
+ 235      E7800000 
+ 236              	.LVL23:
+  33:src/kernel/BoundedBuffer.cpp ****     itemAvailable->signal();
+ 237              		.loc 1 33 5 is_stmt 1
+GAS LISTING /tmp/cc74vhiy.s 			page 6
+
+
+ 238              		.loc 1 33 26 is_stmt 0
+ 239 018c 03B58400 		ld	a0,8(s1)
+ 240 0190 97000000 		call	_ZN10KSemaphore6signalEv@plt
+ 240      E7800000 
+ 241              	.LVL24:
+  34:src/kernel/BoundedBuffer.cpp **** }
+ 242              		.loc 1 34 1
+ 243 0198 83308101 		ld	ra,24(sp)
+ 244              		.cfi_restore 1
+ 245 019c 03340101 		ld	s0,16(sp)
+ 246              		.cfi_restore 8
+ 247              		.cfi_def_cfa 2, 32
+ 248 01a0 83348100 		ld	s1,8(sp)
+ 249              		.cfi_restore 9
+ 250              	.LVL25:
+ 251 01a4 03390100 		ld	s2,0(sp)
+ 252              		.cfi_restore 18
+ 253 01a8 13010102 		addi	sp,sp,32
+ 254              		.cfi_def_cfa_offset 0
+ 255 01ac 67800000 		jr	ra
+ 256              		.cfi_endproc
+ 257              	.LFE10:
+ 259              		.align	2
+ 260              		.globl	_ZN13BoundedBuffer4takeEv
+ 262              	_ZN13BoundedBuffer4takeEv:
+ 263              	.LFB11:
+  35:src/kernel/BoundedBuffer.cpp **** 
+  36:src/kernel/BoundedBuffer.cpp **** uint8 BoundedBuffer::take() {
+ 264              		.loc 1 36 29 is_stmt 1
+ 265              		.cfi_startproc
+ 266              	.LVL26:
+ 267 01b0 130101FE 		addi	sp,sp,-32
+ 268              		.cfi_def_cfa_offset 32
+ 269 01b4 233C1100 		sd	ra,24(sp)
+ 270 01b8 23388100 		sd	s0,16(sp)
+ 271 01bc 23349100 		sd	s1,8(sp)
+ 272 01c0 23302101 		sd	s2,0(sp)
+ 273              		.cfi_offset 1, -8
+ 274              		.cfi_offset 8, -16
+ 275              		.cfi_offset 9, -24
+ 276              		.cfi_offset 18, -32
+ 277 01c4 13040102 		addi	s0,sp,32
+ 278              		.cfi_def_cfa 8, 0
+ 279 01c8 93040500 		mv	s1,a0
+  37:src/kernel/BoundedBuffer.cpp ****     itemAvailable->wait();
+ 280              		.loc 1 37 5
+ 281              		.loc 1 37 24 is_stmt 0
+ 282 01cc 03358500 		ld	a0,8(a0)
+ 283              	.LVL27:
+ 284 01d0 97000000 		call	_ZN10KSemaphore4waitEv@plt
+ 284      E7800000 
+ 285              	.LVL28:
+  38:src/kernel/BoundedBuffer.cpp ****     mutex->wait();
+ 286              		.loc 1 38 5 is_stmt 1
+ 287              		.loc 1 38 16 is_stmt 0
+ 288 01d8 03B50400 		ld	a0,0(s1)
+ 289 01dc 97000000 		call	_ZN10KSemaphore4waitEv@plt
+GAS LISTING /tmp/cc74vhiy.s 			page 7
+
+
+ 289      E7800000 
+ 290              	.LVL29:
+  39:src/kernel/BoundedBuffer.cpp ****     uint8 d = buffer[head];
+ 291              		.loc 1 39 5 is_stmt 1
+ 292              		.loc 1 39 22 is_stmt 0
+ 293 01e4 83A78411 		lw	a5,280(s1)
+ 294              		.loc 1 39 11
+ 295 01e8 3387F400 		add	a4,s1,a5
+ 296 01ec 03498701 		lbu	s2,24(a4)
+ 297              	.LVL30:
+  40:src/kernel/BoundedBuffer.cpp ****     head = (head+1)%BUFFER_SIZE;
+ 298              		.loc 1 40 5 is_stmt 1
+ 299              		.loc 1 40 17 is_stmt 0
+ 300 01f0 9B871700 		addiw	a5,a5,1
+ 301              		.loc 1 40 20
+ 302 01f4 1BD7F741 		sraiw	a4,a5,31
+ 303 01f8 1B578701 		srliw	a4,a4,24
+ 304 01fc BB87E700 		addw	a5,a5,a4
+ 305 0200 93F7F70F 		andi	a5,a5,255
+ 306 0204 BB87E740 		subw	a5,a5,a4
+ 307              		.loc 1 40 10
+ 308 0208 23ACF410 		sw	a5,280(s1)
+  41:src/kernel/BoundedBuffer.cpp ****     mutex->signal();
+ 309              		.loc 1 41 5 is_stmt 1
+ 310              		.loc 1 41 18 is_stmt 0
+ 311 020c 03B50400 		ld	a0,0(s1)
+ 312 0210 97000000 		call	_ZN10KSemaphore6signalEv@plt
+ 312      E7800000 
+ 313              	.LVL31:
+  42:src/kernel/BoundedBuffer.cpp ****     spaceAvailable->signal();
+ 314              		.loc 1 42 5 is_stmt 1
+ 315              		.loc 1 42 27 is_stmt 0
+ 316 0218 03B50401 		ld	a0,16(s1)
+ 317 021c 97000000 		call	_ZN10KSemaphore6signalEv@plt
+ 317      E7800000 
+ 318              	.LVL32:
+  43:src/kernel/BoundedBuffer.cpp ****     return d;
+ 319              		.loc 1 43 5 is_stmt 1
+  44:src/kernel/BoundedBuffer.cpp **** }
+ 320              		.loc 1 44 1 is_stmt 0
+ 321 0224 13050900 		mv	a0,s2
+ 322 0228 83308101 		ld	ra,24(sp)
+ 323              		.cfi_restore 1
+ 324 022c 03340101 		ld	s0,16(sp)
+ 325              		.cfi_restore 8
+ 326              		.cfi_def_cfa 2, 32
+ 327 0230 83348100 		ld	s1,8(sp)
+ 328              		.cfi_restore 9
+ 329              	.LVL33:
+ 330 0234 03390100 		ld	s2,0(sp)
+ 331              		.cfi_restore 18
+ 332              	.LVL34:
+ 333 0238 13010102 		addi	sp,sp,32
+ 334              		.cfi_def_cfa_offset 0
+ 335 023c 67800000 		jr	ra
+ 336              		.cfi_endproc
+ 337              	.LFE11:
+GAS LISTING /tmp/cc74vhiy.s 			page 8
+
+
+ 339              	.Letext0:
+ 340              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
+ 341              		.file 3 "src/kernel/../../h/kernel/../syscall_c.h"
+ 342              		.file 4 "src/kernel/../../h/kernel/KThread.h"
+ 343              		.file 5 "src/kernel/../../h/kernel/MemoryAllocator.h"
+ 344              		.file 6 "src/kernel/../../h/kernel/KSemaphore.h"
+ 345              		.file 7 "src/kernel/../../h/kernel/BoundedBuffer.h"
+GAS LISTING /tmp/cc74vhiy.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 BoundedBuffer.cpp
+     /tmp/cc74vhiy.s:9      .text:0000000000000000 _ZN13BoundedBuffer6createEv
+     /tmp/cc74vhiy.s:13     .text:0000000000000000 .L0 
+     /tmp/cc74vhiy.s:14     .text:0000000000000000 .L0 
+     /tmp/cc74vhiy.s:15     .text:0000000000000004 .L0 
+     /tmp/cc74vhiy.s:19     .text:0000000000000010 .L0 
+     /tmp/cc74vhiy.s:20     .text:0000000000000010 .L0 
+     /tmp/cc74vhiy.s:21     .text:0000000000000010 .L0 
+     /tmp/cc74vhiy.s:23     .text:0000000000000014 .L0 
+     /tmp/cc74vhiy.s:25     .text:0000000000000014 .L0 
+     /tmp/cc74vhiy.s:26     .text:0000000000000014 .L0 
+     /tmp/cc74vhiy.s:34     .text:000000000000002c .L0 
+     /tmp/cc74vhiy.s:36     .text:0000000000000030 .L0 
+     /tmp/cc74vhiy.s:37     .text:0000000000000030 .L0 
+     /tmp/cc74vhiy.s:39     .text:0000000000000034 .L0 
+     /tmp/cc74vhiy.s:40     .text:0000000000000034 .L0 
+     /tmp/cc74vhiy.s:42     .text:0000000000000038 .L0 
+     /tmp/cc74vhiy.s:43     .text:0000000000000038 .L0 
+     /tmp/cc74vhiy.s:47     .text:0000000000000044 .L0 
+     /tmp/cc74vhiy.s:49     .text:0000000000000048 .L0 
+     /tmp/cc74vhiy.s:54     .text:0000000000000058 .L0 
+     /tmp/cc74vhiy.s:56     .text:000000000000005c .L0 
+     /tmp/cc74vhiy.s:61     .text:000000000000006c .L0 
+     /tmp/cc74vhiy.s:64     .text:0000000000000070 .L0 
+     /tmp/cc74vhiy.s:65     .text:0000000000000070 .L0 
+     /tmp/cc74vhiy.s:69     .text:000000000000007c .L0 
+     /tmp/cc74vhiy.s:70     .text:000000000000007c .L0 
+     /tmp/cc74vhiy.s:74     .text:0000000000000080 .L0 
+     /tmp/cc74vhiy.s:75     .text:0000000000000080 .L0 
+     /tmp/cc74vhiy.s:77     .text:0000000000000088 .L0 
+     /tmp/cc74vhiy.s:79     .text:000000000000008c .L0 
+     /tmp/cc74vhiy.s:80     .text:000000000000008c .L0 
+     /tmp/cc74vhiy.s:82     .text:0000000000000090 .L0 
+     /tmp/cc74vhiy.s:84     .text:0000000000000094 .L0 
+     /tmp/cc74vhiy.s:86     .text:0000000000000098 .L0 
+     /tmp/cc74vhiy.s:92     .text:0000000000000098 _ZN13BoundedBuffer7destroyEPS_
+     /tmp/cc74vhiy.s:95     .text:0000000000000098 .L0 
+     /tmp/cc74vhiy.s:97     .text:0000000000000098 .L0 
+     /tmp/cc74vhiy.s:98     .text:0000000000000098 .L0 
+     /tmp/cc74vhiy.s:100    .text:000000000000009c .L0 
+     /tmp/cc74vhiy.s:101    .text:00000000000000a0 .L0 
+     /tmp/cc74vhiy.s:105    .text:00000000000000ac .L0 
+     /tmp/cc74vhiy.s:106    .text:00000000000000ac .L0 
+     /tmp/cc74vhiy.s:107    .text:00000000000000ac .L0 
+     /tmp/cc74vhiy.s:109    .text:00000000000000b0 .L0 
+     /tmp/cc74vhiy.s:112    .text:00000000000000b4 .L0 
+     /tmp/cc74vhiy.s:113    .text:00000000000000b4 .L0 
+     /tmp/cc74vhiy.s:118    .text:00000000000000c0 .L0 
+     /tmp/cc74vhiy.s:120    .text:00000000000000c4 .L0 
+     /tmp/cc74vhiy.s:124    .text:00000000000000d0 .L0 
+     /tmp/cc74vhiy.s:126    .text:00000000000000d4 .L0 
+     /tmp/cc74vhiy.s:130    .text:00000000000000e0 .L0 
+     /tmp/cc74vhiy.s:132    .text:00000000000000e4 .L0 
+     /tmp/cc74vhiy.s:133    .text:00000000000000e4 .L0 
+     /tmp/cc74vhiy.s:137    .text:00000000000000f0 .L0 
+     /tmp/cc74vhiy.s:140    .text:00000000000000f4 .L0 
+GAS LISTING /tmp/cc74vhiy.s 			page 10
+
+
+     /tmp/cc74vhiy.s:141    .text:00000000000000f8 .L0 
+     /tmp/cc74vhiy.s:142    .text:00000000000000f8 .L0 
+     /tmp/cc74vhiy.s:144    .text:00000000000000fc .L0 
+     /tmp/cc74vhiy.s:145    .text:00000000000000fc .L0 
+     /tmp/cc74vhiy.s:147    .text:0000000000000100 .L0 
+     /tmp/cc74vhiy.s:150    .text:0000000000000104 .L0 
+     /tmp/cc74vhiy.s:154    .text:0000000000000108 .L0 
+     /tmp/cc74vhiy.s:156    .text:0000000000000108 .L0 
+     /tmp/cc74vhiy.s:157    .text:0000000000000108 .L0 
+     /tmp/cc74vhiy.s:161    .text:0000000000000110 .L0 
+     /tmp/cc74vhiy.s:162    .text:0000000000000110 .L0 
+     /tmp/cc74vhiy.s:163    .text:0000000000000110 .L0 
+     /tmp/cc74vhiy.s:164    .text:0000000000000110 .L0 
+     /tmp/cc74vhiy.s:166    .text:0000000000000110 .L0 
+     /tmp/cc74vhiy.s:169    .text:0000000000000114 .L0 
+     /tmp/cc74vhiy.s:172    .text:0000000000000118 .L0 
+     /tmp/cc74vhiy.s:173    .text:0000000000000118 .L0 
+     /tmp/cc74vhiy.s:174    .text:0000000000000118 .L0 
+     /tmp/cc74vhiy.s:175    .text:0000000000000118 .L0 
+     /tmp/cc74vhiy.s:177    .text:0000000000000118 .L0 
+     /tmp/cc74vhiy.s:179    .text:0000000000000120 .L0 
+     /tmp/cc74vhiy.s:185    .text:0000000000000120 _ZN13BoundedBuffer3addEh
+     /tmp/cc74vhiy.s:188    .text:0000000000000120 .L0 
+     /tmp/cc74vhiy.s:190    .text:0000000000000120 .L0 
+     /tmp/cc74vhiy.s:191    .text:0000000000000124 .L0 
+     /tmp/cc74vhiy.s:196    .text:0000000000000134 .L0 
+     /tmp/cc74vhiy.s:197    .text:0000000000000134 .L0 
+     /tmp/cc74vhiy.s:198    .text:0000000000000134 .L0 
+     /tmp/cc74vhiy.s:199    .text:0000000000000134 .L0 
+     /tmp/cc74vhiy.s:201    .text:0000000000000138 .L0 
+     /tmp/cc74vhiy.s:205    .text:0000000000000140 .L0 
+     /tmp/cc74vhiy.s:206    .text:0000000000000140 .L0 
+     /tmp/cc74vhiy.s:211    .text:000000000000014c .L0 
+     /tmp/cc74vhiy.s:212    .text:000000000000014c .L0 
+     /tmp/cc74vhiy.s:216    .text:0000000000000158 .L0 
+     /tmp/cc74vhiy.s:217    .text:0000000000000158 .L0 
+     /tmp/cc74vhiy.s:219    .text:000000000000015c .L0 
+     /tmp/cc74vhiy.s:222    .text:0000000000000164 .L0 
+     /tmp/cc74vhiy.s:223    .text:0000000000000164 .L0 
+     /tmp/cc74vhiy.s:225    .text:0000000000000168 .L0 
+     /tmp/cc74vhiy.s:231    .text:000000000000017c .L0 
+     /tmp/cc74vhiy.s:233    .text:0000000000000180 .L0 
+     /tmp/cc74vhiy.s:234    .text:0000000000000180 .L0 
+     /tmp/cc74vhiy.s:238    .text:000000000000018c .L0 
+     /tmp/cc74vhiy.s:239    .text:000000000000018c .L0 
+     /tmp/cc74vhiy.s:243    .text:0000000000000198 .L0 
+     /tmp/cc74vhiy.s:244    .text:000000000000019c .L0 
+     /tmp/cc74vhiy.s:246    .text:00000000000001a0 .L0 
+     /tmp/cc74vhiy.s:247    .text:00000000000001a0 .L0 
+     /tmp/cc74vhiy.s:249    .text:00000000000001a4 .L0 
+     /tmp/cc74vhiy.s:252    .text:00000000000001a8 .L0 
+     /tmp/cc74vhiy.s:254    .text:00000000000001ac .L0 
+     /tmp/cc74vhiy.s:256    .text:00000000000001b0 .L0 
+     /tmp/cc74vhiy.s:262    .text:00000000000001b0 _ZN13BoundedBuffer4takeEv
+     /tmp/cc74vhiy.s:265    .text:00000000000001b0 .L0 
+     /tmp/cc74vhiy.s:267    .text:00000000000001b0 .L0 
+     /tmp/cc74vhiy.s:268    .text:00000000000001b4 .L0 
+GAS LISTING /tmp/cc74vhiy.s 			page 11
+
+
+     /tmp/cc74vhiy.s:273    .text:00000000000001c4 .L0 
+     /tmp/cc74vhiy.s:274    .text:00000000000001c4 .L0 
+     /tmp/cc74vhiy.s:275    .text:00000000000001c4 .L0 
+     /tmp/cc74vhiy.s:276    .text:00000000000001c4 .L0 
+     /tmp/cc74vhiy.s:278    .text:00000000000001c8 .L0 
+     /tmp/cc74vhiy.s:281    .text:00000000000001cc .L0 
+     /tmp/cc74vhiy.s:282    .text:00000000000001cc .L0 
+     /tmp/cc74vhiy.s:287    .text:00000000000001d8 .L0 
+     /tmp/cc74vhiy.s:288    .text:00000000000001d8 .L0 
+     /tmp/cc74vhiy.s:292    .text:00000000000001e4 .L0 
+     /tmp/cc74vhiy.s:293    .text:00000000000001e4 .L0 
+     /tmp/cc74vhiy.s:295    .text:00000000000001e8 .L0 
+     /tmp/cc74vhiy.s:299    .text:00000000000001f0 .L0 
+     /tmp/cc74vhiy.s:300    .text:00000000000001f0 .L0 
+     /tmp/cc74vhiy.s:302    .text:00000000000001f4 .L0 
+     /tmp/cc74vhiy.s:308    .text:0000000000000208 .L0 
+     /tmp/cc74vhiy.s:310    .text:000000000000020c .L0 
+     /tmp/cc74vhiy.s:311    .text:000000000000020c .L0 
+     /tmp/cc74vhiy.s:315    .text:0000000000000218 .L0 
+     /tmp/cc74vhiy.s:316    .text:0000000000000218 .L0 
+     /tmp/cc74vhiy.s:320    .text:0000000000000224 .L0 
+     /tmp/cc74vhiy.s:321    .text:0000000000000224 .L0 
+     /tmp/cc74vhiy.s:323    .text:000000000000022c .L0 
+     /tmp/cc74vhiy.s:325    .text:0000000000000230 .L0 
+     /tmp/cc74vhiy.s:326    .text:0000000000000230 .L0 
+     /tmp/cc74vhiy.s:328    .text:0000000000000234 .L0 
+     /tmp/cc74vhiy.s:331    .text:0000000000000238 .L0 
+     /tmp/cc74vhiy.s:334    .text:000000000000023c .L0 
+     /tmp/cc74vhiy.s:336    .text:0000000000000240 .L0 
+     /tmp/cc74vhiy.s:346    .text:0000000000000240 .L0 
+     /tmp/cc74vhiy.s:73     .text:0000000000000080 .L1
+     /tmp/cc74vhiy.s:62     .text:0000000000000070 .L3
+     /tmp/cc74vhiy.s:160    .text:0000000000000110 .L9
+     /tmp/cc74vhiy.s:153    .text:0000000000000108 .L7
+     /tmp/cc74vhiy.s:171    .text:0000000000000118 .L15
+     /tmp/cc74vhiy.s:138    .text:00000000000000f4 .L6
+     /tmp/cc74vhiy.s:1303   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/cc74vhiy.s:2325   .debug_str:000000000000051f .LASF104
+     /tmp/cc74vhiy.s:2339   .debug_str:0000000000000648 .LASF105
+     /tmp/cc74vhiy.s:2169   .debug_str:00000000000000b5 .LASF106
+     /tmp/cc74vhiy.s:5      .text:0000000000000000 .Ltext0
+     /tmp/cc74vhiy.s:339    .text:0000000000000240 .Letext0
+     /tmp/cc74vhiy.s:2141   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/cc74vhiy.s:2271   .debug_str:000000000000039c .LASF0
+     /tmp/cc74vhiy.s:2281   .debug_str:00000000000003da .LASF1
+     /tmp/cc74vhiy.s:2251   .debug_str:0000000000000327 .LASF2
+     /tmp/cc74vhiy.s:2197   .debug_str:0000000000000187 .LASF3
+     /tmp/cc74vhiy.s:2229   .debug_str:0000000000000281 .LASF4
+     /tmp/cc74vhiy.s:2317   .debug_str:00000000000004f4 .LASF5
+     /tmp/cc74vhiy.s:2163   .debug_str:0000000000000096 .LASF6
+     /tmp/cc74vhiy.s:2187   .debug_str:0000000000000141 .LASF7
+     /tmp/cc74vhiy.s:2287   .debug_str:0000000000000402 .LASF8
+     /tmp/cc74vhiy.s:2269   .debug_str:0000000000000389 .LASF9
+     /tmp/cc74vhiy.s:2335   .debug_str:0000000000000618 .LASF10
+     /tmp/cc74vhiy.s:2215   .debug_str:00000000000001f8 .LASF11
+     /tmp/cc74vhiy.s:2297   .debug_str:000000000000045e .LASF12
+     /tmp/cc74vhiy.s:2327   .debug_str:00000000000005e3 .LASF13
+GAS LISTING /tmp/cc74vhiy.s 			page 12
+
+
+     /tmp/cc74vhiy.s:2167   .debug_str:00000000000000a5 .LASF14
+     /tmp/cc74vhiy.s:2147   .debug_str:000000000000001d .LASF15
+     /tmp/cc74vhiy.s:2171   .debug_str:00000000000000d1 .LASF16
+     /tmp/cc74vhiy.s:2313   .debug_str:00000000000004d3 .LASF17
+     /tmp/cc74vhiy.s:2181   .debug_str:0000000000000121 .LASF18
+     /tmp/cc74vhiy.s:2143   .debug_str:0000000000000000 .LASF19
+     /tmp/cc74vhiy.s:2225   .debug_str:0000000000000274 .LASF21
+     /tmp/cc74vhiy.s:2203   .debug_str:00000000000001b8 .LASF20
+     /tmp/cc74vhiy.s:2227   .debug_str:000000000000027c .LASF22
+     /tmp/cc74vhiy.s:2195   .debug_str:000000000000017f .LASF39
+     /tmp/cc74vhiy.s:2153   .debug_str:000000000000003f .LASF23
+     /tmp/cc74vhiy.s:2217   .debug_str:0000000000000206 .LASF25
+     /tmp/cc74vhiy.s:2345   .debug_str:0000000000000697 .LASF53
+     /tmp/cc74vhiy.s:2293   .debug_str:000000000000043b .LASF55
+     /tmp/cc74vhiy.s:2277   .debug_str:00000000000003ce .LASF24
+     /tmp/cc74vhiy.s:2329   .debug_str:00000000000005f2 .LASF26
+     /tmp/cc74vhiy.s:2231   .debug_str:0000000000000288 .LASF43
+     /tmp/cc74vhiy.s:2265   .debug_str:000000000000036e .LASF45
+     /tmp/cc74vhiy.s:2263   .debug_str:0000000000000368 .LASF71
+     /tmp/cc74vhiy.s:2145   .debug_str:0000000000000009 .LASF73
+     /tmp/cc74vhiy.s:2191   .debug_str:0000000000000160 .LASF27
+     /tmp/cc74vhiy.s:2253   .debug_str:0000000000000335 .LASF28
+     /tmp/cc74vhiy.s:2273   .debug_str:00000000000003a9 .LASF29
+     /tmp/cc74vhiy.s:2205   .debug_str:00000000000001be .LASF30
+     /tmp/cc74vhiy.s:2237   .debug_str:00000000000002a2 .LASF31
+     /tmp/cc74vhiy.s:2243   .debug_str:00000000000002be .LASF57
+     /tmp/cc74vhiy.s:2315   .debug_str:00000000000004e9 .LASF32
+     /tmp/cc74vhiy.s:2221   .debug_str:0000000000000258 .LASF33
+     /tmp/cc74vhiy.s:2355   .debug_str:000000000000070a .LASF34
+     /tmp/cc74vhiy.s:2233   .debug_str:0000000000000290 .LASF35
+     /tmp/cc74vhiy.s:2291   .debug_str:000000000000042e .LASF36
+     /tmp/cc74vhiy.s:2333   .debug_str:000000000000060e .LASF37
+     /tmp/cc74vhiy.s:2223   .debug_str:0000000000000265 .LASF38
+     /tmp/cc74vhiy.s:2321   .debug_str:0000000000000512 .LASF59
+     /tmp/cc74vhiy.s:2343   .debug_str:000000000000067f .LASF61
+     /tmp/cc74vhiy.s:2299   .debug_str:000000000000046d .LASF63
+     /tmp/cc74vhiy.s:2247   .debug_str:00000000000002fd .LASF40
+     /tmp/cc74vhiy.s:2209   .debug_str:00000000000001cb .LASF107
+     /tmp/cc74vhiy.s:2323   .debug_str:000000000000051a .LASF41
+     /tmp/cc74vhiy.s:2359   .debug_str:000000000000072d .LASF42
+     /tmp/cc74vhiy.s:2159   .debug_str:0000000000000071 .LASF44
+     /tmp/cc74vhiy.s:2307   .debug_str:000000000000049d .LASF46
+     /tmp/cc74vhiy.s:2259   .debug_str:000000000000035a .LASF47
+     /tmp/cc74vhiy.s:2337   .debug_str:0000000000000628 .LASF48
+     /tmp/cc74vhiy.s:2257   .debug_str:0000000000000352 .LASF49
+     /tmp/cc74vhiy.s:2157   .debug_str:0000000000000051 .LASF50
+     /tmp/cc74vhiy.s:2179   .debug_str:0000000000000118 .LASF51
+     /tmp/cc74vhiy.s:2351   .debug_str:00000000000006ca .LASF52
+     /tmp/cc74vhiy.s:2211   .debug_str:00000000000001d3 .LASF54
+     /tmp/cc74vhiy.s:2173   .debug_str:00000000000000dd .LASF56
+     /tmp/cc74vhiy.s:2193   .debug_str:0000000000000166 .LASF58
+     /tmp/cc74vhiy.s:2349   .debug_str:00000000000006c1 .LASF60
+     /tmp/cc74vhiy.s:2245   .debug_str:00000000000002ce .LASF62
+     /tmp/cc74vhiy.s:2283   .debug_str:00000000000003ed .LASF64
+     /tmp/cc74vhiy.s:2255   .debug_str:0000000000000349 .LASF65
+     /tmp/cc74vhiy.s:2309   .debug_str:00000000000004c0 .LASF66
+     /tmp/cc74vhiy.s:2331   .debug_str:0000000000000606 .LASF67
+GAS LISTING /tmp/cc74vhiy.s 			page 13
+
+
+     /tmp/cc74vhiy.s:2219   .debug_str:0000000000000237 .LASF68
+     /tmp/cc74vhiy.s:2295   .debug_str:0000000000000455 .LASF69
+     /tmp/cc74vhiy.s:2353   .debug_str:00000000000006ea .LASF70
+     /tmp/cc74vhiy.s:2207   .debug_str:00000000000001c6 .LASF72
+     /tmp/cc74vhiy.s:2213   .debug_str:00000000000001e1 .LASF74
+     /tmp/cc74vhiy.s:2177   .debug_str:0000000000000111 .LASF75
+     /tmp/cc74vhiy.s:2289   .debug_str:0000000000000415 .LASF76
+     /tmp/cc74vhiy.s:2149   .debug_str:000000000000002d .LASF77
+     /tmp/cc74vhiy.s:2189   .debug_str:0000000000000148 .LASF78
+     /tmp/cc74vhiy.s:2311   .debug_str:00000000000004cb .LASF79
+     /tmp/cc74vhiy.s:2161   .debug_str:000000000000007c .LASF80
+     /tmp/cc74vhiy.s:2235   .debug_str:000000000000029c .LASF81
+     /tmp/cc74vhiy.s:2275   .debug_str:00000000000003b6 .LASF82
+     /tmp/cc74vhiy.s:2165   .debug_str:000000000000009d .LASF83
+     /tmp/cc74vhiy.s:2249   .debug_str:000000000000030d .LASF84
+     /tmp/cc74vhiy.s:2319   .debug_str:0000000000000506 .LASF85
+     /tmp/cc74vhiy.s:2239   .debug_str:00000000000002ab .LASF86
+     /tmp/cc74vhiy.s:2151   .debug_str:0000000000000033 .LASF87
+     /tmp/cc74vhiy.s:2285   .debug_str:00000000000003f4 .LASF88
+     /tmp/cc74vhiy.s:2241   .debug_str:00000000000002b7 .LASF89
+     /tmp/cc74vhiy.s:2199   .debug_str:000000000000018d .LASF90
+     /tmp/cc74vhiy.s:2303   .debug_str:000000000000047e .LASF91
+     /tmp/cc74vhiy.s:2347   .debug_str:00000000000006a2 .LASF92
+     /tmp/cc74vhiy.s:2357   .debug_str:0000000000000714 .LASF108
+     /tmp/cc74vhiy.s:2261   .debug_str:0000000000000363 .LASF93
+     /tmp/cc74vhiy.s:2341   .debug_str:0000000000000665 .LASF94
+     /tmp/cc74vhiy.s:2305   .debug_str:0000000000000486 .LASF95
+     /tmp/cc74vhiy.s:2279   .debug_str:00000000000003d4 .LASF96
+     /tmp/cc74vhiy.s:2175   .debug_str:0000000000000103 .LASF97
+     /tmp/cc74vhiy.s:2201   .debug_str:00000000000001a9 .LASF98
+     /tmp/cc74vhiy.s:2301   .debug_str:0000000000000477 .LASF99
+     /tmp/cc74vhiy.s:2183   .debug_str:0000000000000137 .LASF100
+     /tmp/cc74vhiy.s:2267   .debug_str:0000000000000384 .LASF101
+     /tmp/cc74vhiy.s:263    .text:00000000000001b0 .LFB11
+     /tmp/cc74vhiy.s:337    .text:0000000000000240 .LFE11
+     /tmp/cc74vhiy.s:2185   .debug_str:000000000000013c .LASF102
+     /tmp/cc74vhiy.s:2018   .debug_loc:0000000000000000 .LLST4
+     /tmp/cc74vhiy.s:2036   .debug_loc:000000000000004c .LLST5
+     /tmp/cc74vhiy.s:285    .text:00000000000001d8 .LVL28
+     /tmp/cc74vhiy.s:290    .text:00000000000001e4 .LVL29
+     /tmp/cc74vhiy.s:313    .text:0000000000000218 .LVL31
+     /tmp/cc74vhiy.s:318    .text:0000000000000224 .LVL32
+     /tmp/cc74vhiy.s:186    .text:0000000000000120 .LFB10
+     /tmp/cc74vhiy.s:257    .text:00000000000001b0 .LFE10
+     /tmp/cc74vhiy.s:2047   .debug_loc:0000000000000082 .LLST2
+     /tmp/cc74vhiy.s:2155   .debug_str:000000000000004c .LASF103
+     /tmp/cc74vhiy.s:2065   .debug_loc:00000000000000ce .LLST3
+     /tmp/cc74vhiy.s:209    .text:000000000000014c .LVL21
+     /tmp/cc74vhiy.s:214    .text:0000000000000158 .LVL22
+     /tmp/cc74vhiy.s:236    .text:000000000000018c .LVL23
+     /tmp/cc74vhiy.s:241    .text:0000000000000198 .LVL24
+     /tmp/cc74vhiy.s:93     .text:0000000000000098 .LFB9
+     /tmp/cc74vhiy.s:180    .text:0000000000000120 .LFE9
+     /tmp/cc74vhiy.s:2079   .debug_loc:0000000000000107 .LLST1
+     /tmp/cc74vhiy.s:116    .text:00000000000000c0 .LVL10
+     /tmp/cc74vhiy.s:122    .text:00000000000000d0 .LVL11
+     /tmp/cc74vhiy.s:128    .text:00000000000000e0 .LVL12
+GAS LISTING /tmp/cc74vhiy.s 			page 14
+
+
+     /tmp/cc74vhiy.s:135    .text:00000000000000f0 .LVL13
+     /tmp/cc74vhiy.s:10     .text:0000000000000000 .LFB8
+     /tmp/cc74vhiy.s:87     .text:0000000000000098 .LFE8
+     /tmp/cc74vhiy.s:2116   .debug_loc:00000000000001a2 .LLST0
+     /tmp/cc74vhiy.s:28     .text:0000000000000020 .LVL0
+     /tmp/cc74vhiy.s:30     .text:0000000000000028 .LVL1
+     /tmp/cc74vhiy.s:45     .text:0000000000000044 .LVL3
+     /tmp/cc74vhiy.s:52     .text:0000000000000058 .LVL4
+     /tmp/cc74vhiy.s:59     .text:000000000000006c .LVL5
+     /tmp/cc74vhiy.s:67     .text:000000000000007c .LVL6
+     /tmp/cc74vhiy.s:266    .text:00000000000001b0 .LVL26
+     /tmp/cc74vhiy.s:283    .text:00000000000001d0 .LVL27
+     /tmp/cc74vhiy.s:329    .text:0000000000000234 .LVL33
+     /tmp/cc74vhiy.s:297    .text:00000000000001f0 .LVL30
+     /tmp/cc74vhiy.s:332    .text:0000000000000238 .LVL34
+     /tmp/cc74vhiy.s:189    .text:0000000000000120 .LVL19
+     /tmp/cc74vhiy.s:207    .text:0000000000000144 .LVL20
+     /tmp/cc74vhiy.s:250    .text:00000000000001a4 .LVL25
+     /tmp/cc74vhiy.s:96     .text:0000000000000098 .LVL8
+     /tmp/cc74vhiy.s:114    .text:00000000000000b8 .LVL9
+     /tmp/cc74vhiy.s:148    .text:0000000000000100 .LVL14
+     /tmp/cc74vhiy.s:152    .text:0000000000000108 .LVL15
+     /tmp/cc74vhiy.s:159    .text:0000000000000110 .LVL16
+     /tmp/cc74vhiy.s:167    .text:0000000000000114 .LVL17
+     /tmp/cc74vhiy.s:170    .text:0000000000000118 .LVL18
+     /tmp/cc74vhiy.s:32     .text:000000000000002c .LVL2
+     /tmp/cc74vhiy.s:72     .text:0000000000000080 .LVL7
+     /tmp/cc74vhiy.s:347    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+_ZN15MemoryAllocator8blockifyEm
+_ZN15MemoryAllocator8memAllocEm
+_ZN10KSemaphore7semOpenEPP4_semj
+_ZN15MemoryAllocator7memFreeEPv
+_ZN10KSemaphore8semCloseEP4_sem
+_ZN10KSemaphore4waitEv
+_ZN10KSemaphore6signalEv

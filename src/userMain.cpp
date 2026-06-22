@@ -13,7 +13,7 @@ void a(void*) {
         __putc('x');
         __putc(x+48);
         __putc('\n');
-        time_sleep(10);
+        time_sleep(2);
         sem_signal(mutex);
         sem_signal(xyReady);
     }
@@ -24,7 +24,6 @@ void b(void*) {
     for (int i = 0; i < 5; i++) {
         sem_wait(xyReady);
         sem_wait(mutex);
-        time_sleep(10);
         z = x + y;
         __putc('z');
         if (z >= 10) {
@@ -33,6 +32,7 @@ void b(void*) {
         }
         else __putc(z+48);
         __putc('\n');
+        time_sleep(2);
         sem_signal(mutex);
         sem_signal(zReady);
     }

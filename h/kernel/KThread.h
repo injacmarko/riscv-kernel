@@ -14,6 +14,8 @@ public:
 
     static KThread* sleepingHead;
     static KThread* running;
+    static KThread* idle;
+    static KThread* console;
     static time_t timeLeft;
     friend class Scheduler;
     friend class KSemaphore;

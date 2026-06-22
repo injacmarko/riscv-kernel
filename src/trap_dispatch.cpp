@@ -4,6 +4,7 @@
 #include "../h/kernel/Scheduler.h"
 #include "../lib/hw.h"
 #include "../lib/console.h"
+#include "kernel/KConsole.h"
 
 struct trap_frame {
     uint64 scause;
@@ -19,7 +20,7 @@ struct trap_frame {
 
 extern "C" uint64 get_sp() {
     if (KThread::running) return KThread::running->getSp();
-    else return Scheduler::idle->getSp();
+    else return KThread::idle->getSp();
 }
 
 extern "C" void set_sp(uint64 new_sp) {
@@ -94,6 +95,12 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                 case 0x31:
                         tf->a0 = KThread::sleep(tf->a1);
                         break;
+                case 0x41:
+                        tf->a0 = KConsole::getc();
+                        break;
+                case 0x42:
+                        KConsole::putc(tf->a1);
+                        break;
                 }
                 break;
             case 2:
@@ -117,6 +124,10 @@ extern "C" void trap_dispatch(trap_frame* tf) {
             asm volatile("li t0, 0x200");
             asm volatile("csrc sip, t0");
             int id = plic_claim();
+            if (id == CONSOLE_IRQ) {
+                KSemaphore* cr = (KSemaphore*)(KConsole::consoleReady);
+                cr->signal();
+            }
             plic_complete(id);
         }
     }

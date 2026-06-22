@@ -2,18 +2,17 @@
 
 KThread* Scheduler::readyHead = nullptr;
 KThread* Scheduler::readyTail = nullptr;
-KThread* Scheduler::idle = nullptr;
 
 void Scheduler::yield() {
-    if (KThread::running != idle) put(KThread::running);
+    if (KThread::running != KThread::idle) put(KThread::running);
     KThread::running = get();
-    if (!KThread::running) {
+    if (!KThread::running || (KThread::running == KThread::console && !readyHead)) {
         if (!KThread::sleepingHead) {
             asm volatile("li t0, 0x100000\n"
                          "li t1, 0x5555\n"
                          "sw t1, (t0)");
         }
-        else KThread::running = idle;
+        else KThread::running = KThread::idle;
     }
     KThread::timeLeft = DEFAULT_TIME_SLICE;
 }

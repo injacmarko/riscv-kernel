@@ -53,3 +53,11 @@ int sem_signal_n(sem_t id, unsigned n) {
 int time_sleep(time_t time) {
     return (int)syscall(0x31, time);
 }
+
+char getc() {
+    return (char)syscall(0x41);
+}
+
+void putc(char c) {
+    syscall(0x42, c);
+}

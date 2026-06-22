@@ -7,6 +7,7 @@ public:
     static void putc(char c);
     static char getc();
 
+    static sem_t consoleReady;
     static BoundedBuffer* in;
     static BoundedBuffer* out;
 };

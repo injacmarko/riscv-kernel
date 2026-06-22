@@ -1,0 +1,990 @@
+GAS LISTING /tmp/ccb1beCe.s 			page 1
+
+
+   1              		.file	"syscall_c.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	syscall
+   9              	syscall:
+  10              	.LFB3:
+  11              		.file 1 "src/syscall_c.cpp"
+   1:src/syscall_c.cpp **** #include "../h/syscall_c.h"
+   2:src/syscall_c.cpp **** #include "../h/kernel/MemoryAllocator.h"
+   3:src/syscall_c.cpp **** 
+   4:src/syscall_c.cpp **** extern "C" uint64 syscall(uint64 a0, uint64 a1 = 0, uint64 a2 = 0, uint64 a3 = 0, uint64 a4 = 0, ui
+  12              		.loc 1 4 143
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   5:src/syscall_c.cpp ****     asm volatile("ecall");
+  21              		.loc 1 5 5
+  22              		.loc 1 5 26 is_stmt 0
+  23              	#APP
+  24              	# 5 "src/syscall_c.cpp" 1
+   6              	    return a0;
+  25              		ecall
+  26              	# 0 "" 2
+  27              		.loc 1 6 5 is_stmt 1
+   7:src/syscall_c.cpp **** }
+  28              		.loc 1 7 1 is_stmt 0
+  29              	#NO_APP
+  30 0010 03348100 		ld	s0,8(sp)
+  31              		.cfi_restore 8
+  32              		.cfi_def_cfa 2, 16
+  33 0014 13010101 		addi	sp,sp,16
+  34              		.cfi_def_cfa_offset 0
+  35 0018 67800000 		jr	ra
+  36              		.cfi_endproc
+  37              	.LFE3:
+  39              		.align	2
+  40              		.globl	mem_alloc
+  42              	mem_alloc:
+  43              	.LFB4:
+   8:src/syscall_c.cpp **** 
+   9:src/syscall_c.cpp **** void* mem_alloc(size_t size) {
+  44              		.loc 1 9 30 is_stmt 1
+  45              		.cfi_startproc
+  46              	.LVL1:
+  47 001c 130101FF 		addi	sp,sp,-16
+  48              		.cfi_def_cfa_offset 16
+  49 0020 23341100 		sd	ra,8(sp)
+  50 0024 23308100 		sd	s0,0(sp)
+  51              		.cfi_offset 1, -8
+GAS LISTING /tmp/ccb1beCe.s 			page 2
+
+
+  52              		.cfi_offset 8, -16
+  53 0028 13040101 		addi	s0,sp,16
+  54              		.cfi_def_cfa 8, 0
+  10:src/syscall_c.cpp ****     return (void*)syscall(0x1, MemoryAllocator::blockify(size));
+  55              		.loc 1 10 5
+  56              		.loc 1 10 26 is_stmt 0
+  57 002c 97000000 		call	_ZN15MemoryAllocator8blockifyEm@plt
+  57      E7800000 
+  58              	.LVL2:
+  59 0034 93050500 		mv	a1,a0
+  60 0038 93080000 		li	a7,0
+  61 003c 13080000 		li	a6,0
+  62 0040 93070000 		li	a5,0
+  63 0044 13070000 		li	a4,0
+  64 0048 93060000 		li	a3,0
+  65 004c 13060000 		li	a2,0
+  66 0050 13051000 		li	a0,1
+  67 0054 97000000 		call	syscall
+  67      E7800000 
+  68              	.LVL3:
+  11:src/syscall_c.cpp **** }
+  69              		.loc 1 11 1
+  70 005c 83308100 		ld	ra,8(sp)
+  71              		.cfi_restore 1
+  72 0060 03340100 		ld	s0,0(sp)
+  73              		.cfi_restore 8
+  74              		.cfi_def_cfa 2, 16
+  75 0064 13010101 		addi	sp,sp,16
+  76              		.cfi_def_cfa_offset 0
+  77 0068 67800000 		jr	ra
+  78              		.cfi_endproc
+  79              	.LFE4:
+  81              		.align	2
+  82              		.globl	mem_free
+  84              	mem_free:
+  85              	.LFB5:
+  12:src/syscall_c.cpp **** 
+  13:src/syscall_c.cpp **** int mem_free(void* start) {
+  86              		.loc 1 13 27 is_stmt 1
+  87              		.cfi_startproc
+  88              	.LVL4:
+  89 006c 130101FF 		addi	sp,sp,-16
+  90              		.cfi_def_cfa_offset 16
+  91 0070 23341100 		sd	ra,8(sp)
+  92 0074 23308100 		sd	s0,0(sp)
+  93              		.cfi_offset 1, -8
+  94              		.cfi_offset 8, -16
+  95 0078 13040101 		addi	s0,sp,16
+  96              		.cfi_def_cfa 8, 0
+  97 007c 93050500 		mv	a1,a0
+  14:src/syscall_c.cpp ****     return (int)syscall(0x2, (uint64)start);
+  98              		.loc 1 14 5
+  99              		.loc 1 14 24 is_stmt 0
+ 100 0080 93080000 		li	a7,0
+ 101 0084 13080000 		li	a6,0
+ 102 0088 93070000 		li	a5,0
+ 103 008c 13070000 		li	a4,0
+GAS LISTING /tmp/ccb1beCe.s 			page 3
+
+
+ 104 0090 93060000 		li	a3,0
+ 105 0094 13060000 		li	a2,0
+ 106 0098 13052000 		li	a0,2
+ 107              	.LVL5:
+ 108 009c 97000000 		call	syscall
+ 108      E7800000 
+ 109              	.LVL6:
+  15:src/syscall_c.cpp **** }
+ 110              		.loc 1 15 1
+ 111 00a4 1B050500 		sext.w	a0,a0
+ 112 00a8 83308100 		ld	ra,8(sp)
+ 113              		.cfi_restore 1
+ 114 00ac 03340100 		ld	s0,0(sp)
+ 115              		.cfi_restore 8
+ 116              		.cfi_def_cfa 2, 16
+ 117 00b0 13010101 		addi	sp,sp,16
+ 118              		.cfi_def_cfa_offset 0
+ 119 00b4 67800000 		jr	ra
+ 120              		.cfi_endproc
+ 121              	.LFE5:
+ 123              		.align	2
+ 124              		.globl	thread_create
+ 126              	thread_create:
+ 127              	.LFB6:
+  16:src/syscall_c.cpp **** 
+  17:src/syscall_c.cpp **** int thread_create(thread_t *handle, void (*start_routine)(void *), void *arg) {
+ 128              		.loc 1 17 79 is_stmt 1
+ 129              		.cfi_startproc
+ 130              	.LVL7:
+ 131 00b8 130101FF 		addi	sp,sp,-16
+ 132              		.cfi_def_cfa_offset 16
+ 133 00bc 23341100 		sd	ra,8(sp)
+ 134 00c0 23308100 		sd	s0,0(sp)
+ 135              		.cfi_offset 1, -8
+ 136              		.cfi_offset 8, -16
+ 137 00c4 13040101 		addi	s0,sp,16
+ 138              		.cfi_def_cfa 8, 0
+ 139 00c8 93060600 		mv	a3,a2
+  18:src/syscall_c.cpp ****     return (int)syscall(0x11, (uint64)handle, (uint64)start_routine, (uint64)arg);
+ 140              		.loc 1 18 5
+ 141              		.loc 1 18 24 is_stmt 0
+ 142 00cc 93080000 		li	a7,0
+ 143 00d0 13080000 		li	a6,0
+ 144 00d4 93070000 		li	a5,0
+ 145 00d8 13070000 		li	a4,0
+ 146 00dc 13860500 		mv	a2,a1
+ 147              	.LVL8:
+ 148 00e0 93050500 		mv	a1,a0
+ 149              	.LVL9:
+ 150 00e4 13051001 		li	a0,17
+ 151              	.LVL10:
+ 152 00e8 97000000 		call	syscall
+ 152      E7800000 
+ 153              	.LVL11:
+  19:src/syscall_c.cpp **** }
+ 154              		.loc 1 19 1
+ 155 00f0 1B050500 		sext.w	a0,a0
+GAS LISTING /tmp/ccb1beCe.s 			page 4
+
+
+ 156 00f4 83308100 		ld	ra,8(sp)
+ 157              		.cfi_restore 1
+ 158 00f8 03340100 		ld	s0,0(sp)
+ 159              		.cfi_restore 8
+ 160              		.cfi_def_cfa 2, 16
+ 161 00fc 13010101 		addi	sp,sp,16
+ 162              		.cfi_def_cfa_offset 0
+ 163 0100 67800000 		jr	ra
+ 164              		.cfi_endproc
+ 165              	.LFE6:
+ 167              		.align	2
+ 168              		.globl	thread_exit
+ 170              	thread_exit:
+ 171              	.LFB7:
+  20:src/syscall_c.cpp **** 
+  21:src/syscall_c.cpp **** int thread_exit() {
+ 172              		.loc 1 21 19 is_stmt 1
+ 173              		.cfi_startproc
+ 174 0104 130101FF 		addi	sp,sp,-16
+ 175              		.cfi_def_cfa_offset 16
+ 176 0108 23341100 		sd	ra,8(sp)
+ 177 010c 23308100 		sd	s0,0(sp)
+ 178              		.cfi_offset 1, -8
+ 179              		.cfi_offset 8, -16
+ 180 0110 13040101 		addi	s0,sp,16
+ 181              		.cfi_def_cfa 8, 0
+  22:src/syscall_c.cpp ****     return (int)syscall(0x12);
+ 182              		.loc 1 22 5
+ 183              		.loc 1 22 24 is_stmt 0
+ 184 0114 93080000 		li	a7,0
+ 185 0118 13080000 		li	a6,0
+ 186 011c 93070000 		li	a5,0
+ 187 0120 13070000 		li	a4,0
+ 188 0124 93060000 		li	a3,0
+ 189 0128 13060000 		li	a2,0
+ 190 012c 93050000 		li	a1,0
+ 191 0130 13052001 		li	a0,18
+ 192 0134 97000000 		call	syscall
+ 192      E7800000 
+ 193              	.LVL12:
+  23:src/syscall_c.cpp **** }
+ 194              		.loc 1 23 1
+ 195 013c 1B050500 		sext.w	a0,a0
+ 196 0140 83308100 		ld	ra,8(sp)
+ 197              		.cfi_restore 1
+ 198 0144 03340100 		ld	s0,0(sp)
+ 199              		.cfi_restore 8
+ 200              		.cfi_def_cfa 2, 16
+ 201 0148 13010101 		addi	sp,sp,16
+ 202              		.cfi_def_cfa_offset 0
+ 203 014c 67800000 		jr	ra
+ 204              		.cfi_endproc
+ 205              	.LFE7:
+ 207              		.align	2
+ 208              		.globl	thread_dispatch
+ 210              	thread_dispatch:
+ 211              	.LFB8:
+GAS LISTING /tmp/ccb1beCe.s 			page 5
+
+
+  24:src/syscall_c.cpp **** 
+  25:src/syscall_c.cpp **** void thread_dispatch() {
+ 212              		.loc 1 25 24 is_stmt 1
+ 213              		.cfi_startproc
+ 214 0150 130101FF 		addi	sp,sp,-16
+ 215              		.cfi_def_cfa_offset 16
+ 216 0154 23341100 		sd	ra,8(sp)
+ 217 0158 23308100 		sd	s0,0(sp)
+ 218              		.cfi_offset 1, -8
+ 219              		.cfi_offset 8, -16
+ 220 015c 13040101 		addi	s0,sp,16
+ 221              		.cfi_def_cfa 8, 0
+  26:src/syscall_c.cpp ****     syscall(0x13);
+ 222              		.loc 1 26 5
+ 223              		.loc 1 26 12 is_stmt 0
+ 224 0160 93080000 		li	a7,0
+ 225 0164 13080000 		li	a6,0
+ 226 0168 93070000 		li	a5,0
+ 227 016c 13070000 		li	a4,0
+ 228 0170 93060000 		li	a3,0
+ 229 0174 13060000 		li	a2,0
+ 230 0178 93050000 		li	a1,0
+ 231 017c 13053001 		li	a0,19
+ 232 0180 97000000 		call	syscall
+ 232      E7800000 
+ 233              	.LVL13:
+  27:src/syscall_c.cpp **** }
+ 234              		.loc 1 27 1
+ 235 0188 83308100 		ld	ra,8(sp)
+ 236              		.cfi_restore 1
+ 237 018c 03340100 		ld	s0,0(sp)
+ 238              		.cfi_restore 8
+ 239              		.cfi_def_cfa 2, 16
+ 240 0190 13010101 		addi	sp,sp,16
+ 241              		.cfi_def_cfa_offset 0
+ 242 0194 67800000 		jr	ra
+ 243              		.cfi_endproc
+ 244              	.LFE8:
+ 246              		.align	2
+ 247              		.globl	sem_open
+ 249              	sem_open:
+ 250              	.LFB9:
+  28:src/syscall_c.cpp **** 
+  29:src/syscall_c.cpp **** int sem_open(sem_t *handle, unsigned init) {
+ 251              		.loc 1 29 44 is_stmt 1
+ 252              		.cfi_startproc
+ 253              	.LVL14:
+ 254 0198 130101FF 		addi	sp,sp,-16
+ 255              		.cfi_def_cfa_offset 16
+ 256 019c 23341100 		sd	ra,8(sp)
+ 257 01a0 23308100 		sd	s0,0(sp)
+ 258              		.cfi_offset 1, -8
+ 259              		.cfi_offset 8, -16
+ 260 01a4 13040101 		addi	s0,sp,16
+ 261              		.cfi_def_cfa 8, 0
+  30:src/syscall_c.cpp ****     return (int)syscall(0x21, (uint64)handle, (uint64)init);
+ 262              		.loc 1 30 5
+GAS LISTING /tmp/ccb1beCe.s 			page 6
+
+
+ 263              		.loc 1 30 24 is_stmt 0
+ 264 01a8 93080000 		li	a7,0
+ 265 01ac 13080000 		li	a6,0
+ 266 01b0 93070000 		li	a5,0
+ 267 01b4 13070000 		li	a4,0
+ 268 01b8 93060000 		li	a3,0
+ 269 01bc 13960502 		slli	a2,a1,32
+ 270 01c0 13560602 		srli	a2,a2,32
+ 271 01c4 93050500 		mv	a1,a0
+ 272              	.LVL15:
+ 273 01c8 13051002 		li	a0,33
+ 274              	.LVL16:
+ 275 01cc 97000000 		call	syscall
+ 275      E7800000 
+ 276              	.LVL17:
+  31:src/syscall_c.cpp **** }
+ 277              		.loc 1 31 1
+ 278 01d4 1B050500 		sext.w	a0,a0
+ 279 01d8 83308100 		ld	ra,8(sp)
+ 280              		.cfi_restore 1
+ 281 01dc 03340100 		ld	s0,0(sp)
+ 282              		.cfi_restore 8
+ 283              		.cfi_def_cfa 2, 16
+ 284 01e0 13010101 		addi	sp,sp,16
+ 285              		.cfi_def_cfa_offset 0
+ 286 01e4 67800000 		jr	ra
+ 287              		.cfi_endproc
+ 288              	.LFE9:
+ 290              		.align	2
+ 291              		.globl	sem_close
+ 293              	sem_close:
+ 294              	.LFB10:
+  32:src/syscall_c.cpp **** 
+  33:src/syscall_c.cpp **** int sem_close(sem_t handle) {
+ 295              		.loc 1 33 29 is_stmt 1
+ 296              		.cfi_startproc
+ 297              	.LVL18:
+ 298 01e8 130101FF 		addi	sp,sp,-16
+ 299              		.cfi_def_cfa_offset 16
+ 300 01ec 23341100 		sd	ra,8(sp)
+ 301 01f0 23308100 		sd	s0,0(sp)
+ 302              		.cfi_offset 1, -8
+ 303              		.cfi_offset 8, -16
+ 304 01f4 13040101 		addi	s0,sp,16
+ 305              		.cfi_def_cfa 8, 0
+ 306 01f8 93050500 		mv	a1,a0
+  34:src/syscall_c.cpp ****     return (int)syscall(0x22, (uint64)handle);
+ 307              		.loc 1 34 5
+ 308              		.loc 1 34 24 is_stmt 0
+ 309 01fc 93080000 		li	a7,0
+ 310 0200 13080000 		li	a6,0
+ 311 0204 93070000 		li	a5,0
+ 312 0208 13070000 		li	a4,0
+ 313 020c 93060000 		li	a3,0
+ 314 0210 13060000 		li	a2,0
+ 315 0214 13052002 		li	a0,34
+ 316              	.LVL19:
+GAS LISTING /tmp/ccb1beCe.s 			page 7
+
+
+ 317 0218 97000000 		call	syscall
+ 317      E7800000 
+ 318              	.LVL20:
+  35:src/syscall_c.cpp **** }
+ 319              		.loc 1 35 1
+ 320 0220 1B050500 		sext.w	a0,a0
+ 321 0224 83308100 		ld	ra,8(sp)
+ 322              		.cfi_restore 1
+ 323 0228 03340100 		ld	s0,0(sp)
+ 324              		.cfi_restore 8
+ 325              		.cfi_def_cfa 2, 16
+ 326 022c 13010101 		addi	sp,sp,16
+ 327              		.cfi_def_cfa_offset 0
+ 328 0230 67800000 		jr	ra
+ 329              		.cfi_endproc
+ 330              	.LFE10:
+ 332              		.align	2
+ 333              		.globl	sem_wait
+ 335              	sem_wait:
+ 336              	.LFB11:
+  36:src/syscall_c.cpp **** 
+  37:src/syscall_c.cpp **** int sem_wait(sem_t id) {
+ 337              		.loc 1 37 24 is_stmt 1
+ 338              		.cfi_startproc
+ 339              	.LVL21:
+ 340 0234 130101FF 		addi	sp,sp,-16
+ 341              		.cfi_def_cfa_offset 16
+ 342 0238 23341100 		sd	ra,8(sp)
+ 343 023c 23308100 		sd	s0,0(sp)
+ 344              		.cfi_offset 1, -8
+ 345              		.cfi_offset 8, -16
+ 346 0240 13040101 		addi	s0,sp,16
+ 347              		.cfi_def_cfa 8, 0
+ 348 0244 93050500 		mv	a1,a0
+  38:src/syscall_c.cpp ****     return (int)syscall(0x23, (uint64)id);
+ 349              		.loc 1 38 5
+ 350              		.loc 1 38 24 is_stmt 0
+ 351 0248 93080000 		li	a7,0
+ 352 024c 13080000 		li	a6,0
+ 353 0250 93070000 		li	a5,0
+ 354 0254 13070000 		li	a4,0
+ 355 0258 93060000 		li	a3,0
+ 356 025c 13060000 		li	a2,0
+ 357 0260 13053002 		li	a0,35
+ 358              	.LVL22:
+ 359 0264 97000000 		call	syscall
+ 359      E7800000 
+ 360              	.LVL23:
+  39:src/syscall_c.cpp **** }
+ 361              		.loc 1 39 1
+ 362 026c 1B050500 		sext.w	a0,a0
+ 363 0270 83308100 		ld	ra,8(sp)
+ 364              		.cfi_restore 1
+ 365 0274 03340100 		ld	s0,0(sp)
+ 366              		.cfi_restore 8
+ 367              		.cfi_def_cfa 2, 16
+ 368 0278 13010101 		addi	sp,sp,16
+GAS LISTING /tmp/ccb1beCe.s 			page 8
+
+
+ 369              		.cfi_def_cfa_offset 0
+ 370 027c 67800000 		jr	ra
+ 371              		.cfi_endproc
+ 372              	.LFE11:
+ 374              		.align	2
+ 375              		.globl	sem_signal
+ 377              	sem_signal:
+ 378              	.LFB12:
+  40:src/syscall_c.cpp **** 
+  41:src/syscall_c.cpp **** int sem_signal(sem_t id) {
+ 379              		.loc 1 41 26 is_stmt 1
+ 380              		.cfi_startproc
+ 381              	.LVL24:
+ 382 0280 130101FF 		addi	sp,sp,-16
+ 383              		.cfi_def_cfa_offset 16
+ 384 0284 23341100 		sd	ra,8(sp)
+ 385 0288 23308100 		sd	s0,0(sp)
+ 386              		.cfi_offset 1, -8
+ 387              		.cfi_offset 8, -16
+ 388 028c 13040101 		addi	s0,sp,16
+ 389              		.cfi_def_cfa 8, 0
+ 390 0290 93050500 		mv	a1,a0
+  42:src/syscall_c.cpp ****     return (int)syscall(0x24, (uint64)id);
+ 391              		.loc 1 42 5
+ 392              		.loc 1 42 24 is_stmt 0
+ 393 0294 93080000 		li	a7,0
+ 394 0298 13080000 		li	a6,0
+ 395 029c 93070000 		li	a5,0
+ 396 02a0 13070000 		li	a4,0
+ 397 02a4 93060000 		li	a3,0
+ 398 02a8 13060000 		li	a2,0
+ 399 02ac 13054002 		li	a0,36
+ 400              	.LVL25:
+ 401 02b0 97000000 		call	syscall
+ 401      E7800000 
+ 402              	.LVL26:
+  43:src/syscall_c.cpp **** }
+ 403              		.loc 1 43 1
+ 404 02b8 1B050500 		sext.w	a0,a0
+ 405 02bc 83308100 		ld	ra,8(sp)
+ 406              		.cfi_restore 1
+ 407 02c0 03340100 		ld	s0,0(sp)
+ 408              		.cfi_restore 8
+ 409              		.cfi_def_cfa 2, 16
+ 410 02c4 13010101 		addi	sp,sp,16
+ 411              		.cfi_def_cfa_offset 0
+ 412 02c8 67800000 		jr	ra
+ 413              		.cfi_endproc
+ 414              	.LFE12:
+ 416              		.align	2
+ 417              		.globl	sem_wait_n
+ 419              	sem_wait_n:
+ 420              	.LFB13:
+  44:src/syscall_c.cpp **** 
+  45:src/syscall_c.cpp **** int sem_wait_n(sem_t id, unsigned n) {
+ 421              		.loc 1 45 38 is_stmt 1
+ 422              		.cfi_startproc
+GAS LISTING /tmp/ccb1beCe.s 			page 9
+
+
+ 423              	.LVL27:
+ 424 02cc 130101FF 		addi	sp,sp,-16
+ 425              		.cfi_def_cfa_offset 16
+ 426 02d0 23341100 		sd	ra,8(sp)
+ 427 02d4 23308100 		sd	s0,0(sp)
+ 428              		.cfi_offset 1, -8
+ 429              		.cfi_offset 8, -16
+ 430 02d8 13040101 		addi	s0,sp,16
+ 431              		.cfi_def_cfa 8, 0
+  46:src/syscall_c.cpp ****     return (int)syscall(0x25, (uint64)id, (uint64)n);
+ 432              		.loc 1 46 5
+ 433              		.loc 1 46 24 is_stmt 0
+ 434 02dc 93080000 		li	a7,0
+ 435 02e0 13080000 		li	a6,0
+ 436 02e4 93070000 		li	a5,0
+ 437 02e8 13070000 		li	a4,0
+ 438 02ec 93060000 		li	a3,0
+ 439 02f0 13960502 		slli	a2,a1,32
+ 440 02f4 13560602 		srli	a2,a2,32
+ 441 02f8 93050500 		mv	a1,a0
+ 442              	.LVL28:
+ 443 02fc 13055002 		li	a0,37
+ 444              	.LVL29:
+ 445 0300 97000000 		call	syscall
+ 445      E7800000 
+ 446              	.LVL30:
+  47:src/syscall_c.cpp **** }
+ 447              		.loc 1 47 1
+ 448 0308 1B050500 		sext.w	a0,a0
+ 449 030c 83308100 		ld	ra,8(sp)
+ 450              		.cfi_restore 1
+ 451 0310 03340100 		ld	s0,0(sp)
+ 452              		.cfi_restore 8
+ 453              		.cfi_def_cfa 2, 16
+ 454 0314 13010101 		addi	sp,sp,16
+ 455              		.cfi_def_cfa_offset 0
+ 456 0318 67800000 		jr	ra
+ 457              		.cfi_endproc
+ 458              	.LFE13:
+ 460              		.align	2
+ 461              		.globl	sem_signal_n
+ 463              	sem_signal_n:
+ 464              	.LFB14:
+  48:src/syscall_c.cpp **** 
+  49:src/syscall_c.cpp **** int sem_signal_n(sem_t id, unsigned n) {
+ 465              		.loc 1 49 40 is_stmt 1
+ 466              		.cfi_startproc
+ 467              	.LVL31:
+ 468 031c 130101FF 		addi	sp,sp,-16
+ 469              		.cfi_def_cfa_offset 16
+ 470 0320 23341100 		sd	ra,8(sp)
+ 471 0324 23308100 		sd	s0,0(sp)
+ 472              		.cfi_offset 1, -8
+ 473              		.cfi_offset 8, -16
+ 474 0328 13040101 		addi	s0,sp,16
+ 475              		.cfi_def_cfa 8, 0
+  50:src/syscall_c.cpp ****     return (int)syscall(0x26, (uint64)id, (uint64)n);
+GAS LISTING /tmp/ccb1beCe.s 			page 10
+
+
+ 476              		.loc 1 50 5
+ 477              		.loc 1 50 24 is_stmt 0
+ 478 032c 93080000 		li	a7,0
+ 479 0330 13080000 		li	a6,0
+ 480 0334 93070000 		li	a5,0
+ 481 0338 13070000 		li	a4,0
+ 482 033c 93060000 		li	a3,0
+ 483 0340 13960502 		slli	a2,a1,32
+ 484 0344 13560602 		srli	a2,a2,32
+ 485 0348 93050500 		mv	a1,a0
+ 486              	.LVL32:
+ 487 034c 13056002 		li	a0,38
+ 488              	.LVL33:
+ 489 0350 97000000 		call	syscall
+ 489      E7800000 
+ 490              	.LVL34:
+  51:src/syscall_c.cpp **** }
+ 491              		.loc 1 51 1
+ 492 0358 1B050500 		sext.w	a0,a0
+ 493 035c 83308100 		ld	ra,8(sp)
+ 494              		.cfi_restore 1
+ 495 0360 03340100 		ld	s0,0(sp)
+ 496              		.cfi_restore 8
+ 497              		.cfi_def_cfa 2, 16
+ 498 0364 13010101 		addi	sp,sp,16
+ 499              		.cfi_def_cfa_offset 0
+ 500 0368 67800000 		jr	ra
+ 501              		.cfi_endproc
+ 502              	.LFE14:
+ 504              		.align	2
+ 505              		.globl	time_sleep
+ 507              	time_sleep:
+ 508              	.LFB15:
+  52:src/syscall_c.cpp **** 
+  53:src/syscall_c.cpp **** int time_sleep(time_t time) {
+ 509              		.loc 1 53 29 is_stmt 1
+ 510              		.cfi_startproc
+ 511              	.LVL35:
+ 512 036c 130101FF 		addi	sp,sp,-16
+ 513              		.cfi_def_cfa_offset 16
+ 514 0370 23341100 		sd	ra,8(sp)
+ 515 0374 23308100 		sd	s0,0(sp)
+ 516              		.cfi_offset 1, -8
+ 517              		.cfi_offset 8, -16
+ 518 0378 13040101 		addi	s0,sp,16
+ 519              		.cfi_def_cfa 8, 0
+ 520 037c 93050500 		mv	a1,a0
+  54:src/syscall_c.cpp ****     return (int)syscall(0x31, time);
+ 521              		.loc 1 54 5
+ 522              		.loc 1 54 24 is_stmt 0
+ 523 0380 93080000 		li	a7,0
+ 524 0384 13080000 		li	a6,0
+ 525 0388 93070000 		li	a5,0
+ 526 038c 13070000 		li	a4,0
+ 527 0390 93060000 		li	a3,0
+ 528 0394 13060000 		li	a2,0
+ 529 0398 13051003 		li	a0,49
+GAS LISTING /tmp/ccb1beCe.s 			page 11
+
+
+ 530              	.LVL36:
+ 531 039c 97000000 		call	syscall
+ 531      E7800000 
+ 532              	.LVL37:
+  55:src/syscall_c.cpp **** }
+ 533              		.loc 1 55 1
+ 534 03a4 1B050500 		sext.w	a0,a0
+ 535 03a8 83308100 		ld	ra,8(sp)
+ 536              		.cfi_restore 1
+ 537 03ac 03340100 		ld	s0,0(sp)
+ 538              		.cfi_restore 8
+ 539              		.cfi_def_cfa 2, 16
+ 540 03b0 13010101 		addi	sp,sp,16
+ 541              		.cfi_def_cfa_offset 0
+ 542 03b4 67800000 		jr	ra
+ 543              		.cfi_endproc
+ 544              	.LFE15:
+ 546              	.Letext0:
+ 547              		.file 2 "src/../h/../lib/hw.h"
+ 548              		.file 3 "src/../h/syscall_c.h"
+ 549              		.file 4 "src/../h/kernel/MemoryAllocator.h"
+GAS LISTING /tmp/ccb1beCe.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 syscall_c.cpp
+     /tmp/ccb1beCe.s:9      .text:0000000000000000 syscall
+     /tmp/ccb1beCe.s:13     .text:0000000000000000 .L0 
+     /tmp/ccb1beCe.s:15     .text:0000000000000000 .L0 
+     /tmp/ccb1beCe.s:16     .text:0000000000000004 .L0 
+     /tmp/ccb1beCe.s:18     .text:0000000000000008 .L0 
+     /tmp/ccb1beCe.s:20     .text:000000000000000c .L0 
+     /tmp/ccb1beCe.s:22     .text:000000000000000c .L0 
+   src/syscall_c.cpp:5      .text:000000000000000c .L0 
+     /tmp/ccb1beCe.s:28     .text:0000000000000010 .L0 
+     /tmp/ccb1beCe.s:30     .text:0000000000000010 .L0 
+     /tmp/ccb1beCe.s:31     .text:0000000000000014 .L0 
+     /tmp/ccb1beCe.s:32     .text:0000000000000014 .L0 
+     /tmp/ccb1beCe.s:34     .text:0000000000000018 .L0 
+     /tmp/ccb1beCe.s:36     .text:000000000000001c .L0 
+     /tmp/ccb1beCe.s:42     .text:000000000000001c mem_alloc
+     /tmp/ccb1beCe.s:45     .text:000000000000001c .L0 
+     /tmp/ccb1beCe.s:47     .text:000000000000001c .L0 
+     /tmp/ccb1beCe.s:48     .text:0000000000000020 .L0 
+     /tmp/ccb1beCe.s:51     .text:0000000000000028 .L0 
+     /tmp/ccb1beCe.s:52     .text:0000000000000028 .L0 
+     /tmp/ccb1beCe.s:54     .text:000000000000002c .L0 
+     /tmp/ccb1beCe.s:56     .text:000000000000002c .L0 
+     /tmp/ccb1beCe.s:57     .text:000000000000002c .L0 
+     /tmp/ccb1beCe.s:70     .text:000000000000005c .L0 
+     /tmp/ccb1beCe.s:71     .text:0000000000000060 .L0 
+     /tmp/ccb1beCe.s:73     .text:0000000000000064 .L0 
+     /tmp/ccb1beCe.s:74     .text:0000000000000064 .L0 
+     /tmp/ccb1beCe.s:76     .text:0000000000000068 .L0 
+     /tmp/ccb1beCe.s:78     .text:000000000000006c .L0 
+     /tmp/ccb1beCe.s:84     .text:000000000000006c mem_free
+     /tmp/ccb1beCe.s:87     .text:000000000000006c .L0 
+     /tmp/ccb1beCe.s:89     .text:000000000000006c .L0 
+     /tmp/ccb1beCe.s:90     .text:0000000000000070 .L0 
+     /tmp/ccb1beCe.s:93     .text:0000000000000078 .L0 
+     /tmp/ccb1beCe.s:94     .text:0000000000000078 .L0 
+     /tmp/ccb1beCe.s:96     .text:000000000000007c .L0 
+     /tmp/ccb1beCe.s:99     .text:0000000000000080 .L0 
+     /tmp/ccb1beCe.s:100    .text:0000000000000080 .L0 
+     /tmp/ccb1beCe.s:111    .text:00000000000000a4 .L0 
+     /tmp/ccb1beCe.s:113    .text:00000000000000ac .L0 
+     /tmp/ccb1beCe.s:115    .text:00000000000000b0 .L0 
+     /tmp/ccb1beCe.s:116    .text:00000000000000b0 .L0 
+     /tmp/ccb1beCe.s:118    .text:00000000000000b4 .L0 
+     /tmp/ccb1beCe.s:120    .text:00000000000000b8 .L0 
+     /tmp/ccb1beCe.s:126    .text:00000000000000b8 thread_create
+     /tmp/ccb1beCe.s:129    .text:00000000000000b8 .L0 
+     /tmp/ccb1beCe.s:131    .text:00000000000000b8 .L0 
+     /tmp/ccb1beCe.s:132    .text:00000000000000bc .L0 
+     /tmp/ccb1beCe.s:135    .text:00000000000000c4 .L0 
+     /tmp/ccb1beCe.s:136    .text:00000000000000c4 .L0 
+     /tmp/ccb1beCe.s:138    .text:00000000000000c8 .L0 
+     /tmp/ccb1beCe.s:141    .text:00000000000000cc .L0 
+     /tmp/ccb1beCe.s:142    .text:00000000000000cc .L0 
+     /tmp/ccb1beCe.s:155    .text:00000000000000f0 .L0 
+     /tmp/ccb1beCe.s:157    .text:00000000000000f8 .L0 
+GAS LISTING /tmp/ccb1beCe.s 			page 13
+
+
+     /tmp/ccb1beCe.s:159    .text:00000000000000fc .L0 
+     /tmp/ccb1beCe.s:160    .text:00000000000000fc .L0 
+     /tmp/ccb1beCe.s:162    .text:0000000000000100 .L0 
+     /tmp/ccb1beCe.s:164    .text:0000000000000104 .L0 
+     /tmp/ccb1beCe.s:170    .text:0000000000000104 thread_exit
+     /tmp/ccb1beCe.s:173    .text:0000000000000104 .L0 
+     /tmp/ccb1beCe.s:174    .text:0000000000000104 .L0 
+     /tmp/ccb1beCe.s:175    .text:0000000000000108 .L0 
+     /tmp/ccb1beCe.s:178    .text:0000000000000110 .L0 
+     /tmp/ccb1beCe.s:179    .text:0000000000000110 .L0 
+     /tmp/ccb1beCe.s:181    .text:0000000000000114 .L0 
+     /tmp/ccb1beCe.s:183    .text:0000000000000114 .L0 
+     /tmp/ccb1beCe.s:184    .text:0000000000000114 .L0 
+     /tmp/ccb1beCe.s:195    .text:000000000000013c .L0 
+     /tmp/ccb1beCe.s:197    .text:0000000000000144 .L0 
+     /tmp/ccb1beCe.s:199    .text:0000000000000148 .L0 
+     /tmp/ccb1beCe.s:200    .text:0000000000000148 .L0 
+     /tmp/ccb1beCe.s:202    .text:000000000000014c .L0 
+     /tmp/ccb1beCe.s:204    .text:0000000000000150 .L0 
+     /tmp/ccb1beCe.s:210    .text:0000000000000150 thread_dispatch
+     /tmp/ccb1beCe.s:213    .text:0000000000000150 .L0 
+     /tmp/ccb1beCe.s:214    .text:0000000000000150 .L0 
+     /tmp/ccb1beCe.s:215    .text:0000000000000154 .L0 
+     /tmp/ccb1beCe.s:218    .text:000000000000015c .L0 
+     /tmp/ccb1beCe.s:219    .text:000000000000015c .L0 
+     /tmp/ccb1beCe.s:221    .text:0000000000000160 .L0 
+     /tmp/ccb1beCe.s:223    .text:0000000000000160 .L0 
+     /tmp/ccb1beCe.s:224    .text:0000000000000160 .L0 
+     /tmp/ccb1beCe.s:235    .text:0000000000000188 .L0 
+     /tmp/ccb1beCe.s:236    .text:000000000000018c .L0 
+     /tmp/ccb1beCe.s:238    .text:0000000000000190 .L0 
+     /tmp/ccb1beCe.s:239    .text:0000000000000190 .L0 
+     /tmp/ccb1beCe.s:241    .text:0000000000000194 .L0 
+     /tmp/ccb1beCe.s:243    .text:0000000000000198 .L0 
+     /tmp/ccb1beCe.s:249    .text:0000000000000198 sem_open
+     /tmp/ccb1beCe.s:252    .text:0000000000000198 .L0 
+     /tmp/ccb1beCe.s:254    .text:0000000000000198 .L0 
+     /tmp/ccb1beCe.s:255    .text:000000000000019c .L0 
+     /tmp/ccb1beCe.s:258    .text:00000000000001a4 .L0 
+     /tmp/ccb1beCe.s:259    .text:00000000000001a4 .L0 
+     /tmp/ccb1beCe.s:261    .text:00000000000001a8 .L0 
+     /tmp/ccb1beCe.s:263    .text:00000000000001a8 .L0 
+     /tmp/ccb1beCe.s:264    .text:00000000000001a8 .L0 
+     /tmp/ccb1beCe.s:278    .text:00000000000001d4 .L0 
+     /tmp/ccb1beCe.s:280    .text:00000000000001dc .L0 
+     /tmp/ccb1beCe.s:282    .text:00000000000001e0 .L0 
+     /tmp/ccb1beCe.s:283    .text:00000000000001e0 .L0 
+     /tmp/ccb1beCe.s:285    .text:00000000000001e4 .L0 
+     /tmp/ccb1beCe.s:287    .text:00000000000001e8 .L0 
+     /tmp/ccb1beCe.s:293    .text:00000000000001e8 sem_close
+     /tmp/ccb1beCe.s:296    .text:00000000000001e8 .L0 
+     /tmp/ccb1beCe.s:298    .text:00000000000001e8 .L0 
+     /tmp/ccb1beCe.s:299    .text:00000000000001ec .L0 
+     /tmp/ccb1beCe.s:302    .text:00000000000001f4 .L0 
+     /tmp/ccb1beCe.s:303    .text:00000000000001f4 .L0 
+     /tmp/ccb1beCe.s:305    .text:00000000000001f8 .L0 
+     /tmp/ccb1beCe.s:308    .text:00000000000001fc .L0 
+GAS LISTING /tmp/ccb1beCe.s 			page 14
+
+
+     /tmp/ccb1beCe.s:309    .text:00000000000001fc .L0 
+     /tmp/ccb1beCe.s:320    .text:0000000000000220 .L0 
+     /tmp/ccb1beCe.s:322    .text:0000000000000228 .L0 
+     /tmp/ccb1beCe.s:324    .text:000000000000022c .L0 
+     /tmp/ccb1beCe.s:325    .text:000000000000022c .L0 
+     /tmp/ccb1beCe.s:327    .text:0000000000000230 .L0 
+     /tmp/ccb1beCe.s:329    .text:0000000000000234 .L0 
+     /tmp/ccb1beCe.s:335    .text:0000000000000234 sem_wait
+     /tmp/ccb1beCe.s:338    .text:0000000000000234 .L0 
+     /tmp/ccb1beCe.s:340    .text:0000000000000234 .L0 
+     /tmp/ccb1beCe.s:341    .text:0000000000000238 .L0 
+     /tmp/ccb1beCe.s:344    .text:0000000000000240 .L0 
+     /tmp/ccb1beCe.s:345    .text:0000000000000240 .L0 
+     /tmp/ccb1beCe.s:347    .text:0000000000000244 .L0 
+     /tmp/ccb1beCe.s:350    .text:0000000000000248 .L0 
+     /tmp/ccb1beCe.s:351    .text:0000000000000248 .L0 
+     /tmp/ccb1beCe.s:362    .text:000000000000026c .L0 
+     /tmp/ccb1beCe.s:364    .text:0000000000000274 .L0 
+     /tmp/ccb1beCe.s:366    .text:0000000000000278 .L0 
+     /tmp/ccb1beCe.s:367    .text:0000000000000278 .L0 
+     /tmp/ccb1beCe.s:369    .text:000000000000027c .L0 
+     /tmp/ccb1beCe.s:371    .text:0000000000000280 .L0 
+     /tmp/ccb1beCe.s:377    .text:0000000000000280 sem_signal
+     /tmp/ccb1beCe.s:380    .text:0000000000000280 .L0 
+     /tmp/ccb1beCe.s:382    .text:0000000000000280 .L0 
+     /tmp/ccb1beCe.s:383    .text:0000000000000284 .L0 
+     /tmp/ccb1beCe.s:386    .text:000000000000028c .L0 
+     /tmp/ccb1beCe.s:387    .text:000000000000028c .L0 
+     /tmp/ccb1beCe.s:389    .text:0000000000000290 .L0 
+     /tmp/ccb1beCe.s:392    .text:0000000000000294 .L0 
+     /tmp/ccb1beCe.s:393    .text:0000000000000294 .L0 
+     /tmp/ccb1beCe.s:404    .text:00000000000002b8 .L0 
+     /tmp/ccb1beCe.s:406    .text:00000000000002c0 .L0 
+     /tmp/ccb1beCe.s:408    .text:00000000000002c4 .L0 
+     /tmp/ccb1beCe.s:409    .text:00000000000002c4 .L0 
+     /tmp/ccb1beCe.s:411    .text:00000000000002c8 .L0 
+     /tmp/ccb1beCe.s:413    .text:00000000000002cc .L0 
+     /tmp/ccb1beCe.s:419    .text:00000000000002cc sem_wait_n
+     /tmp/ccb1beCe.s:422    .text:00000000000002cc .L0 
+     /tmp/ccb1beCe.s:424    .text:00000000000002cc .L0 
+     /tmp/ccb1beCe.s:425    .text:00000000000002d0 .L0 
+     /tmp/ccb1beCe.s:428    .text:00000000000002d8 .L0 
+     /tmp/ccb1beCe.s:429    .text:00000000000002d8 .L0 
+     /tmp/ccb1beCe.s:431    .text:00000000000002dc .L0 
+     /tmp/ccb1beCe.s:433    .text:00000000000002dc .L0 
+     /tmp/ccb1beCe.s:434    .text:00000000000002dc .L0 
+     /tmp/ccb1beCe.s:448    .text:0000000000000308 .L0 
+     /tmp/ccb1beCe.s:450    .text:0000000000000310 .L0 
+     /tmp/ccb1beCe.s:452    .text:0000000000000314 .L0 
+     /tmp/ccb1beCe.s:453    .text:0000000000000314 .L0 
+     /tmp/ccb1beCe.s:455    .text:0000000000000318 .L0 
+     /tmp/ccb1beCe.s:457    .text:000000000000031c .L0 
+     /tmp/ccb1beCe.s:463    .text:000000000000031c sem_signal_n
+     /tmp/ccb1beCe.s:466    .text:000000000000031c .L0 
+     /tmp/ccb1beCe.s:468    .text:000000000000031c .L0 
+     /tmp/ccb1beCe.s:469    .text:0000000000000320 .L0 
+     /tmp/ccb1beCe.s:472    .text:0000000000000328 .L0 
+GAS LISTING /tmp/ccb1beCe.s 			page 15
+
+
+     /tmp/ccb1beCe.s:473    .text:0000000000000328 .L0 
+     /tmp/ccb1beCe.s:475    .text:000000000000032c .L0 
+     /tmp/ccb1beCe.s:477    .text:000000000000032c .L0 
+     /tmp/ccb1beCe.s:478    .text:000000000000032c .L0 
+     /tmp/ccb1beCe.s:492    .text:0000000000000358 .L0 
+     /tmp/ccb1beCe.s:494    .text:0000000000000360 .L0 
+     /tmp/ccb1beCe.s:496    .text:0000000000000364 .L0 
+     /tmp/ccb1beCe.s:497    .text:0000000000000364 .L0 
+     /tmp/ccb1beCe.s:499    .text:0000000000000368 .L0 
+     /tmp/ccb1beCe.s:501    .text:000000000000036c .L0 
+     /tmp/ccb1beCe.s:507    .text:000000000000036c time_sleep
+     /tmp/ccb1beCe.s:510    .text:000000000000036c .L0 
+     /tmp/ccb1beCe.s:512    .text:000000000000036c .L0 
+     /tmp/ccb1beCe.s:513    .text:0000000000000370 .L0 
+     /tmp/ccb1beCe.s:516    .text:0000000000000378 .L0 
+     /tmp/ccb1beCe.s:517    .text:0000000000000378 .L0 
+     /tmp/ccb1beCe.s:519    .text:000000000000037c .L0 
+     /tmp/ccb1beCe.s:522    .text:0000000000000380 .L0 
+     /tmp/ccb1beCe.s:523    .text:0000000000000380 .L0 
+     /tmp/ccb1beCe.s:534    .text:00000000000003a4 .L0 
+     /tmp/ccb1beCe.s:536    .text:00000000000003ac .L0 
+     /tmp/ccb1beCe.s:538    .text:00000000000003b0 .L0 
+     /tmp/ccb1beCe.s:539    .text:00000000000003b0 .L0 
+     /tmp/ccb1beCe.s:541    .text:00000000000003b4 .L0 
+     /tmp/ccb1beCe.s:543    .text:00000000000003b8 .L0 
+     /tmp/ccb1beCe.s:550    .text:00000000000003b8 .L0 
+     /tmp/ccb1beCe.s:1717   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccb1beCe.s:2578   .debug_str:00000000000001a3 .LASF48
+     /tmp/ccb1beCe.s:2640   .debug_str:000000000000040f .LASF49
+     /tmp/ccb1beCe.s:2542   .debug_str:0000000000000071 .LASF50
+     /tmp/ccb1beCe.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccb1beCe.s:546    .text:00000000000003b8 .Letext0
+     /tmp/ccb1beCe.s:2518   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccb1beCe.s:2586   .debug_str:000000000000028e .LASF0
+     /tmp/ccb1beCe.s:2566   .debug_str:0000000000000156 .LASF1
+     /tmp/ccb1beCe.s:2556   .debug_str:0000000000000104 .LASF2
+     /tmp/ccb1beCe.s:2536   .debug_str:0000000000000054 .LASF4
+     /tmp/ccb1beCe.s:2564   .debug_str:0000000000000144 .LASF3
+     /tmp/ccb1beCe.s:2524   .debug_str:0000000000000023 .LASF5
+     /tmp/ccb1beCe.s:2596   .debug_str:00000000000002ef .LASF6
+     /tmp/ccb1beCe.s:2520   .debug_str:0000000000000000 .LASF7
+     /tmp/ccb1beCe.s:2548   .debug_str:00000000000000b1 .LASF8
+     /tmp/ccb1beCe.s:2598   .debug_str:00000000000002f6 .LASF9
+     /tmp/ccb1beCe.s:2534   .debug_str:0000000000000046 .LASF10
+     /tmp/ccb1beCe.s:2642   .debug_str:0000000000000421 .LASF11
+     /tmp/ccb1beCe.s:2550   .debug_str:00000000000000c4 .LASF12
+     /tmp/ccb1beCe.s:2632   .debug_str:00000000000003e6 .LASF13
+     /tmp/ccb1beCe.s:2608   .debug_str:0000000000000333 .LASF14
+     /tmp/ccb1beCe.s:2570   .debug_str:0000000000000177 .LASF15
+     /tmp/ccb1beCe.s:2544   .debug_str:000000000000008d .LASF16
+     /tmp/ccb1beCe.s:2602   .debug_str:000000000000030b .LASF17
+     /tmp/ccb1beCe.s:2604   .debug_str:0000000000000321 .LASF18
+     /tmp/ccb1beCe.s:2622   .debug_str:00000000000003bb .LASF20
+     /tmp/ccb1beCe.s:2532   .debug_str:0000000000000040 .LASF19
+     /tmp/ccb1beCe.s:2580   .debug_str:0000000000000267 .LASF21
+     /tmp/ccb1beCe.s:2522   .debug_str:0000000000000013 .LASF51
+     /tmp/ccb1beCe.s:2558   .debug_str:0000000000000112 .LASF52
+GAS LISTING /tmp/ccb1beCe.s 			page 16
+
+
+     /tmp/ccb1beCe.s:2638   .debug_str:000000000000040a .LASF22
+     /tmp/ccb1beCe.s:2526   .debug_str:000000000000002a .LASF23
+     /tmp/ccb1beCe.s:2590   .debug_str:00000000000002a1 .LASF53
+     /tmp/ccb1beCe.s:2594   .debug_str:00000000000002cc .LASF54
+     /tmp/ccb1beCe.s:2628   .debug_str:00000000000003d3 .LASF24
+     /tmp/ccb1beCe.s:2560   .debug_str:000000000000011a .LASF26
+     /tmp/ccb1beCe.s:2636   .debug_str:0000000000000402 .LASF25
+     /tmp/ccb1beCe.s:2592   .debug_str:00000000000002ac .LASF27
+     /tmp/ccb1beCe.s:2584   .debug_str:0000000000000285 .LASF28
+     /tmp/ccb1beCe.s:2618   .debug_str:0000000000000392 .LASF29
+     /tmp/ccb1beCe.s:2546   .debug_str:00000000000000a3 .LASF55
+     /tmp/ccb1beCe.s:2552   .debug_str:00000000000000d3 .LASF56
+     /tmp/ccb1beCe.s:2582   .debug_str:000000000000026c .LASF57
+     /tmp/ccb1beCe.s:2620   .debug_str:00000000000003b2 .LASF58
+     /tmp/ccb1beCe.s:2610   .debug_str:0000000000000343 .LASF59
+     /tmp/ccb1beCe.s:2624   .debug_str:00000000000003c3 .LASF60
+     /tmp/ccb1beCe.s:2528   .debug_str:000000000000002f .LASF61
+     /tmp/ccb1beCe.s:2616   .debug_str:0000000000000387 .LASF30
+     /tmp/ccb1beCe.s:508    .text:000000000000036c .LFB15
+     /tmp/ccb1beCe.s:544    .text:00000000000003b8 .LFE15
+     /tmp/ccb1beCe.s:2600   .debug_str:0000000000000306 .LASF32
+     /tmp/ccb1beCe.s:2251   .debug_loc:0000000000000000 .LLST14
+     /tmp/ccb1beCe.s:532    .text:00000000000003a4 .LVL37
+     /tmp/ccb1beCe.s:2538   .debug_str:000000000000005b .LASF31
+     /tmp/ccb1beCe.s:464    .text:000000000000031c .LFB14
+     /tmp/ccb1beCe.s:502    .text:000000000000036c .LFE14
+     /tmp/ccb1beCe.s:2269   .debug_loc:000000000000004c .LLST12
+     /tmp/ccb1beCe.s:2287   .debug_loc:0000000000000098 .LLST13
+     /tmp/ccb1beCe.s:490    .text:0000000000000358 .LVL34
+     /tmp/ccb1beCe.s:2554   .debug_str:00000000000000f9 .LASF33
+     /tmp/ccb1beCe.s:420    .text:00000000000002cc .LFB13
+     /tmp/ccb1beCe.s:458    .text:000000000000031c .LFE13
+     /tmp/ccb1beCe.s:2301   .debug_loc:00000000000000d1 .LLST10
+     /tmp/ccb1beCe.s:2319   .debug_loc:000000000000011d .LLST11
+     /tmp/ccb1beCe.s:446    .text:0000000000000308 .LVL30
+     /tmp/ccb1beCe.s:2574   .debug_str:000000000000018a .LASF34
+     /tmp/ccb1beCe.s:378    .text:0000000000000280 .LFB12
+     /tmp/ccb1beCe.s:414    .text:00000000000002cc .LFE12
+     /tmp/ccb1beCe.s:2333   .debug_loc:0000000000000156 .LLST9
+     /tmp/ccb1beCe.s:402    .text:00000000000002b8 .LVL26
+     /tmp/ccb1beCe.s:2540   .debug_str:0000000000000068 .LASF35
+     /tmp/ccb1beCe.s:336    .text:0000000000000234 .LFB11
+     /tmp/ccb1beCe.s:372    .text:0000000000000280 .LFE11
+     /tmp/ccb1beCe.s:2351   .debug_loc:00000000000001a2 .LLST8
+     /tmp/ccb1beCe.s:360    .text:000000000000026c .LVL23
+     /tmp/ccb1beCe.s:2562   .debug_str:000000000000013a .LASF36
+     /tmp/ccb1beCe.s:294    .text:00000000000001e8 .LFB10
+     /tmp/ccb1beCe.s:330    .text:0000000000000234 .LFE10
+     /tmp/ccb1beCe.s:2572   .debug_str:0000000000000183 .LASF37
+     /tmp/ccb1beCe.s:2369   .debug_loc:00000000000001ee .LLST7
+     /tmp/ccb1beCe.s:318    .text:0000000000000220 .LVL20
+     /tmp/ccb1beCe.s:2626   .debug_str:00000000000003ca .LASF38
+     /tmp/ccb1beCe.s:250    .text:0000000000000198 .LFB9
+     /tmp/ccb1beCe.s:288    .text:00000000000001e8 .LFE9
+     /tmp/ccb1beCe.s:2387   .debug_loc:000000000000023a .LLST5
+     /tmp/ccb1beCe.s:2612   .debug_str:0000000000000372 .LASF39
+     /tmp/ccb1beCe.s:2405   .debug_loc:0000000000000286 .LLST6
+GAS LISTING /tmp/ccb1beCe.s 			page 17
+
+
+     /tmp/ccb1beCe.s:276    .text:00000000000001d4 .LVL17
+     /tmp/ccb1beCe.s:2614   .debug_str:0000000000000377 .LASF40
+     /tmp/ccb1beCe.s:211    .text:0000000000000150 .LFB8
+     /tmp/ccb1beCe.s:244    .text:0000000000000198 .LFE8
+     /tmp/ccb1beCe.s:233    .text:0000000000000188 .LVL13
+     /tmp/ccb1beCe.s:2634   .debug_str:00000000000003f6 .LASF41
+     /tmp/ccb1beCe.s:171    .text:0000000000000104 .LFB7
+     /tmp/ccb1beCe.s:205    .text:0000000000000150 .LFE7
+     /tmp/ccb1beCe.s:193    .text:000000000000013c .LVL12
+     /tmp/ccb1beCe.s:2568   .debug_str:0000000000000169 .LASF42
+     /tmp/ccb1beCe.s:127    .text:00000000000000b8 .LFB6
+     /tmp/ccb1beCe.s:165    .text:0000000000000104 .LFE6
+     /tmp/ccb1beCe.s:2419   .debug_loc:00000000000002bf .LLST2
+     /tmp/ccb1beCe.s:2576   .debug_str:0000000000000195 .LASF43
+     /tmp/ccb1beCe.s:2437   .debug_loc:000000000000030b .LLST3
+     /tmp/ccb1beCe.s:2455   .debug_loc:0000000000000357 .LLST4
+     /tmp/ccb1beCe.s:153    .text:00000000000000f0 .LVL11
+     /tmp/ccb1beCe.s:2606   .debug_str:000000000000032a .LASF44
+     /tmp/ccb1beCe.s:85     .text:000000000000006c .LFB5
+     /tmp/ccb1beCe.s:121    .text:00000000000000b8 .LFE5
+     /tmp/ccb1beCe.s:2588   .debug_str:000000000000029b .LASF45
+     /tmp/ccb1beCe.s:2473   .debug_loc:00000000000003a3 .LLST1
+     /tmp/ccb1beCe.s:109    .text:00000000000000a4 .LVL6
+     /tmp/ccb1beCe.s:2630   .debug_str:00000000000003dc .LASF46
+     /tmp/ccb1beCe.s:43     .text:000000000000001c .LFB4
+     /tmp/ccb1beCe.s:79     .text:000000000000006c .LFE4
+     /tmp/ccb1beCe.s:2491   .debug_loc:00000000000003ef .LLST0
+     /tmp/ccb1beCe.s:58     .text:0000000000000034 .LVL2
+     /tmp/ccb1beCe.s:68     .text:000000000000005c .LVL3
+     /tmp/ccb1beCe.s:2530   .debug_str:0000000000000038 .LASF47
+     /tmp/ccb1beCe.s:10     .text:0000000000000000 .LFB3
+     /tmp/ccb1beCe.s:37     .text:000000000000001c .LFE3
+     /tmp/ccb1beCe.s:511    .text:000000000000036c .LVL35
+     /tmp/ccb1beCe.s:530    .text:000000000000039c .LVL36
+     /tmp/ccb1beCe.s:467    .text:000000000000031c .LVL31
+     /tmp/ccb1beCe.s:488    .text:0000000000000350 .LVL33
+     /tmp/ccb1beCe.s:486    .text:000000000000034c .LVL32
+     /tmp/ccb1beCe.s:423    .text:00000000000002cc .LVL27
+     /tmp/ccb1beCe.s:444    .text:0000000000000300 .LVL29
+     /tmp/ccb1beCe.s:442    .text:00000000000002fc .LVL28
+     /tmp/ccb1beCe.s:381    .text:0000000000000280 .LVL24
+     /tmp/ccb1beCe.s:400    .text:00000000000002b0 .LVL25
+     /tmp/ccb1beCe.s:339    .text:0000000000000234 .LVL21
+     /tmp/ccb1beCe.s:358    .text:0000000000000264 .LVL22
+     /tmp/ccb1beCe.s:297    .text:00000000000001e8 .LVL18
+     /tmp/ccb1beCe.s:316    .text:0000000000000218 .LVL19
+     /tmp/ccb1beCe.s:253    .text:0000000000000198 .LVL14
+     /tmp/ccb1beCe.s:274    .text:00000000000001cc .LVL16
+     /tmp/ccb1beCe.s:272    .text:00000000000001c8 .LVL15
+     /tmp/ccb1beCe.s:130    .text:00000000000000b8 .LVL7
+     /tmp/ccb1beCe.s:151    .text:00000000000000e8 .LVL10
+     /tmp/ccb1beCe.s:149    .text:00000000000000e4 .LVL9
+     /tmp/ccb1beCe.s:147    .text:00000000000000e0 .LVL8
+     /tmp/ccb1beCe.s:88     .text:000000000000006c .LVL4
+     /tmp/ccb1beCe.s:107    .text:000000000000009c .LVL5
+     /tmp/ccb1beCe.s:46     .text:000000000000001c .LVL1
+     /tmp/ccb1beCe.s:551    .debug_info:0000000000000000 .Ldebug_info0
+GAS LISTING /tmp/ccb1beCe.s 			page 18
+
+
+
+UNDEFINED SYMBOLS
+_ZN15MemoryAllocator8blockifyEm

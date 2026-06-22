@@ -6,7 +6,6 @@ public:
     static KThread* get();
     static void put(KThread* t);
     static void yield();
-    static KThread* idle;
 
 private:
     Scheduler();

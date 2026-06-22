@@ -1,0 +1,829 @@
+GAS LISTING /tmp/ccVXlPsr.s 			page 1
+
+
+   1              		.file	"userMain.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_Z1aPv
+   9              	_Z1aPv:
+  10              	.LFB0:
+  11              		.file 1 "src/userMain.cpp"
+   1:src/userMain.cpp **** #include "../h/syscall_c.h"
+   2:src/userMain.cpp **** #include "../lib/console.h"
+   3:src/userMain.cpp **** 
+   4:src/userMain.cpp **** static int x, y, z;
+   5:src/userMain.cpp **** static sem_t mutex, xyReady, zReady, finished;
+   6:src/userMain.cpp **** 
+   7:src/userMain.cpp **** void a(void*) {
+  12              		.loc 1 7 15
+  13              		.cfi_startproc
+  14 0000 130101FE 		addi	sp,sp,-32
+  15              		.cfi_def_cfa_offset 32
+  16 0004 233C1100 		sd	ra,24(sp)
+  17 0008 23388100 		sd	s0,16(sp)
+  18 000c 23349100 		sd	s1,8(sp)
+  19 0010 23302101 		sd	s2,0(sp)
+  20              		.cfi_offset 1, -8
+  21              		.cfi_offset 8, -16
+  22              		.cfi_offset 9, -24
+  23              		.cfi_offset 18, -32
+  24 0014 13040102 		addi	s0,sp,32
+  25              		.cfi_def_cfa 8, 0
+   8:src/userMain.cpp ****     for (int i = 0; i < 5; i++) {
+  26              		.loc 1 8 5
+  27              	.LVL0:
+  28              	.LBB2:
+  29              		.loc 1 8 14 is_stmt 0
+  30 0018 13090000 		li	s2,0
+  31              	.LVL1:
+  32              	.L3:
+  33              		.loc 1 8 23 is_stmt 1 discriminator 3
+  34 001c 93074000 		li	a5,4
+  35 0020 63C42709 		bgt	s2,a5,.L2
+   9:src/userMain.cpp ****         sem_wait(zReady);
+  36              		.loc 1 9 9 discriminator 2
+  37              		.loc 1 9 17 is_stmt 0 discriminator 2
+  38 0024 97040000 		lla	s1,.LANCHOR0
+  38      93840400 
+  39 002c 03B50400 		ld	a0,0(s1)
+  40 0030 97000000 		call	sem_wait@plt
+  40      E7800000 
+  41              	.LVL2:
+  10:src/userMain.cpp ****         sem_wait(mutex);
+  42              		.loc 1 10 9 is_stmt 1 discriminator 2
+  43              		.loc 1 10 17 is_stmt 0 discriminator 2
+  44 0038 03B58400 		ld	a0,8(s1)
+  45 003c 97000000 		call	sem_wait@plt
+  45      E7800000 
+GAS LISTING /tmp/ccVXlPsr.s 			page 2
+
+
+  46              	.LVL3:
+  11:src/userMain.cpp ****         x = i;
+  47              		.loc 1 11 9 is_stmt 1 discriminator 2
+  48              		.loc 1 11 11 is_stmt 0 discriminator 2
+  49 0044 23A82401 		sw	s2,16(s1)
+  12:src/userMain.cpp ****         y = 10;
+  50              		.loc 1 12 9 is_stmt 1 discriminator 2
+  51              		.loc 1 12 11 is_stmt 0 discriminator 2
+  52 0048 9307A000 		li	a5,10
+  53 004c 23AAF400 		sw	a5,20(s1)
+  13:src/userMain.cpp ****         __putc('x');
+  54              		.loc 1 13 9 is_stmt 1 discriminator 2
+  55              		.loc 1 13 15 is_stmt 0 discriminator 2
+  56 0050 13058007 		li	a0,120
+  57 0054 97000000 		call	__putc@plt
+  57      E7800000 
+  58              	.LVL4:
+  14:src/userMain.cpp ****         __putc(x+48);
+  59              		.loc 1 14 9 is_stmt 1 discriminator 2
+  60              		.loc 1 14 15 is_stmt 0 discriminator 2
+  61 005c 03A50401 		lw	a0,16(s1)
+  62 0060 1B050503 		addiw	a0,a0,48
+  63 0064 1375F50F 		andi	a0,a0,0xff
+  64 0068 97000000 		call	__putc@plt
+  64      E7800000 
+  65              	.LVL5:
+  15:src/userMain.cpp ****         __putc('\n');
+  66              		.loc 1 15 9 is_stmt 1 discriminator 2
+  67              		.loc 1 15 15 is_stmt 0 discriminator 2
+  68 0070 1305A000 		li	a0,10
+  69 0074 97000000 		call	__putc@plt
+  69      E7800000 
+  70              	.LVL6:
+  16:src/userMain.cpp ****         time_sleep(2);
+  71              		.loc 1 16 9 is_stmt 1 discriminator 2
+  72              		.loc 1 16 19 is_stmt 0 discriminator 2
+  73 007c 13052000 		li	a0,2
+  74 0080 97000000 		call	time_sleep@plt
+  74      E7800000 
+  75              	.LVL7:
+  17:src/userMain.cpp ****         sem_signal(mutex);
+  76              		.loc 1 17 9 is_stmt 1 discriminator 2
+  77              		.loc 1 17 19 is_stmt 0 discriminator 2
+  78 0088 03B58400 		ld	a0,8(s1)
+  79 008c 97000000 		call	sem_signal@plt
+  79      E7800000 
+  80              	.LVL8:
+  18:src/userMain.cpp ****         sem_signal(xyReady);
+  81              		.loc 1 18 9 is_stmt 1 discriminator 2
+  82              		.loc 1 18 19 is_stmt 0 discriminator 2
+  83 0094 03B58401 		ld	a0,24(s1)
+  84 0098 97000000 		call	sem_signal@plt
+  84      E7800000 
+  85              	.LVL9:
+   8:src/userMain.cpp ****         sem_wait(zReady);
+  86              		.loc 1 8 5 is_stmt 1 discriminator 2
+  87 00a0 1B091900 		addiw	s2,s2,1
+GAS LISTING /tmp/ccVXlPsr.s 			page 3
+
+
+  88              	.LVL10:
+  89 00a4 6FF09FF7 		j	.L3
+  90              	.LVL11:
+  91              	.L2:
+  92              	.LBE2:
+  19:src/userMain.cpp ****     }
+  20:src/userMain.cpp ****     sem_signal_n(finished, 2);
+  93              		.loc 1 20 5
+  94              		.loc 1 20 17 is_stmt 0
+  95 00a8 93052000 		li	a1,2
+  96 00ac 17050000 		ld	a0,.LANCHOR0+32
+  96      03350500 
+  97 00b4 97000000 		call	sem_signal_n@plt
+  97      E7800000 
+  98              	.LVL12:
+  21:src/userMain.cpp **** }
+  99              		.loc 1 21 1
+ 100 00bc 83308101 		ld	ra,24(sp)
+ 101              		.cfi_restore 1
+ 102 00c0 03340101 		ld	s0,16(sp)
+ 103              		.cfi_restore 8
+ 104              		.cfi_def_cfa 2, 32
+ 105 00c4 83348100 		ld	s1,8(sp)
+ 106              		.cfi_restore 9
+ 107 00c8 03390100 		ld	s2,0(sp)
+ 108              		.cfi_restore 18
+ 109              	.LVL13:
+ 110 00cc 13010102 		addi	sp,sp,32
+ 111              		.cfi_def_cfa_offset 0
+ 112 00d0 67800000 		jr	ra
+ 113              		.cfi_endproc
+ 114              	.LFE0:
+ 116              		.align	2
+ 117              		.globl	_Z1bPv
+ 119              	_Z1bPv:
+ 120              	.LFB1:
+  22:src/userMain.cpp **** 
+  23:src/userMain.cpp **** void b(void*) {
+ 121              		.loc 1 23 15 is_stmt 1
+ 122              		.cfi_startproc
+ 123 00d4 130101FE 		addi	sp,sp,-32
+ 124              		.cfi_def_cfa_offset 32
+ 125 00d8 233C1100 		sd	ra,24(sp)
+ 126 00dc 23388100 		sd	s0,16(sp)
+ 127 00e0 23349100 		sd	s1,8(sp)
+ 128 00e4 23302101 		sd	s2,0(sp)
+ 129              		.cfi_offset 1, -8
+ 130              		.cfi_offset 8, -16
+ 131              		.cfi_offset 9, -24
+ 132              		.cfi_offset 18, -32
+ 133 00e8 13040102 		addi	s0,sp,32
+ 134              		.cfi_def_cfa 8, 0
+  24:src/userMain.cpp ****     for (int i = 0; i < 5; i++) {
+ 135              		.loc 1 24 5
+ 136              	.LVL14:
+ 137              	.LBB3:
+ 138              		.loc 1 24 14 is_stmt 0
+GAS LISTING /tmp/ccVXlPsr.s 			page 4
+
+
+ 139 00ec 13090000 		li	s2,0
+ 140 00f0 6F000005 		j	.L9
+ 141              	.LVL15:
+ 142              	.L7:
+  25:src/userMain.cpp ****         sem_wait(xyReady);
+  26:src/userMain.cpp ****         sem_wait(mutex);
+  27:src/userMain.cpp ****         z = x + y;
+  28:src/userMain.cpp ****         __putc('z');
+  29:src/userMain.cpp ****         if (z >= 10) {
+  30:src/userMain.cpp ****             __putc(z/10+48);
+  31:src/userMain.cpp ****             __putc(z%10+48);
+  32:src/userMain.cpp ****         }
+  33:src/userMain.cpp ****         else __putc(z+48);
+ 143              		.loc 1 33 14 is_stmt 1
+ 144              		.loc 1 33 20 is_stmt 0
+ 145 00f4 1B050503 		addiw	a0,a0,48
+ 146 00f8 1375F50F 		andi	a0,a0,0xff
+ 147 00fc 97000000 		call	__putc@plt
+ 147      E7800000 
+ 148              	.LVL16:
+ 149              	.L8:
+  34:src/userMain.cpp ****         __putc('\n');
+ 150              		.loc 1 34 9 is_stmt 1 discriminator 2
+ 151              		.loc 1 34 15 is_stmt 0 discriminator 2
+ 152 0104 1305A000 		li	a0,10
+ 153 0108 97000000 		call	__putc@plt
+ 153      E7800000 
+ 154              	.LVL17:
+  35:src/userMain.cpp ****         time_sleep(2);
+ 155              		.loc 1 35 9 is_stmt 1 discriminator 2
+ 156              		.loc 1 35 19 is_stmt 0 discriminator 2
+ 157 0110 13052000 		li	a0,2
+ 158 0114 97000000 		call	time_sleep@plt
+ 158      E7800000 
+ 159              	.LVL18:
+  36:src/userMain.cpp ****         sem_signal(mutex);
+ 160              		.loc 1 36 9 is_stmt 1 discriminator 2
+ 161              		.loc 1 36 19 is_stmt 0 discriminator 2
+ 162 011c 97040000 		lla	s1,.LANCHOR0
+ 162      93840400 
+ 163 0124 03B58400 		ld	a0,8(s1)
+ 164 0128 97000000 		call	sem_signal@plt
+ 164      E7800000 
+ 165              	.LVL19:
+  37:src/userMain.cpp ****         sem_signal(zReady);
+ 166              		.loc 1 37 9 is_stmt 1 discriminator 2
+ 167              		.loc 1 37 19 is_stmt 0 discriminator 2
+ 168 0130 03B50400 		ld	a0,0(s1)
+ 169 0134 97000000 		call	sem_signal@plt
+ 169      E7800000 
+ 170              	.LVL20:
+  24:src/userMain.cpp ****         sem_wait(xyReady);
+ 171              		.loc 1 24 5 is_stmt 1 discriminator 2
+ 172 013c 1B091900 		addiw	s2,s2,1
+ 173              	.LVL21:
+ 174              	.L9:
+  24:src/userMain.cpp ****         sem_wait(xyReady);
+GAS LISTING /tmp/ccVXlPsr.s 			page 5
+
+
+ 175              		.loc 1 24 23 discriminator 1
+ 176 0140 93074000 		li	a5,4
+ 177 0144 63C22709 		bgt	s2,a5,.L6
+  25:src/userMain.cpp ****         sem_wait(mutex);
+ 178              		.loc 1 25 9
+  25:src/userMain.cpp ****         sem_wait(mutex);
+ 179              		.loc 1 25 17 is_stmt 0
+ 180 0148 97040000 		lla	s1,.LANCHOR0
+ 180      93840400 
+ 181 0150 03B58401 		ld	a0,24(s1)
+ 182 0154 97000000 		call	sem_wait@plt
+ 182      E7800000 
+ 183              	.LVL22:
+  26:src/userMain.cpp ****         z = x + y;
+ 184              		.loc 1 26 9 is_stmt 1
+  26:src/userMain.cpp ****         z = x + y;
+ 185              		.loc 1 26 17 is_stmt 0
+ 186 015c 03B58400 		ld	a0,8(s1)
+ 187 0160 97000000 		call	sem_wait@plt
+ 187      E7800000 
+ 188              	.LVL23:
+  27:src/userMain.cpp ****         __putc('z');
+ 189              		.loc 1 27 9 is_stmt 1
+  27:src/userMain.cpp ****         __putc('z');
+ 190              		.loc 1 27 15 is_stmt 0
+ 191 0168 83A70401 		lw	a5,16(s1)
+ 192 016c 03A74401 		lw	a4,20(s1)
+ 193 0170 BB87E700 		addw	a5,a5,a4
+  27:src/userMain.cpp ****         __putc('z');
+ 194              		.loc 1 27 11
+ 195 0174 23A4F402 		sw	a5,40(s1)
+  28:src/userMain.cpp ****         if (z >= 10) {
+ 196              		.loc 1 28 9 is_stmt 1
+  28:src/userMain.cpp ****         if (z >= 10) {
+ 197              		.loc 1 28 15 is_stmt 0
+ 198 0178 1305A007 		li	a0,122
+ 199 017c 97000000 		call	__putc@plt
+ 199      E7800000 
+ 200              	.LVL24:
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 201              		.loc 1 29 9 is_stmt 1
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 202              		.loc 1 29 15 is_stmt 0
+ 203 0184 03A58402 		lw	a0,40(s1)
+  29:src/userMain.cpp ****             __putc(z/10+48);
+ 204              		.loc 1 29 9
+ 205 0188 93079000 		li	a5,9
+ 206 018c E3D4A7F6 		ble	a0,a5,.L7
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 207              		.loc 1 30 13 is_stmt 1
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 208              		.loc 1 30 21 is_stmt 0
+ 209 0190 9304A000 		li	s1,10
+ 210 0194 3B459502 		divw	a0,a0,s1
+  30:src/userMain.cpp ****             __putc(z%10+48);
+ 211              		.loc 1 30 19
+ 212 0198 1B050503 		addiw	a0,a0,48
+GAS LISTING /tmp/ccVXlPsr.s 			page 6
+
+
+ 213 019c 1375F50F 		andi	a0,a0,0xff
+ 214 01a0 97000000 		call	__putc@plt
+ 214      E7800000 
+ 215              	.LVL25:
+  31:src/userMain.cpp ****         }
+ 216              		.loc 1 31 13 is_stmt 1
+  31:src/userMain.cpp ****         }
+ 217              		.loc 1 31 21 is_stmt 0
+ 218 01a8 17050000 		lw	a0,.LANCHOR0+40
+ 218      03250500 
+ 219 01b0 3B659502 		remw	a0,a0,s1
+  31:src/userMain.cpp ****         }
+ 220              		.loc 1 31 19
+ 221 01b4 1B050503 		addiw	a0,a0,48
+ 222 01b8 1375F50F 		andi	a0,a0,0xff
+ 223 01bc 97000000 		call	__putc@plt
+ 223      E7800000 
+ 224              	.LVL26:
+ 225 01c4 6FF01FF4 		j	.L8
+ 226              	.L6:
+ 227              	.LBE3:
+  38:src/userMain.cpp ****     }
+  39:src/userMain.cpp ****     sem_signal_n(finished, 2);
+ 228              		.loc 1 39 5 is_stmt 1
+ 229              		.loc 1 39 17 is_stmt 0
+ 230 01c8 93052000 		li	a1,2
+ 231 01cc 17050000 		ld	a0,.LANCHOR0+32
+ 231      03350500 
+ 232 01d4 97000000 		call	sem_signal_n@plt
+ 232      E7800000 
+ 233              	.LVL27:
+  40:src/userMain.cpp **** }
+ 234              		.loc 1 40 1
+ 235 01dc 83308101 		ld	ra,24(sp)
+ 236              		.cfi_restore 1
+ 237 01e0 03340101 		ld	s0,16(sp)
+ 238              		.cfi_restore 8
+ 239              		.cfi_def_cfa 2, 32
+ 240 01e4 83348100 		ld	s1,8(sp)
+ 241              		.cfi_restore 9
+ 242 01e8 03390100 		ld	s2,0(sp)
+ 243              		.cfi_restore 18
+ 244              	.LVL28:
+ 245 01ec 13010102 		addi	sp,sp,32
+ 246              		.cfi_def_cfa_offset 0
+ 247 01f0 67800000 		jr	ra
+ 248              		.cfi_endproc
+ 249              	.LFE1:
+ 251              		.align	2
+ 252              		.globl	userMain
+ 254              	userMain:
+ 255              	.LFB2:
+  41:src/userMain.cpp **** 
+  42:src/userMain.cpp **** extern "C" void userMain() {
+ 256              		.loc 1 42 28 is_stmt 1
+ 257              		.cfi_startproc
+ 258 01f4 130101FD 		addi	sp,sp,-48
+GAS LISTING /tmp/ccVXlPsr.s 			page 7
+
+
+ 259              		.cfi_def_cfa_offset 48
+ 260 01f8 23341102 		sd	ra,40(sp)
+ 261 01fc 23308102 		sd	s0,32(sp)
+ 262 0200 233C9100 		sd	s1,24(sp)
+ 263              		.cfi_offset 1, -8
+ 264              		.cfi_offset 8, -16
+ 265              		.cfi_offset 9, -24
+ 266 0204 13040103 		addi	s0,sp,48
+ 267              		.cfi_def_cfa 8, 0
+  43:src/userMain.cpp ****     sem_open(&mutex, 1);
+ 268              		.loc 1 43 5
+ 269              		.loc 1 43 13 is_stmt 0
+ 270 0208 97040000 		lla	s1,.LANCHOR0
+ 270      93840400 
+ 271 0210 93051000 		li	a1,1
+ 272 0214 17050000 		lla	a0,.LANCHOR0+8
+ 272      13050500 
+ 273 021c 97000000 		call	sem_open@plt
+ 273      E7800000 
+ 274              	.LVL29:
+  44:src/userMain.cpp ****     sem_open(&xyReady, 0);
+ 275              		.loc 1 44 5 is_stmt 1
+ 276              		.loc 1 44 13 is_stmt 0
+ 277 0224 93050000 		li	a1,0
+ 278 0228 17050000 		lla	a0,.LANCHOR0+24
+ 278      13050500 
+ 279 0230 97000000 		call	sem_open@plt
+ 279      E7800000 
+ 280              	.LVL30:
+  45:src/userMain.cpp ****     sem_open(&zReady, 1);
+ 281              		.loc 1 45 5 is_stmt 1
+ 282              		.loc 1 45 13 is_stmt 0
+ 283 0238 93051000 		li	a1,1
+ 284 023c 13850400 		mv	a0,s1
+ 285 0240 97000000 		call	sem_open@plt
+ 285      E7800000 
+ 286              	.LVL31:
+  46:src/userMain.cpp ****     sem_open(&finished, 0);
+ 287              		.loc 1 46 5 is_stmt 1
+ 288              		.loc 1 46 13 is_stmt 0
+ 289 0248 93050000 		li	a1,0
+ 290 024c 17050000 		lla	a0,.LANCHOR0+32
+ 290      13050500 
+ 291 0254 97000000 		call	sem_open@plt
+ 291      E7800000 
+ 292              	.LVL32:
+  47:src/userMain.cpp **** 
+  48:src/userMain.cpp ****     thread_t t1, t2;
+ 293              		.loc 1 48 5 is_stmt 1
+  49:src/userMain.cpp ****     thread_create(&t1, &a, 0);
+ 294              		.loc 1 49 5
+ 295              		.loc 1 49 18 is_stmt 0
+ 296 025c 13060000 		li	a2,0
+ 297 0260 97050000 		lla	a1,_Z1aPv
+ 297      93850500 
+ 298 0268 130584FD 		addi	a0,s0,-40
+ 299 026c 97000000 		call	thread_create@plt
+GAS LISTING /tmp/ccVXlPsr.s 			page 8
+
+
+ 299      E7800000 
+ 300              	.LVL33:
+  50:src/userMain.cpp ****     thread_create(&t2, &b, 0);
+ 301              		.loc 1 50 5 is_stmt 1
+ 302              		.loc 1 50 18 is_stmt 0
+ 303 0274 13060000 		li	a2,0
+ 304 0278 97050000 		lla	a1,_Z1bPv
+ 304      93850500 
+ 305 0280 130504FD 		addi	a0,s0,-48
+ 306 0284 97000000 		call	thread_create@plt
+ 306      E7800000 
+ 307              	.LVL34:
+  51:src/userMain.cpp **** 
+  52:src/userMain.cpp ****     sem_wait_n(finished, 4);
+ 308              		.loc 1 52 5 is_stmt 1
+ 309              		.loc 1 52 15 is_stmt 0
+ 310 028c 93054000 		li	a1,4
+ 311 0290 03B50402 		ld	a0,32(s1)
+ 312 0294 97000000 		call	sem_wait_n@plt
+ 312      E7800000 
+ 313              	.LVL35:
+  53:src/userMain.cpp ****     __putc('f');
+ 314              		.loc 1 53 5 is_stmt 1
+ 315              		.loc 1 53 11 is_stmt 0
+ 316 029c 13056006 		li	a0,102
+ 317 02a0 97000000 		call	__putc@plt
+ 317      E7800000 
+ 318              	.LVL36:
+  54:src/userMain.cpp ****     __putc('i');
+ 319              		.loc 1 54 5 is_stmt 1
+ 320              		.loc 1 54 11 is_stmt 0
+ 321 02a8 13059006 		li	a0,105
+ 322 02ac 97000000 		call	__putc@plt
+ 322      E7800000 
+ 323              	.LVL37:
+  55:src/userMain.cpp ****     __putc('n');
+ 324              		.loc 1 55 5 is_stmt 1
+ 325              		.loc 1 55 11 is_stmt 0
+ 326 02b4 1305E006 		li	a0,110
+ 327 02b8 97000000 		call	__putc@plt
+ 327      E7800000 
+ 328              	.LVL38:
+  56:src/userMain.cpp ****     __putc('\n');
+ 329              		.loc 1 56 5 is_stmt 1
+ 330              		.loc 1 56 11 is_stmt 0
+ 331 02c0 1305A000 		li	a0,10
+ 332 02c4 97000000 		call	__putc@plt
+ 332      E7800000 
+ 333              	.LVL39:
+  57:src/userMain.cpp **** 
+  58:src/userMain.cpp ****     sem_close(mutex);
+ 334              		.loc 1 58 5 is_stmt 1
+ 335              		.loc 1 58 14 is_stmt 0
+ 336 02cc 03B58400 		ld	a0,8(s1)
+ 337 02d0 97000000 		call	sem_close@plt
+ 337      E7800000 
+ 338              	.LVL40:
+GAS LISTING /tmp/ccVXlPsr.s 			page 9
+
+
+  59:src/userMain.cpp ****     sem_close(xyReady);
+ 339              		.loc 1 59 5 is_stmt 1
+ 340              		.loc 1 59 14 is_stmt 0
+ 341 02d8 03B58401 		ld	a0,24(s1)
+ 342 02dc 97000000 		call	sem_close@plt
+ 342      E7800000 
+ 343              	.LVL41:
+  60:src/userMain.cpp ****     sem_close(zReady);
+ 344              		.loc 1 60 5 is_stmt 1
+ 345              		.loc 1 60 14 is_stmt 0
+ 346 02e4 03B50400 		ld	a0,0(s1)
+ 347 02e8 97000000 		call	sem_close@plt
+ 347      E7800000 
+ 348              	.LVL42:
+  61:src/userMain.cpp **** }
+ 349              		.loc 1 61 1
+ 350 02f0 83308102 		ld	ra,40(sp)
+ 351              		.cfi_restore 1
+ 352 02f4 03340102 		ld	s0,32(sp)
+ 353              		.cfi_restore 8
+ 354              		.cfi_def_cfa 2, 48
+ 355 02f8 83348101 		ld	s1,24(sp)
+ 356              		.cfi_restore 9
+ 357 02fc 13010103 		addi	sp,sp,48
+ 358              		.cfi_def_cfa_offset 0
+ 359 0300 67800000 		jr	ra
+ 360              		.cfi_endproc
+ 361              	.LFE2:
+ 363              		.bss
+ 364              		.align	3
+ 365              		.set	.LANCHOR0,. + 0
+ 368              	_ZL6zReady:
+ 369 0000 00000000 		.zero	8
+ 369      00000000 
+ 372              	_ZL5mutex:
+ 373 0008 00000000 		.zero	8
+ 373      00000000 
+ 376              	_ZL1x:
+ 377 0010 00000000 		.zero	4
+ 380              	_ZL1y:
+ 381 0014 00000000 		.zero	4
+ 384              	_ZL7xyReady:
+ 385 0018 00000000 		.zero	8
+ 385      00000000 
+ 388              	_ZL8finished:
+ 389 0020 00000000 		.zero	8
+ 389      00000000 
+ 392              	_ZL1z:
+ 393 0028 00000000 		.zero	4
+ 394              		.text
+ 395              	.Letext0:
+ 396              		.file 2 "src/../h/../lib/hw.h"
+ 397              		.file 3 "src/../h/syscall_c.h"
+ 398              		.file 4 "src/../lib/console.h"
+GAS LISTING /tmp/ccVXlPsr.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 userMain.cpp
+     /tmp/ccVXlPsr.s:9      .text:0000000000000000 _Z1aPv
+     /tmp/ccVXlPsr.s:13     .text:0000000000000000 .L0 
+     /tmp/ccVXlPsr.s:14     .text:0000000000000000 .L0 
+     /tmp/ccVXlPsr.s:15     .text:0000000000000004 .L0 
+     /tmp/ccVXlPsr.s:20     .text:0000000000000014 .L0 
+     /tmp/ccVXlPsr.s:21     .text:0000000000000014 .L0 
+     /tmp/ccVXlPsr.s:22     .text:0000000000000014 .L0 
+     /tmp/ccVXlPsr.s:23     .text:0000000000000014 .L0 
+     /tmp/ccVXlPsr.s:25     .text:0000000000000018 .L0 
+     /tmp/ccVXlPsr.s:29     .text:0000000000000018 .L0 
+     /tmp/ccVXlPsr.s:30     .text:0000000000000018 .L0 
+     /tmp/ccVXlPsr.s:34     .text:000000000000001c .L0 
+     /tmp/ccVXlPsr.s:37     .text:0000000000000024 .L0 
+     /tmp/ccVXlPsr.s:38     .text:0000000000000024 .L0 
+     /tmp/ccVXlPsr.s:43     .text:0000000000000038 .L0 
+     /tmp/ccVXlPsr.s:44     .text:0000000000000038 .L0 
+     /tmp/ccVXlPsr.s:48     .text:0000000000000044 .L0 
+     /tmp/ccVXlPsr.s:49     .text:0000000000000044 .L0 
+     /tmp/ccVXlPsr.s:51     .text:0000000000000048 .L0 
+     /tmp/ccVXlPsr.s:52     .text:0000000000000048 .L0 
+     /tmp/ccVXlPsr.s:55     .text:0000000000000050 .L0 
+     /tmp/ccVXlPsr.s:56     .text:0000000000000050 .L0 
+     /tmp/ccVXlPsr.s:60     .text:000000000000005c .L0 
+     /tmp/ccVXlPsr.s:61     .text:000000000000005c .L0 
+     /tmp/ccVXlPsr.s:67     .text:0000000000000070 .L0 
+     /tmp/ccVXlPsr.s:68     .text:0000000000000070 .L0 
+     /tmp/ccVXlPsr.s:72     .text:000000000000007c .L0 
+     /tmp/ccVXlPsr.s:73     .text:000000000000007c .L0 
+     /tmp/ccVXlPsr.s:77     .text:0000000000000088 .L0 
+     /tmp/ccVXlPsr.s:78     .text:0000000000000088 .L0 
+     /tmp/ccVXlPsr.s:82     .text:0000000000000094 .L0 
+     /tmp/ccVXlPsr.s:83     .text:0000000000000094 .L0 
+     /tmp/ccVXlPsr.s:87     .text:00000000000000a0 .L0 
+     /tmp/ccVXlPsr.s:94     .text:00000000000000a8 .L0 
+     /tmp/ccVXlPsr.s:95     .text:00000000000000a8 .L0 
+     /tmp/ccVXlPsr.s:100    .text:00000000000000bc .L0 
+     /tmp/ccVXlPsr.s:101    .text:00000000000000c0 .L0 
+     /tmp/ccVXlPsr.s:103    .text:00000000000000c4 .L0 
+     /tmp/ccVXlPsr.s:104    .text:00000000000000c4 .L0 
+     /tmp/ccVXlPsr.s:106    .text:00000000000000c8 .L0 
+     /tmp/ccVXlPsr.s:108    .text:00000000000000cc .L0 
+     /tmp/ccVXlPsr.s:111    .text:00000000000000d0 .L0 
+     /tmp/ccVXlPsr.s:113    .text:00000000000000d4 .L0 
+     /tmp/ccVXlPsr.s:119    .text:00000000000000d4 _Z1bPv
+     /tmp/ccVXlPsr.s:122    .text:00000000000000d4 .L0 
+     /tmp/ccVXlPsr.s:123    .text:00000000000000d4 .L0 
+     /tmp/ccVXlPsr.s:124    .text:00000000000000d8 .L0 
+     /tmp/ccVXlPsr.s:129    .text:00000000000000e8 .L0 
+     /tmp/ccVXlPsr.s:130    .text:00000000000000e8 .L0 
+     /tmp/ccVXlPsr.s:131    .text:00000000000000e8 .L0 
+     /tmp/ccVXlPsr.s:132    .text:00000000000000e8 .L0 
+     /tmp/ccVXlPsr.s:134    .text:00000000000000ec .L0 
+     /tmp/ccVXlPsr.s:138    .text:00000000000000ec .L0 
+     /tmp/ccVXlPsr.s:139    .text:00000000000000ec .L0 
+     /tmp/ccVXlPsr.s:144    .text:00000000000000f4 .L0 
+GAS LISTING /tmp/ccVXlPsr.s 			page 11
+
+
+     /tmp/ccVXlPsr.s:145    .text:00000000000000f4 .L0 
+     /tmp/ccVXlPsr.s:151    .text:0000000000000104 .L0 
+     /tmp/ccVXlPsr.s:152    .text:0000000000000104 .L0 
+     /tmp/ccVXlPsr.s:156    .text:0000000000000110 .L0 
+     /tmp/ccVXlPsr.s:157    .text:0000000000000110 .L0 
+     /tmp/ccVXlPsr.s:161    .text:000000000000011c .L0 
+     /tmp/ccVXlPsr.s:162    .text:000000000000011c .L0 
+     /tmp/ccVXlPsr.s:167    .text:0000000000000130 .L0 
+     /tmp/ccVXlPsr.s:168    .text:0000000000000130 .L0 
+     /tmp/ccVXlPsr.s:172    .text:000000000000013c .L0 
+     /tmp/ccVXlPsr.s:176    .text:0000000000000140 .L0 
+     /tmp/ccVXlPsr.s:179    .text:0000000000000148 .L0 
+     /tmp/ccVXlPsr.s:180    .text:0000000000000148 .L0 
+     /tmp/ccVXlPsr.s:185    .text:000000000000015c .L0 
+     /tmp/ccVXlPsr.s:186    .text:000000000000015c .L0 
+     /tmp/ccVXlPsr.s:190    .text:0000000000000168 .L0 
+     /tmp/ccVXlPsr.s:191    .text:0000000000000168 .L0 
+     /tmp/ccVXlPsr.s:195    .text:0000000000000174 .L0 
+     /tmp/ccVXlPsr.s:197    .text:0000000000000178 .L0 
+     /tmp/ccVXlPsr.s:198    .text:0000000000000178 .L0 
+     /tmp/ccVXlPsr.s:202    .text:0000000000000184 .L0 
+     /tmp/ccVXlPsr.s:203    .text:0000000000000184 .L0 
+     /tmp/ccVXlPsr.s:205    .text:0000000000000188 .L0 
+     /tmp/ccVXlPsr.s:208    .text:0000000000000190 .L0 
+     /tmp/ccVXlPsr.s:209    .text:0000000000000190 .L0 
+     /tmp/ccVXlPsr.s:212    .text:0000000000000198 .L0 
+     /tmp/ccVXlPsr.s:217    .text:00000000000001a8 .L0 
+     /tmp/ccVXlPsr.s:218    .text:00000000000001a8 .L0 
+     /tmp/ccVXlPsr.s:221    .text:00000000000001b4 .L0 
+     /tmp/ccVXlPsr.s:229    .text:00000000000001c8 .L0 
+     /tmp/ccVXlPsr.s:230    .text:00000000000001c8 .L0 
+     /tmp/ccVXlPsr.s:235    .text:00000000000001dc .L0 
+     /tmp/ccVXlPsr.s:236    .text:00000000000001e0 .L0 
+     /tmp/ccVXlPsr.s:238    .text:00000000000001e4 .L0 
+     /tmp/ccVXlPsr.s:239    .text:00000000000001e4 .L0 
+     /tmp/ccVXlPsr.s:241    .text:00000000000001e8 .L0 
+     /tmp/ccVXlPsr.s:243    .text:00000000000001ec .L0 
+     /tmp/ccVXlPsr.s:246    .text:00000000000001f0 .L0 
+     /tmp/ccVXlPsr.s:248    .text:00000000000001f4 .L0 
+     /tmp/ccVXlPsr.s:254    .text:00000000000001f4 userMain
+     /tmp/ccVXlPsr.s:257    .text:00000000000001f4 .L0 
+     /tmp/ccVXlPsr.s:258    .text:00000000000001f4 .L0 
+     /tmp/ccVXlPsr.s:259    .text:00000000000001f8 .L0 
+     /tmp/ccVXlPsr.s:263    .text:0000000000000204 .L0 
+     /tmp/ccVXlPsr.s:264    .text:0000000000000204 .L0 
+     /tmp/ccVXlPsr.s:265    .text:0000000000000204 .L0 
+     /tmp/ccVXlPsr.s:267    .text:0000000000000208 .L0 
+     /tmp/ccVXlPsr.s:269    .text:0000000000000208 .L0 
+     /tmp/ccVXlPsr.s:270    .text:0000000000000208 .L0 
+     /tmp/ccVXlPsr.s:276    .text:0000000000000224 .L0 
+     /tmp/ccVXlPsr.s:277    .text:0000000000000224 .L0 
+     /tmp/ccVXlPsr.s:282    .text:0000000000000238 .L0 
+     /tmp/ccVXlPsr.s:283    .text:0000000000000238 .L0 
+     /tmp/ccVXlPsr.s:288    .text:0000000000000248 .L0 
+     /tmp/ccVXlPsr.s:289    .text:0000000000000248 .L0 
+     /tmp/ccVXlPsr.s:294    .text:000000000000025c .L0 
+     /tmp/ccVXlPsr.s:295    .text:000000000000025c .L0 
+GAS LISTING /tmp/ccVXlPsr.s 			page 12
+
+
+     /tmp/ccVXlPsr.s:296    .text:000000000000025c .L0 
+     /tmp/ccVXlPsr.s:302    .text:0000000000000274 .L0 
+     /tmp/ccVXlPsr.s:303    .text:0000000000000274 .L0 
+     /tmp/ccVXlPsr.s:309    .text:000000000000028c .L0 
+     /tmp/ccVXlPsr.s:310    .text:000000000000028c .L0 
+     /tmp/ccVXlPsr.s:315    .text:000000000000029c .L0 
+     /tmp/ccVXlPsr.s:316    .text:000000000000029c .L0 
+     /tmp/ccVXlPsr.s:320    .text:00000000000002a8 .L0 
+     /tmp/ccVXlPsr.s:321    .text:00000000000002a8 .L0 
+     /tmp/ccVXlPsr.s:325    .text:00000000000002b4 .L0 
+     /tmp/ccVXlPsr.s:326    .text:00000000000002b4 .L0 
+     /tmp/ccVXlPsr.s:330    .text:00000000000002c0 .L0 
+     /tmp/ccVXlPsr.s:331    .text:00000000000002c0 .L0 
+     /tmp/ccVXlPsr.s:335    .text:00000000000002cc .L0 
+     /tmp/ccVXlPsr.s:336    .text:00000000000002cc .L0 
+     /tmp/ccVXlPsr.s:340    .text:00000000000002d8 .L0 
+     /tmp/ccVXlPsr.s:341    .text:00000000000002d8 .L0 
+     /tmp/ccVXlPsr.s:345    .text:00000000000002e4 .L0 
+     /tmp/ccVXlPsr.s:346    .text:00000000000002e4 .L0 
+     /tmp/ccVXlPsr.s:350    .text:00000000000002f0 .L0 
+     /tmp/ccVXlPsr.s:351    .text:00000000000002f4 .L0 
+     /tmp/ccVXlPsr.s:353    .text:00000000000002f8 .L0 
+     /tmp/ccVXlPsr.s:354    .text:00000000000002f8 .L0 
+     /tmp/ccVXlPsr.s:356    .text:00000000000002fc .L0 
+     /tmp/ccVXlPsr.s:358    .text:0000000000000300 .L0 
+     /tmp/ccVXlPsr.s:360    .text:0000000000000304 .L0 
+     /tmp/ccVXlPsr.s:365    .bss:0000000000000000 .LANCHOR0
+     /tmp/ccVXlPsr.s:368    .bss:0000000000000000 _ZL6zReady
+     /tmp/ccVXlPsr.s:372    .bss:0000000000000008 _ZL5mutex
+     /tmp/ccVXlPsr.s:376    .bss:0000000000000010 _ZL1x
+     /tmp/ccVXlPsr.s:380    .bss:0000000000000014 _ZL1y
+     /tmp/ccVXlPsr.s:384    .bss:0000000000000018 _ZL7xyReady
+     /tmp/ccVXlPsr.s:388    .bss:0000000000000020 _ZL8finished
+     /tmp/ccVXlPsr.s:392    .bss:0000000000000028 _ZL1z
+     /tmp/ccVXlPsr.s:399    .text:0000000000000304 .L0 
+     /tmp/ccVXlPsr.s:38     .text:0000000000000024 .L0 
+     /tmp/ccVXlPsr.s:96     .text:00000000000000ac .L0 
+     /tmp/ccVXlPsr.s:162    .text:000000000000011c .L0 
+     /tmp/ccVXlPsr.s:180    .text:0000000000000148 .L0 
+     /tmp/ccVXlPsr.s:218    .text:00000000000001a8 .L0 
+     /tmp/ccVXlPsr.s:231    .text:00000000000001cc .L0 
+     /tmp/ccVXlPsr.s:270    .text:0000000000000208 .L0 
+     /tmp/ccVXlPsr.s:272    .text:0000000000000214 .L0 
+     /tmp/ccVXlPsr.s:278    .text:0000000000000228 .L0 
+     /tmp/ccVXlPsr.s:290    .text:000000000000024c .L0 
+     /tmp/ccVXlPsr.s:297    .text:0000000000000260 .L0 
+     /tmp/ccVXlPsr.s:304    .text:0000000000000278 .L0 
+     /tmp/ccVXlPsr.s:91     .text:00000000000000a8 .L2
+     /tmp/ccVXlPsr.s:32     .text:000000000000001c .L3
+     /tmp/ccVXlPsr.s:174    .text:0000000000000140 .L9
+     /tmp/ccVXlPsr.s:226    .text:00000000000001c8 .L6
+     /tmp/ccVXlPsr.s:142    .text:00000000000000f4 .L7
+     /tmp/ccVXlPsr.s:149    .text:0000000000000104 .L8
+     /tmp/ccVXlPsr.s:1039   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccVXlPsr.s:1454   .debug_str:000000000000011a .LASF36
+     /tmp/ccVXlPsr.s:1488   .debug_str:0000000000000289 .LASF37
+     /tmp/ccVXlPsr.s:1428   .debug_str:0000000000000054 .LASF38
+GAS LISTING /tmp/ccVXlPsr.s 			page 13
+
+
+     /tmp/ccVXlPsr.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccVXlPsr.s:395    .text:0000000000000304 .Letext0
+     /tmp/ccVXlPsr.s:1410   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccVXlPsr.s:1462   .debug_str:00000000000001f7 .LASF0
+     /tmp/ccVXlPsr.s:1444   .debug_str:00000000000000d9 .LASF1
+     /tmp/ccVXlPsr.s:1438   .debug_str:00000000000000af .LASF2
+     /tmp/ccVXlPsr.s:1424   .debug_str:0000000000000040 .LASF4
+     /tmp/ccVXlPsr.s:1442   .debug_str:00000000000000c7 .LASF3
+     /tmp/ccVXlPsr.s:1414   .debug_str:0000000000000013 .LASF5
+     /tmp/ccVXlPsr.s:1412   .debug_str:0000000000000000 .LASF6
+     /tmp/ccVXlPsr.s:1434   .debug_str:000000000000008d .LASF7
+     /tmp/ccVXlPsr.s:1470   .debug_str:000000000000021b .LASF8
+     /tmp/ccVXlPsr.s:1422   .debug_str:0000000000000032 .LASF9
+     /tmp/ccVXlPsr.s:1490   .debug_str:000000000000029a .LASF10
+     /tmp/ccVXlPsr.s:1436   .debug_str:00000000000000a0 .LASF11
+     /tmp/ccVXlPsr.s:1486   .debug_str:0000000000000279 .LASF12
+     /tmp/ccVXlPsr.s:1476   .debug_str:000000000000024a .LASF13
+     /tmp/ccVXlPsr.s:1450   .debug_str:0000000000000103 .LASF14
+     /tmp/ccVXlPsr.s:1430   .debug_str:0000000000000070 .LASF15
+     /tmp/ccVXlPsr.s:1472   .debug_str:000000000000022b .LASF16
+     /tmp/ccVXlPsr.s:1474   .debug_str:0000000000000241 .LASF17
+     /tmp/ccVXlPsr.s:1482   .debug_str:0000000000000268 .LASF19
+     /tmp/ccVXlPsr.s:1418   .debug_str:0000000000000021 .LASF18
+     /tmp/ccVXlPsr.s:1468   .debug_str:0000000000000216 .LASF20
+     /tmp/ccVXlPsr.s:1478   .debug_str:000000000000025a .LASF21
+     /tmp/ccVXlPsr.s:1480   .debug_str:0000000000000260 .LASF22
+     /tmp/ccVXlPsr.s:1456   .debug_str:00000000000001de .LASF23
+     /tmp/ccVXlPsr.s:1448   .debug_str:00000000000000fa .LASF24
+     /tmp/ccVXlPsr.s:1460   .debug_str:00000000000001ee .LASF39
+     /tmp/ccVXlPsr.s:255    .text:00000000000001f4 .LFB2
+     /tmp/ccVXlPsr.s:361    .text:0000000000000304 .LFE2
+     /tmp/ccVXlPsr.s:274    .text:0000000000000224 .LVL29
+     /tmp/ccVXlPsr.s:280    .text:0000000000000238 .LVL30
+     /tmp/ccVXlPsr.s:286    .text:0000000000000248 .LVL31
+     /tmp/ccVXlPsr.s:292    .text:000000000000025c .LVL32
+     /tmp/ccVXlPsr.s:300    .text:0000000000000274 .LVL33
+     /tmp/ccVXlPsr.s:307    .text:000000000000028c .LVL34
+     /tmp/ccVXlPsr.s:313    .text:000000000000029c .LVL35
+     /tmp/ccVXlPsr.s:318    .text:00000000000002a8 .LVL36
+     /tmp/ccVXlPsr.s:323    .text:00000000000002b4 .LVL37
+     /tmp/ccVXlPsr.s:328    .text:00000000000002c0 .LVL38
+     /tmp/ccVXlPsr.s:333    .text:00000000000002cc .LVL39
+     /tmp/ccVXlPsr.s:338    .text:00000000000002d8 .LVL40
+     /tmp/ccVXlPsr.s:343    .text:00000000000002e4 .LVL41
+     /tmp/ccVXlPsr.s:348    .text:00000000000002f0 .LVL42
+     /tmp/ccVXlPsr.s:1466   .debug_str:000000000000020f .LASF25
+     /tmp/ccVXlPsr.s:120    .text:00000000000000d4 .LFB1
+     /tmp/ccVXlPsr.s:249    .text:00000000000001f4 .LFE1
+     /tmp/ccVXlPsr.s:137    .text:00000000000000ec .LBB3
+     /tmp/ccVXlPsr.s:227    .text:00000000000001c8 .LBE3
+     /tmp/ccVXlPsr.s:1369   .debug_loc:0000000000000000 .LLST1
+     /tmp/ccVXlPsr.s:148    .text:0000000000000104 .LVL16
+     /tmp/ccVXlPsr.s:154    .text:0000000000000110 .LVL17
+     /tmp/ccVXlPsr.s:159    .text:000000000000011c .LVL18
+     /tmp/ccVXlPsr.s:165    .text:0000000000000130 .LVL19
+     /tmp/ccVXlPsr.s:170    .text:000000000000013c .LVL20
+     /tmp/ccVXlPsr.s:183    .text:000000000000015c .LVL22
+GAS LISTING /tmp/ccVXlPsr.s 			page 14
+
+
+     /tmp/ccVXlPsr.s:188    .text:0000000000000168 .LVL23
+     /tmp/ccVXlPsr.s:200    .text:0000000000000184 .LVL24
+     /tmp/ccVXlPsr.s:215    .text:00000000000001a8 .LVL25
+     /tmp/ccVXlPsr.s:224    .text:00000000000001c4 .LVL26
+     /tmp/ccVXlPsr.s:233    .text:00000000000001dc .LVL27
+     /tmp/ccVXlPsr.s:1432   .debug_str:0000000000000086 .LASF26
+     /tmp/ccVXlPsr.s:10     .text:0000000000000000 .LFB0
+     /tmp/ccVXlPsr.s:114    .text:00000000000000d4 .LFE0
+     /tmp/ccVXlPsr.s:28     .text:0000000000000018 .LBB2
+     /tmp/ccVXlPsr.s:92     .text:00000000000000a8 .LBE2
+     /tmp/ccVXlPsr.s:1381   .debug_loc:0000000000000037 .LLST0
+     /tmp/ccVXlPsr.s:41     .text:0000000000000038 .LVL2
+     /tmp/ccVXlPsr.s:46     .text:0000000000000044 .LVL3
+     /tmp/ccVXlPsr.s:58     .text:000000000000005c .LVL4
+     /tmp/ccVXlPsr.s:65     .text:0000000000000070 .LVL5
+     /tmp/ccVXlPsr.s:70     .text:000000000000007c .LVL6
+     /tmp/ccVXlPsr.s:75     .text:0000000000000088 .LVL7
+     /tmp/ccVXlPsr.s:80     .text:0000000000000094 .LVL8
+     /tmp/ccVXlPsr.s:85     .text:00000000000000a0 .LVL9
+     /tmp/ccVXlPsr.s:98     .text:00000000000000bc .LVL12
+     /tmp/ccVXlPsr.s:1484   .debug_str:0000000000000270 .LASF27
+     /tmp/ccVXlPsr.s:1446   .debug_str:00000000000000ec .LASF28
+     /tmp/ccVXlPsr.s:1420   .debug_str:0000000000000027 .LASF29
+     /tmp/ccVXlPsr.s:1416   .debug_str:000000000000001a .LASF30
+     /tmp/ccVXlPsr.s:1440   .debug_str:00000000000000bd .LASF31
+     /tmp/ccVXlPsr.s:1464   .debug_str:0000000000000204 .LASF32
+     /tmp/ccVXlPsr.s:1452   .debug_str:000000000000010f .LASF33
+     /tmp/ccVXlPsr.s:1458   .debug_str:00000000000001e5 .LASF34
+     /tmp/ccVXlPsr.s:1426   .debug_str:0000000000000047 .LASF35
+     /tmp/ccVXlPsr.s:136    .text:00000000000000ec .LVL14
+     /tmp/ccVXlPsr.s:141    .text:00000000000000f4 .LVL15
+     /tmp/ccVXlPsr.s:244    .text:00000000000001ec .LVL28
+     /tmp/ccVXlPsr.s:27     .text:0000000000000018 .LVL0
+     /tmp/ccVXlPsr.s:31     .text:000000000000001c .LVL1
+     /tmp/ccVXlPsr.s:88     .text:00000000000000a4 .LVL10
+     /tmp/ccVXlPsr.s:90     .text:00000000000000a8 .LVL11
+     /tmp/ccVXlPsr.s:109    .text:00000000000000cc .LVL13
+     /tmp/ccVXlPsr.s:400    .debug_info:0000000000000000 .Ldebug_info0
+
+UNDEFINED SYMBOLS
+sem_wait
+__putc
+time_sleep
+sem_signal
+sem_signal_n
+sem_open
+thread_create
+sem_wait_n
+sem_close

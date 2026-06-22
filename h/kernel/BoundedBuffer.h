@@ -13,7 +13,7 @@ public:
 
 private:
     BoundedBuffer();
-    KSemaphore *mutex, *itemAvailable, *spaceAvailable;
+    sem_t mutex, itemAvailable, spaceAvailable;
 
     uint8 buffer[BUFFER_SIZE];
     int head, tail;

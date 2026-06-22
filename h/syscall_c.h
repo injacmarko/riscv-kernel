@@ -30,3 +30,9 @@ extern "C" int sem_wait_n(sem_t id, unsigned n);
 extern "C" int sem_signal_n(sem_t id, unsigned n);
 
 extern "C" int time_sleep(time_t time);
+
+const int EOF = -1;
+
+extern "C" char getc();
+
+extern "C" void putc(char);

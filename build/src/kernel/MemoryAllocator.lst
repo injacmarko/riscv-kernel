@@ -1,0 +1,1160 @@
+GAS LISTING /tmp/ccYEYL3d.s 			page 1
+
+
+   1              		.file	"MemoryAllocator.cpp"
+   2              		.option pic
+   3              		.option norelax
+   4              		.text
+   5              	.Ltext0:
+   6              		.align	2
+   7              		.globl	_ZN15MemoryAllocator8blockifyEm
+   9              	_ZN15MemoryAllocator8blockifyEm:
+  10              	.LFB8:
+  11              		.file 1 "src/kernel/MemoryAllocator.cpp"
+   1:src/kernel/MemoryAllocator.cpp **** #include "../../h/kernel/MemoryAllocator.h"
+   2:src/kernel/MemoryAllocator.cpp **** 
+   3:src/kernel/MemoryAllocator.cpp **** #include "../../h/kernel/KThread.h"
+   4:src/kernel/MemoryAllocator.cpp **** 
+   5:src/kernel/MemoryAllocator.cpp **** MemoryAllocator::FreeMem* MemoryAllocator::fmHead = nullptr;
+   6:src/kernel/MemoryAllocator.cpp **** 
+   7:src/kernel/MemoryAllocator.cpp **** size_t MemoryAllocator::blockify(size_t size) {
+  12              		.loc 1 7 47
+  13              		.cfi_startproc
+  14              	.LVL0:
+  15 0000 130101FF 		addi	sp,sp,-16
+  16              		.cfi_def_cfa_offset 16
+  17 0004 23348100 		sd	s0,8(sp)
+  18              		.cfi_offset 8, -8
+  19 0008 13040101 		addi	s0,sp,16
+  20              		.cfi_def_cfa 8, 0
+   8:src/kernel/MemoryAllocator.cpp ****     return (size + 16 + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE; // 16 bajtova dodatnih za header
+  21              		.loc 1 8 5
+  22              		.loc 1 8 40 is_stmt 0
+  23 000c 1305F504 		addi	a0,a0,79
+  24              	.LVL1:
+   9:src/kernel/MemoryAllocator.cpp **** }
+  25              		.loc 1 9 1
+  26 0010 13556500 		srli	a0,a0,6
+  27              	.LVL2:
+  28 0014 03348100 		ld	s0,8(sp)
+  29              		.cfi_restore 8
+  30              		.cfi_def_cfa 2, 16
+  31 0018 13010101 		addi	sp,sp,16
+  32              		.cfi_def_cfa_offset 0
+  33 001c 67800000 		jr	ra
+  34              		.cfi_endproc
+  35              	.LFE8:
+  37              		.align	2
+  38              		.globl	_ZN15MemoryAllocator10initMemoryEv
+  40              	_ZN15MemoryAllocator10initMemoryEv:
+  41              	.LFB10:
+  10:src/kernel/MemoryAllocator.cpp **** 
+  11:src/kernel/MemoryAllocator.cpp **** void* MemoryAllocator::allocateStack() {
+  12:src/kernel/MemoryAllocator.cpp ****     size_t stack_size = blockify(DEFAULT_STACK_SIZE);
+  13:src/kernel/MemoryAllocator.cpp ****     void* stack_start = memAlloc(stack_size);
+  14:src/kernel/MemoryAllocator.cpp ****     return (void*)((size_t)stack_start + *((uint64*)stack_start-2) - 16);
+  15:src/kernel/MemoryAllocator.cpp **** }
+  16:src/kernel/MemoryAllocator.cpp **** 
+  17:src/kernel/MemoryAllocator.cpp **** void MemoryAllocator::initMemory() {
+  42              		.loc 1 17 36 is_stmt 1
+  43              		.cfi_startproc
+GAS LISTING /tmp/ccYEYL3d.s 			page 2
+
+
+  44 0020 130101FF 		addi	sp,sp,-16
+  45              		.cfi_def_cfa_offset 16
+  46 0024 23348100 		sd	s0,8(sp)
+  47              		.cfi_offset 8, -8
+  48 0028 13040101 		addi	s0,sp,16
+  49              		.cfi_def_cfa 8, 0
+  18:src/kernel/MemoryAllocator.cpp ****     FreeMem* fm = (FreeMem*)HEAP_START_ADDR;
+  50              		.loc 1 18 5
+  51              		.loc 1 18 14 is_stmt 0
+  52 002c 97070000 		la	a5,HEAP_START_ADDR
+  52      83B70700 
+  53 0034 83B70700 		ld	a5,0(a5)
+  54              	.LVL3:
+  19:src/kernel/MemoryAllocator.cpp ****     fm->size = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR;
+  55              		.loc 1 19 5 is_stmt 1
+  56              		.loc 1 19 38 is_stmt 0
+  57 0038 17070000 		la	a4,HEAP_END_ADDR
+  57      03370700 
+  58 0040 03370700 		ld	a4,0(a4)
+  59 0044 3307F740 		sub	a4,a4,a5
+  60              		.loc 1 19 14
+  61 0048 23B0E700 		sd	a4,0(a5)
+  20:src/kernel/MemoryAllocator.cpp ****     fm->next = nullptr;
+  62              		.loc 1 20 5 is_stmt 1
+  63              		.loc 1 20 14 is_stmt 0
+  64 004c 23B40700 		sd	zero,8(a5)
+  21:src/kernel/MemoryAllocator.cpp ****     fmHead = fm;
+  65              		.loc 1 21 5 is_stmt 1
+  66              		.loc 1 21 12 is_stmt 0
+  67 0050 17070000 		sd	a5,.LANCHOR0,a4
+  67      2330F700 
+  22:src/kernel/MemoryAllocator.cpp **** }
+  68              		.loc 1 22 1
+  69 0058 03348100 		ld	s0,8(sp)
+  70              		.cfi_restore 8
+  71              		.cfi_def_cfa 2, 16
+  72 005c 13010101 		addi	sp,sp,16
+  73              		.cfi_def_cfa_offset 0
+  74 0060 67800000 		jr	ra
+  75              		.cfi_endproc
+  76              	.LFE10:
+  78              		.align	2
+  79              		.globl	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+  81              	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_:
+  82              	.LFB11:
+  23:src/kernel/MemoryAllocator.cpp **** 
+  24:src/kernel/MemoryAllocator.cpp **** void MemoryAllocator::tryMerge(FreeMem* fm1, FreeMem* fm2) {
+  83              		.loc 1 24 60 is_stmt 1
+  84              		.cfi_startproc
+  85              	.LVL4:
+  86 0064 130101FF 		addi	sp,sp,-16
+  87              		.cfi_def_cfa_offset 16
+  88 0068 23348100 		sd	s0,8(sp)
+  89              		.cfi_offset 8, -8
+  90 006c 13040101 		addi	s0,sp,16
+  91              		.cfi_def_cfa 8, 0
+  25:src/kernel/MemoryAllocator.cpp ****     if (!fm1 || !fm2) return;
+GAS LISTING /tmp/ccYEYL3d.s 			page 3
+
+
+  92              		.loc 1 25 5
+  93 0070 63040502 		beqz	a0,.L5
+  94              		.loc 1 25 14 is_stmt 0 discriminator 2
+  95 0074 63820502 		beqz	a1,.L5
+  26:src/kernel/MemoryAllocator.cpp ****     if ((size_t)fm2 != (size_t)fm1 + fm1->size) return;
+  96              		.loc 1 26 5 is_stmt 1
+  97              		.loc 1 26 43 is_stmt 0
+  98 0078 83370500 		ld	a5,0(a0)
+  99              		.loc 1 26 36
+ 100 007c 3307F500 		add	a4,a0,a5
+ 101              		.loc 1 26 5
+ 102 0080 631CB700 		bne	a4,a1,.L5
+  27:src/kernel/MemoryAllocator.cpp **** 
+  28:src/kernel/MemoryAllocator.cpp ****     fm1->next = fm2->next;
+ 103              		.loc 1 28 5 is_stmt 1
+ 104              		.loc 1 28 22 is_stmt 0
+ 105 0084 03B78500 		ld	a4,8(a1)
+ 106              		.loc 1 28 15
+ 107 0088 2334E500 		sd	a4,8(a0)
+  29:src/kernel/MemoryAllocator.cpp ****     fm1->size += fm2->size;
+ 108              		.loc 1 29 5 is_stmt 1
+ 109              		.loc 1 29 23 is_stmt 0
+ 110 008c 03B70500 		ld	a4,0(a1)
+ 111              		.loc 1 29 15
+ 112 0090 B387E700 		add	a5,a5,a4
+ 113 0094 2330F500 		sd	a5,0(a0)
+ 114              	.L5:
+  30:src/kernel/MemoryAllocator.cpp **** }
+ 115              		.loc 1 30 1
+ 116 0098 03348100 		ld	s0,8(sp)
+ 117              		.cfi_restore 8
+ 118              		.cfi_def_cfa 2, 16
+ 119 009c 13010101 		addi	sp,sp,16
+ 120              		.cfi_def_cfa_offset 0
+ 121 00a0 67800000 		jr	ra
+ 122              		.cfi_endproc
+ 123              	.LFE11:
+ 125              		.align	2
+ 126              		.globl	_ZN15MemoryAllocator8memAllocEm
+ 128              	_ZN15MemoryAllocator8memAllocEm:
+ 129              	.LFB12:
+  31:src/kernel/MemoryAllocator.cpp **** 
+  32:src/kernel/MemoryAllocator.cpp **** void* MemoryAllocator::memAlloc(size_t size) {
+ 130              		.loc 1 32 46 is_stmt 1
+ 131              		.cfi_startproc
+ 132              	.LVL5:
+ 133 00a4 130101FD 		addi	sp,sp,-48
+ 134              		.cfi_def_cfa_offset 48
+ 135 00a8 23341102 		sd	ra,40(sp)
+ 136 00ac 23308102 		sd	s0,32(sp)
+ 137 00b0 233C9100 		sd	s1,24(sp)
+ 138 00b4 23382101 		sd	s2,16(sp)
+ 139 00b8 23343101 		sd	s3,8(sp)
+ 140              		.cfi_offset 1, -8
+ 141              		.cfi_offset 8, -16
+ 142              		.cfi_offset 9, -24
+ 143              		.cfi_offset 18, -32
+GAS LISTING /tmp/ccYEYL3d.s 			page 4
+
+
+ 144              		.cfi_offset 19, -40
+ 145 00bc 13040103 		addi	s0,sp,48
+ 146              		.cfi_def_cfa 8, 0
+  33:src/kernel/MemoryAllocator.cpp ****     if (size == 0) return nullptr;
+ 147              		.loc 1 33 5
+ 148 00c0 63060510 		beqz	a0,.L18
+  34:src/kernel/MemoryAllocator.cpp ****     size_t bsize = size*MEM_BLOCK_SIZE;
+ 149              		.loc 1 34 5
+ 150              		.loc 1 34 12 is_stmt 0
+ 151 00c4 93146500 		slli	s1,a0,6
+ 152              	.LVL6:
+  35:src/kernel/MemoryAllocator.cpp ****     FreeMem* fm = fmHead;
+ 153              		.loc 1 35 5 is_stmt 1
+ 154              		.loc 1 35 14 is_stmt 0
+ 155 00c8 97070000 		ld	a5,.LANCHOR0
+ 155      83B70700 
+ 156              	.LVL7:
+  36:src/kernel/MemoryAllocator.cpp ****     FreeMem* fm_prev = nullptr;
+ 157              		.loc 1 36 5 is_stmt 1
+  37:src/kernel/MemoryAllocator.cpp ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+ 158              		.loc 1 37 5
+ 159              		.loc 1 37 41 is_stmt 0
+ 160 00d0 17070000 		la	a4,HEAP_END_ADDR
+ 160      03370700 
+ 161 00d8 83360700 		ld	a3,0(a4)
+ 162 00dc 17070000 		la	a4,HEAP_START_ADDR
+ 162      03370700 
+ 163 00e4 03370700 		ld	a4,0(a4)
+ 164 00e8 B386E640 		sub	a3,a3,a4
+ 165              		.loc 1 37 12
+ 166 00ec 93861600 		addi	a3,a3,1
+ 167              	.LVL8:
+  38:src/kernel/MemoryAllocator.cpp ****     FreeMem* best_fit = nullptr;
+ 168              		.loc 1 38 5 is_stmt 1
+  39:src/kernel/MemoryAllocator.cpp ****     FreeMem* bf_prev = nullptr;
+ 169              		.loc 1 39 5
+ 170              		.loc 1 39 14 is_stmt 0
+ 171 00f0 13050000 		li	a0,0
+ 172              	.LVL9:
+  38:src/kernel/MemoryAllocator.cpp ****     FreeMem* best_fit = nullptr;
+ 173              		.loc 1 38 14
+ 174 00f4 13090000 		li	s2,0
+  36:src/kernel/MemoryAllocator.cpp ****     size_t diff = (size_t)HEAP_END_ADDR - (size_t)HEAP_START_ADDR + 1;
+ 175              		.loc 1 36 14
+ 176 00f8 13060000 		li	a2,0
+ 177 00fc 6F00C000 		j	.L12
+ 178              	.LVL10:
+ 179              	.L11:
+  40:src/kernel/MemoryAllocator.cpp **** 
+  41:src/kernel/MemoryAllocator.cpp ****     while (fm) {
+  42:src/kernel/MemoryAllocator.cpp ****         if (fm->size >= bsize && fm->size - bsize < diff) {
+  43:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+  44:src/kernel/MemoryAllocator.cpp ****             bf_prev = fm_prev;
+  45:src/kernel/MemoryAllocator.cpp ****             best_fit = fm;
+  46:src/kernel/MemoryAllocator.cpp ****         }
+  47:src/kernel/MemoryAllocator.cpp ****         fm_prev = fm;
+ 180              		.loc 1 47 9 is_stmt 1
+GAS LISTING /tmp/ccYEYL3d.s 			page 5
+
+
+  48:src/kernel/MemoryAllocator.cpp ****         fm = fm->next;
+ 181              		.loc 1 48 9
+  47:src/kernel/MemoryAllocator.cpp ****         fm = fm->next;
+ 182              		.loc 1 47 17 is_stmt 0
+ 183 0100 13860700 		mv	a2,a5
+ 184              		.loc 1 48 12
+ 185 0104 83B78700 		ld	a5,8(a5)
+ 186              	.LVL11:
+ 187              	.L12:
+  41:src/kernel/MemoryAllocator.cpp ****         if (fm->size >= bsize && fm->size - bsize < diff) {
+ 188              		.loc 1 41 5 is_stmt 1
+  41:src/kernel/MemoryAllocator.cpp ****         if (fm->size >= bsize && fm->size - bsize < diff) {
+ 189              		.loc 1 41 12
+ 190 0108 63820702 		beqz	a5,.L10
+  42:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+ 191              		.loc 1 42 9
+  42:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+ 192              		.loc 1 42 17 is_stmt 0
+ 193 010c 03B70700 		ld	a4,0(a5)
+  42:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+ 194              		.loc 1 42 9
+ 195 0110 E36897FE 		bltu	a4,s1,.L11
+  42:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+ 196              		.loc 1 42 43 discriminator 1
+ 197 0114 33079740 		sub	a4,a4,s1
+  42:src/kernel/MemoryAllocator.cpp ****             diff = fm->size - bsize;
+ 198              		.loc 1 42 31 discriminator 1
+ 199 0118 E374D7FE 		bgeu	a4,a3,.L11
+  44:src/kernel/MemoryAllocator.cpp ****             best_fit = fm;
+ 200              		.loc 1 44 21
+ 201 011c 13050600 		mv	a0,a2
+ 202              	.LVL12:
+  45:src/kernel/MemoryAllocator.cpp ****         }
+ 203              		.loc 1 45 22
+ 204 0120 13890700 		mv	s2,a5
+ 205              	.LVL13:
+  43:src/kernel/MemoryAllocator.cpp ****             bf_prev = fm_prev;
+ 206              		.loc 1 43 18
+ 207 0124 93060700 		mv	a3,a4
+ 208              	.LVL14:
+ 209 0128 6FF09FFD 		j	.L11
+ 210              	.LVL15:
+ 211              	.L10:
+  49:src/kernel/MemoryAllocator.cpp ****     }
+  50:src/kernel/MemoryAllocator.cpp **** 
+  51:src/kernel/MemoryAllocator.cpp ****     if (!best_fit) return nullptr;
+ 212              		.loc 1 51 5 is_stmt 1
+ 213 012c 630A0906 		beqz	s2,.L8
+  52:src/kernel/MemoryAllocator.cpp **** 
+  53:src/kernel/MemoryAllocator.cpp ****     void* alloc = (void*)best_fit;
+ 214              		.loc 1 53 5
+ 215              	.LVL16:
+  54:src/kernel/MemoryAllocator.cpp ****     if (diff < sizeof(FreeMem)) {
+ 216              		.loc 1 54 5
+ 217              	.LBB2:
+ 218 0130 9307F000 		li	a5,15
+ 219              	.LVL17:
+GAS LISTING /tmp/ccYEYL3d.s 			page 6
+
+
+ 220 0134 63E2D702 		bgtu	a3,a5,.L13
+  55:src/kernel/MemoryAllocator.cpp ****         if (bf_prev) bf_prev->next = best_fit->next;
+ 221              		.loc 1 55 9
+ 222 0138 63080500 		beqz	a0,.L14
+ 223              		.loc 1 55 22 discriminator 1
+ 224              		.loc 1 55 48 is_stmt 0 discriminator 1
+ 225 013c 83378900 		ld	a5,8(s2)
+ 226              		.loc 1 55 36 discriminator 1
+ 227 0140 2334F500 		sd	a5,8(a0)
+ 228 0144 6F008004 		j	.L15
+ 229              	.L14:
+  56:src/kernel/MemoryAllocator.cpp ****         else fmHead = best_fit->next;
+ 230              		.loc 1 56 14 is_stmt 1
+ 231              		.loc 1 56 33 is_stmt 0
+ 232 0148 83378900 		ld	a5,8(s2)
+ 233              		.loc 1 56 21
+ 234 014c 17070000 		sd	a5,.LANCHOR0,a4
+ 234      2330F700 
+ 235 0154 6F008003 		j	.L15
+ 236              	.L13:
+ 237              	.LBB3:
+  57:src/kernel/MemoryAllocator.cpp ****     }
+  58:src/kernel/MemoryAllocator.cpp ****     else {
+  59:src/kernel/MemoryAllocator.cpp ****         FreeMem* remainder  = (FreeMem*)((size_t)best_fit + bsize);
+ 238              		.loc 1 59 9 is_stmt 1
+ 239              		.loc 1 59 59 is_stmt 0
+ 240 0158 B3099900 		add	s3,s2,s1
+ 241              	.LVL18:
+  60:src/kernel/MemoryAllocator.cpp ****         remainder->size = diff;
+ 242              		.loc 1 60 9 is_stmt 1
+ 243              		.loc 1 60 25 is_stmt 0
+ 244 015c 23B0D900 		sd	a3,0(s3)
+  61:src/kernel/MemoryAllocator.cpp ****         if (bf_prev) bf_prev->next = remainder;
+ 245              		.loc 1 61 9 is_stmt 1
+ 246 0160 63000506 		beqz	a0,.L16
+ 247              		.loc 1 61 22 discriminator 1
+ 248              		.loc 1 61 36 is_stmt 0 discriminator 1
+ 249 0164 23343501 		sd	s3,8(a0)
+ 250              	.L17:
+  62:src/kernel/MemoryAllocator.cpp ****         else fmHead = remainder;
+  63:src/kernel/MemoryAllocator.cpp ****         remainder->next = best_fit->next;
+ 251              		.loc 1 63 9 is_stmt 1
+ 252              		.loc 1 63 37 is_stmt 0
+ 253 0168 83378900 		ld	a5,8(s2)
+ 254              		.loc 1 63 25
+ 255 016c 23B4F900 		sd	a5,8(s3)
+  64:src/kernel/MemoryAllocator.cpp **** 
+  65:src/kernel/MemoryAllocator.cpp ****         tryMerge(bf_prev, remainder);
+ 256              		.loc 1 65 9 is_stmt 1
+ 257              		.loc 1 65 17 is_stmt 0
+ 258 0170 93850900 		mv	a1,s3
+ 259 0174 97000000 		call	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+ 259      E7800000 
+ 260              	.LVL19:
+  66:src/kernel/MemoryAllocator.cpp ****         tryMerge(remainder, remainder->next);
+ 261              		.loc 1 66 9 is_stmt 1
+ 262              		.loc 1 66 17 is_stmt 0
+GAS LISTING /tmp/ccYEYL3d.s 			page 7
+
+
+ 263 017c 83B58900 		ld	a1,8(s3)
+ 264 0180 13850900 		mv	a0,s3
+ 265 0184 97000000 		call	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+ 265      E7800000 
+ 266              	.LVL20:
+ 267              	.L15:
+ 268              	.LBE3:
+ 269              	.LBE2:
+  67:src/kernel/MemoryAllocator.cpp ****     }
+  68:src/kernel/MemoryAllocator.cpp ****     *(size_t*)alloc = bsize;
+ 270              		.loc 1 68 5 is_stmt 1
+ 271              		.loc 1 68 21 is_stmt 0
+ 272 018c 23309900 		sd	s1,0(s2)
+  69:src/kernel/MemoryAllocator.cpp ****     alloc = (size_t*)alloc + 1;
+ 273              		.loc 1 69 5 is_stmt 1
+ 274              	.LVL21:
+  70:src/kernel/MemoryAllocator.cpp ****     *(uint64*)alloc = headerId;
+ 275              		.loc 1 70 5
+ 276              		.loc 1 70 21 is_stmt 0
+ 277 0190 97070000 		ld	a5,.LC0
+ 277      83B70700 
+ 278 0198 2334F900 		sd	a5,8(s2)
+  71:src/kernel/MemoryAllocator.cpp ****     alloc = (uint64*)alloc + 1;
+ 279              		.loc 1 71 5 is_stmt 1
+ 280              		.loc 1 71 11 is_stmt 0
+ 281 019c 13090901 		addi	s2,s2,16
+ 282              	.LVL22:
+  72:src/kernel/MemoryAllocator.cpp ****     return alloc;
+ 283              		.loc 1 72 5 is_stmt 1
+ 284              	.L8:
+  73:src/kernel/MemoryAllocator.cpp **** }
+ 285              		.loc 1 73 1 is_stmt 0
+ 286 01a0 13050900 		mv	a0,s2
+ 287 01a4 83308102 		ld	ra,40(sp)
+ 288              		.cfi_remember_state
+ 289              		.cfi_restore 1
+ 290 01a8 03340102 		ld	s0,32(sp)
+ 291              		.cfi_restore 8
+ 292              		.cfi_def_cfa 2, 48
+ 293 01ac 83348101 		ld	s1,24(sp)
+ 294              		.cfi_restore 9
+ 295 01b0 03390101 		ld	s2,16(sp)
+ 296              		.cfi_restore 18
+ 297 01b4 83398100 		ld	s3,8(sp)
+ 298              		.cfi_restore 19
+ 299 01b8 13010103 		addi	sp,sp,48
+ 300              		.cfi_def_cfa_offset 0
+ 301 01bc 67800000 		jr	ra
+ 302              	.LVL23:
+ 303              	.L16:
+ 304              		.cfi_restore_state
+ 305              	.LBB5:
+ 306              	.LBB4:
+  62:src/kernel/MemoryAllocator.cpp ****         remainder->next = best_fit->next;
+ 307              		.loc 1 62 14 is_stmt 1
+  62:src/kernel/MemoryAllocator.cpp ****         remainder->next = best_fit->next;
+ 308              		.loc 1 62 21 is_stmt 0
+GAS LISTING /tmp/ccYEYL3d.s 			page 8
+
+
+ 309 01c0 97070000 		sd	s3,.LANCHOR0,a5
+ 309      23B03701 
+ 310 01c8 6FF01FFA 		j	.L17
+ 311              	.LVL24:
+ 312              	.L18:
+ 313              	.LBE4:
+ 314              	.LBE5:
+  33:src/kernel/MemoryAllocator.cpp ****     size_t bsize = size*MEM_BLOCK_SIZE;
+ 315              		.loc 1 33 27
+ 316 01cc 13090000 		li	s2,0
+ 317 01d0 6FF01FFD 		j	.L8
+ 318              		.cfi_endproc
+ 319              	.LFE12:
+ 321              		.align	2
+ 322              		.globl	_ZN15MemoryAllocator13allocateStackEv
+ 324              	_ZN15MemoryAllocator13allocateStackEv:
+ 325              	.LFB9:
+  11:src/kernel/MemoryAllocator.cpp ****     size_t stack_size = blockify(DEFAULT_STACK_SIZE);
+ 326              		.loc 1 11 40 is_stmt 1
+ 327              		.cfi_startproc
+ 328 01d4 130101FF 		addi	sp,sp,-16
+ 329              		.cfi_def_cfa_offset 16
+ 330 01d8 23341100 		sd	ra,8(sp)
+ 331 01dc 23308100 		sd	s0,0(sp)
+ 332              		.cfi_offset 1, -8
+ 333              		.cfi_offset 8, -16
+ 334 01e0 13040101 		addi	s0,sp,16
+ 335              		.cfi_def_cfa 8, 0
+  12:src/kernel/MemoryAllocator.cpp ****     void* stack_start = memAlloc(stack_size);
+ 336              		.loc 1 12 5
+  12:src/kernel/MemoryAllocator.cpp ****     void* stack_start = memAlloc(stack_size);
+ 337              		.loc 1 12 33 is_stmt 0
+ 338 01e4 37150000 		li	a0,4096
+ 339 01e8 97000000 		call	_ZN15MemoryAllocator8blockifyEm
+ 339      E7800000 
+ 340              	.LVL25:
+  13:src/kernel/MemoryAllocator.cpp ****     return (void*)((size_t)stack_start + *((uint64*)stack_start-2) - 16);
+ 341              		.loc 1 13 5 is_stmt 1
+  13:src/kernel/MemoryAllocator.cpp ****     return (void*)((size_t)stack_start + *((uint64*)stack_start-2) - 16);
+ 342              		.loc 1 13 33 is_stmt 0
+ 343 01f0 97000000 		call	_ZN15MemoryAllocator8memAllocEm
+ 343      E7800000 
+ 344              	.LVL26:
+  14:src/kernel/MemoryAllocator.cpp **** }
+ 345              		.loc 1 14 5 is_stmt 1
+  14:src/kernel/MemoryAllocator.cpp **** }
+ 346              		.loc 1 14 42 is_stmt 0
+ 347 01f8 833705FF 		ld	a5,-16(a0)
+  14:src/kernel/MemoryAllocator.cpp **** }
+ 348              		.loc 1 14 40
+ 349 01fc 3305F500 		add	a0,a0,a5
+ 350              	.LVL27:
+  15:src/kernel/MemoryAllocator.cpp **** 
+ 351              		.loc 1 15 1
+ 352 0200 130505FF 		addi	a0,a0,-16
+ 353 0204 83308100 		ld	ra,8(sp)
+ 354              		.cfi_restore 1
+GAS LISTING /tmp/ccYEYL3d.s 			page 9
+
+
+ 355 0208 03340100 		ld	s0,0(sp)
+ 356              		.cfi_restore 8
+ 357              		.cfi_def_cfa 2, 16
+ 358 020c 13010101 		addi	sp,sp,16
+ 359              		.cfi_def_cfa_offset 0
+ 360 0210 67800000 		jr	ra
+ 361              		.cfi_endproc
+ 362              	.LFE9:
+ 364              		.align	2
+ 365              		.globl	_ZN15MemoryAllocator7memFreeEPv
+ 367              	_ZN15MemoryAllocator7memFreeEPv:
+ 368              	.LFB13:
+  74:src/kernel/MemoryAllocator.cpp **** 
+  75:src/kernel/MemoryAllocator.cpp **** int MemoryAllocator::memFree(void* start) {
+ 369              		.loc 1 75 43 is_stmt 1
+ 370              		.cfi_startproc
+ 371              	.LVL28:
+  76:src/kernel/MemoryAllocator.cpp ****     if (!start) return -1;
+ 372              		.loc 1 76 5
+ 373 0214 630E050A 		beqz	a0,.L29
+  77:src/kernel/MemoryAllocator.cpp ****     start = (uint64*)start - 1;
+ 374              		.loc 1 77 5
+ 375              	.LVL29:
+  78:src/kernel/MemoryAllocator.cpp ****     if (*(uint64*)start != headerId) return -2;
+ 376              		.loc 1 78 5
+ 377              		.loc 1 78 9 is_stmt 0
+ 378 0218 033785FF 		ld	a4,-8(a0)
+ 379              		.loc 1 78 5
+ 380 021c 97070000 		ld	a5,.LC0
+ 380      83B70700 
+ 381 0224 631AF70A 		bne	a4,a5,.L30
+  75:src/kernel/MemoryAllocator.cpp ****     if (!start) return -1;
+ 382              		.loc 1 75 43
+ 383 0228 130101FE 		addi	sp,sp,-32
+ 384              		.cfi_def_cfa_offset 32
+ 385 022c 233C1100 		sd	ra,24(sp)
+ 386 0230 23388100 		sd	s0,16(sp)
+ 387 0234 23349100 		sd	s1,8(sp)
+ 388 0238 23302101 		sd	s2,0(sp)
+ 389              		.cfi_offset 1, -8
+ 390              		.cfi_offset 8, -16
+ 391              		.cfi_offset 9, -24
+ 392              		.cfi_offset 18, -32
+ 393 023c 13040102 		addi	s0,sp,32
+ 394              		.cfi_def_cfa 8, 0
+  79:src/kernel/MemoryAllocator.cpp ****     start = (size_t*)start - 1;
+ 395              		.loc 1 79 5 is_stmt 1
+ 396              		.loc 1 79 11 is_stmt 0
+ 397 0240 930405FF 		addi	s1,a0,-16
+ 398              	.LVL30:
+  80:src/kernel/MemoryAllocator.cpp ****     size_t size = *(size_t*)start;
+ 399              		.loc 1 80 5 is_stmt 1
+ 400              		.loc 1 80 12 is_stmt 0
+ 401 0244 833705FF 		ld	a5,-16(a0)
+ 402              	.LVL31:
+  81:src/kernel/MemoryAllocator.cpp **** 
+  82:src/kernel/MemoryAllocator.cpp ****     FreeMem* fm = fmHead;
+GAS LISTING /tmp/ccYEYL3d.s 			page 10
+
+
+ 403              		.loc 1 82 5 is_stmt 1
+ 404              		.loc 1 82 14 is_stmt 0
+ 405 0248 97050000 		ld	a1,.LANCHOR0
+ 405      83B50500 
+ 406              	.LVL32:
+  83:src/kernel/MemoryAllocator.cpp ****     FreeMem* fm_prev = 0;
+ 407              		.loc 1 83 5 is_stmt 1
+ 408              		.loc 1 83 14 is_stmt 0
+ 409 0250 13090000 		li	s2,0
+ 410              	.LVL33:
+ 411              	.L26:
+  84:src/kernel/MemoryAllocator.cpp **** 
+  85:src/kernel/MemoryAllocator.cpp ****     while (fm && (size_t)fm < (size_t)start) {
+ 412              		.loc 1 85 5 is_stmt 1
+ 413              		.loc 1 85 15
+ 414 0254 638A0500 		beqz	a1,.L25
+ 415              		.loc 1 85 15 is_stmt 0 discriminator 1
+ 416 0258 63F89500 		bgeu	a1,s1,.L25
+  86:src/kernel/MemoryAllocator.cpp ****         fm_prev = fm;
+ 417              		.loc 1 86 9 is_stmt 1
+ 418              	.LVL34:
+  87:src/kernel/MemoryAllocator.cpp ****         fm = fm->next;
+ 419              		.loc 1 87 9
+  86:src/kernel/MemoryAllocator.cpp ****         fm_prev = fm;
+ 420              		.loc 1 86 17 is_stmt 0
+ 421 025c 13890500 		mv	s2,a1
+ 422              		.loc 1 87 12
+ 423 0260 83B58500 		ld	a1,8(a1)
+ 424              	.LVL35:
+  85:src/kernel/MemoryAllocator.cpp ****         fm_prev = fm;
+ 425              		.loc 1 85 5
+ 426 0264 6FF01FFF 		j	.L26
+ 427              	.L25:
+  88:src/kernel/MemoryAllocator.cpp ****     }
+  89:src/kernel/MemoryAllocator.cpp ****     if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -
+ 428              		.loc 1 89 5 is_stmt 1
+ 429              		.loc 1 89 23 is_stmt 0
+ 430 0268 B387F400 		add	a5,s1,a5
+ 431              	.LVL36:
+ 432              		.loc 1 89 30
+ 433 026c 17070000 		la	a4,HEAP_END_ADDR
+ 433      03370700 
+ 434 0274 03370700 		ld	a4,0(a4)
+ 435              		.loc 1 89 5
+ 436 0278 6364F706 		bgtu	a5,a4,.L31
+ 437              		.loc 1 89 54 discriminator 2
+ 438 027c 63E6F506 		bgtu	a5,a1,.L32
+  90:src/kernel/MemoryAllocator.cpp **** 
+  91:src/kernel/MemoryAllocator.cpp ****     FreeMem* new_fm = (FreeMem*)start;
+ 439              		.loc 1 91 5 is_stmt 1
+ 440              	.LVL37:
+  92:src/kernel/MemoryAllocator.cpp ****     new_fm->size = size;
+ 441              		.loc 1 92 5
+  93:src/kernel/MemoryAllocator.cpp **** 
+  94:src/kernel/MemoryAllocator.cpp ****     if (fm_prev) fm_prev->next = new_fm;
+ 442              		.loc 1 94 5
+ 443 0280 63020904 		beqz	s2,.L27
+GAS LISTING /tmp/ccYEYL3d.s 			page 11
+
+
+ 444              		.loc 1 94 18 discriminator 1
+ 445              		.loc 1 94 32 is_stmt 0 discriminator 1
+ 446 0284 23349900 		sd	s1,8(s2)
+ 447              	.LVL38:
+ 448              	.L28:
+  95:src/kernel/MemoryAllocator.cpp ****     else fmHead = new_fm;
+  96:src/kernel/MemoryAllocator.cpp ****     new_fm->next = fm;
+ 449              		.loc 1 96 5 is_stmt 1
+ 450              		.loc 1 96 18 is_stmt 0
+ 451 0288 233CB5FE 		sd	a1,-8(a0)
+  97:src/kernel/MemoryAllocator.cpp **** 
+  98:src/kernel/MemoryAllocator.cpp ****     tryMerge(new_fm, fm);
+ 452              		.loc 1 98 5 is_stmt 1
+ 453              		.loc 1 98 13 is_stmt 0
+ 454 028c 13850400 		mv	a0,s1
+ 455 0290 97000000 		call	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+ 455      E7800000 
+ 456              	.LVL39:
+  99:src/kernel/MemoryAllocator.cpp ****     tryMerge(fm_prev, new_fm);
+ 457              		.loc 1 99 5 is_stmt 1
+ 458              		.loc 1 99 13 is_stmt 0
+ 459 0298 93850400 		mv	a1,s1
+ 460 029c 13050900 		mv	a0,s2
+ 461 02a0 97000000 		call	_ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+ 461      E7800000 
+ 462              	.LVL40:
+ 100:src/kernel/MemoryAllocator.cpp **** 
+ 101:src/kernel/MemoryAllocator.cpp ****     return 0;
+ 463              		.loc 1 101 5 is_stmt 1
+ 464              		.loc 1 101 12 is_stmt 0
+ 465 02a8 13050000 		li	a0,0
+ 466              	.LVL41:
+ 467              	.L24:
+ 102:src/kernel/MemoryAllocator.cpp **** }...
+ 468              		.loc 1 102 1
+ 469 02ac 83308101 		ld	ra,24(sp)
+ 470              		.cfi_remember_state
+ 471              		.cfi_restore 1
+ 472 02b0 03340101 		ld	s0,16(sp)
+ 473              		.cfi_restore 8
+ 474              		.cfi_def_cfa 2, 32
+ 475 02b4 83348100 		ld	s1,8(sp)
+ 476              		.cfi_restore 9
+ 477              	.LVL42:
+ 478 02b8 03390100 		ld	s2,0(sp)
+ 479              		.cfi_restore 18
+ 480              	.LVL43:
+ 481 02bc 13010102 		addi	sp,sp,32
+ 482              		.cfi_def_cfa_offset 0
+ 483 02c0 67800000 		jr	ra
+ 484              	.LVL44:
+ 485              	.L27:
+ 486              		.cfi_restore_state
+  95:src/kernel/MemoryAllocator.cpp ****     else fmHead = new_fm;
+ 487              		.loc 1 95 10 is_stmt 1
+  95:src/kernel/MemoryAllocator.cpp ****     else fmHead = new_fm;
+ 488              		.loc 1 95 17 is_stmt 0
+GAS LISTING /tmp/ccYEYL3d.s 			page 12
+
+
+ 489 02c4 97070000 		sd	s1,.LANCHOR0,a5
+ 489      23B09700 
+ 490              	.LVL45:
+ 491 02cc 6FF0DFFB 		j	.L28
+ 492              	.LVL46:
+ 493              	.L29:
+ 494              		.cfi_def_cfa_register 2
+ 495              		.cfi_restore 1
+ 496              		.cfi_restore 8
+ 497              		.cfi_restore 9
+ 498              		.cfi_restore 18
+  76:src/kernel/MemoryAllocator.cpp ****     if (!start) return -1;
+ 499              		.loc 1 76 25
+ 500 02d0 1305F0FF 		li	a0,-1
+ 501              	.LVL47:
+ 502 02d4 67800000 		ret
+ 503              	.LVL48:
+ 504              	.L30:
+  78:src/kernel/MemoryAllocator.cpp ****     if (*(uint64*)start != headerId) return -2;
+ 505              		.loc 1 78 46
+ 506 02d8 1305E0FF 		li	a0,-2
+ 507              	.LVL49:
+ 508              		.loc 1 102 1
+ 509 02dc 67800000 		ret
+ 510              	.LVL50:
+ 511              	.L31:
+ 512              		.cfi_def_cfa_register 8
+ 513              		.cfi_offset 1, -8
+ 514              		.cfi_offset 8, -16
+ 515              		.cfi_offset 9, -24
+ 516              		.cfi_offset 18, -32
+  89:src/kernel/MemoryAllocator.cpp ****     if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -
+ 517              		.loc 1 89 100
+ 518 02e0 1305D0FF 		li	a0,-3
+ 519 02e4 6FF09FFC 		j	.L24
+ 520              	.L32:
+ 521 02e8 1305D0FF 		li	a0,-3
+ 522 02ec 6FF01FFC 		j	.L24
+ 523              		.cfi_endproc
+ 524              	.LFE13:
+ 526              		.globl	_ZN15MemoryAllocator6fmHeadE
+ 527              		.section	.rodata.cst8,"aM",@progbits,8
+ 528              		.align	3
+ 529              	.LC0:
+ 530 0000 ADDEADDE 		.dword	-2401018187971961171
+ 530      ADDEADDE 
+ 531              		.bss
+ 532              		.align	3
+ 533              		.set	.LANCHOR0,. + 0
+ 536              	_ZN15MemoryAllocator6fmHeadE:
+ 537 0000 00000000 		.zero	8
+ 537      00000000 
+ 538              		.text
+ 539              	.Letext0:
+ 540              		.file 2 "src/kernel/../../h/kernel/../../lib/hw.h"
+ 541              		.file 3 "src/kernel/../../h/kernel/MemoryAllocator.h"
+GAS LISTING /tmp/ccYEYL3d.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 MemoryAllocator.cpp
+     /tmp/ccYEYL3d.s:9      .text:0000000000000000 _ZN15MemoryAllocator8blockifyEm
+     /tmp/ccYEYL3d.s:13     .text:0000000000000000 .L0 
+     /tmp/ccYEYL3d.s:15     .text:0000000000000000 .L0 
+     /tmp/ccYEYL3d.s:16     .text:0000000000000004 .L0 
+     /tmp/ccYEYL3d.s:18     .text:0000000000000008 .L0 
+     /tmp/ccYEYL3d.s:20     .text:000000000000000c .L0 
+     /tmp/ccYEYL3d.s:22     .text:000000000000000c .L0 
+     /tmp/ccYEYL3d.s:23     .text:000000000000000c .L0 
+     /tmp/ccYEYL3d.s:26     .text:0000000000000010 .L0 
+     /tmp/ccYEYL3d.s:29     .text:0000000000000018 .L0 
+     /tmp/ccYEYL3d.s:30     .text:0000000000000018 .L0 
+     /tmp/ccYEYL3d.s:32     .text:000000000000001c .L0 
+     /tmp/ccYEYL3d.s:34     .text:0000000000000020 .L0 
+     /tmp/ccYEYL3d.s:40     .text:0000000000000020 _ZN15MemoryAllocator10initMemoryEv
+     /tmp/ccYEYL3d.s:43     .text:0000000000000020 .L0 
+     /tmp/ccYEYL3d.s:44     .text:0000000000000020 .L0 
+     /tmp/ccYEYL3d.s:45     .text:0000000000000024 .L0 
+     /tmp/ccYEYL3d.s:47     .text:0000000000000028 .L0 
+     /tmp/ccYEYL3d.s:49     .text:000000000000002c .L0 
+     /tmp/ccYEYL3d.s:51     .text:000000000000002c .L0 
+     /tmp/ccYEYL3d.s:52     .text:000000000000002c .L0 
+     /tmp/ccYEYL3d.s:56     .text:0000000000000038 .L0 
+     /tmp/ccYEYL3d.s:57     .text:0000000000000038 .L0 
+     /tmp/ccYEYL3d.s:61     .text:0000000000000048 .L0 
+     /tmp/ccYEYL3d.s:63     .text:000000000000004c .L0 
+     /tmp/ccYEYL3d.s:64     .text:000000000000004c .L0 
+     /tmp/ccYEYL3d.s:66     .text:0000000000000050 .L0 
+     /tmp/ccYEYL3d.s:67     .text:0000000000000050 .L0 
+     /tmp/ccYEYL3d.s:69     .text:0000000000000058 .L0 
+     /tmp/ccYEYL3d.s:70     .text:000000000000005c .L0 
+     /tmp/ccYEYL3d.s:71     .text:000000000000005c .L0 
+     /tmp/ccYEYL3d.s:73     .text:0000000000000060 .L0 
+     /tmp/ccYEYL3d.s:75     .text:0000000000000064 .L0 
+     /tmp/ccYEYL3d.s:81     .text:0000000000000064 _ZN15MemoryAllocator8tryMergeEPNS_7FreeMemES1_
+     /tmp/ccYEYL3d.s:84     .text:0000000000000064 .L0 
+     /tmp/ccYEYL3d.s:86     .text:0000000000000064 .L0 
+     /tmp/ccYEYL3d.s:87     .text:0000000000000068 .L0 
+     /tmp/ccYEYL3d.s:89     .text:000000000000006c .L0 
+     /tmp/ccYEYL3d.s:91     .text:0000000000000070 .L0 
+     /tmp/ccYEYL3d.s:93     .text:0000000000000070 .L0 
+     /tmp/ccYEYL3d.s:95     .text:0000000000000074 .L0 
+     /tmp/ccYEYL3d.s:97     .text:0000000000000078 .L0 
+     /tmp/ccYEYL3d.s:98     .text:0000000000000078 .L0 
+     /tmp/ccYEYL3d.s:100    .text:000000000000007c .L0 
+     /tmp/ccYEYL3d.s:102    .text:0000000000000080 .L0 
+     /tmp/ccYEYL3d.s:104    .text:0000000000000084 .L0 
+     /tmp/ccYEYL3d.s:105    .text:0000000000000084 .L0 
+     /tmp/ccYEYL3d.s:107    .text:0000000000000088 .L0 
+     /tmp/ccYEYL3d.s:109    .text:000000000000008c .L0 
+     /tmp/ccYEYL3d.s:110    .text:000000000000008c .L0 
+     /tmp/ccYEYL3d.s:112    .text:0000000000000090 .L0 
+     /tmp/ccYEYL3d.s:116    .text:0000000000000098 .L0 
+     /tmp/ccYEYL3d.s:117    .text:000000000000009c .L0 
+     /tmp/ccYEYL3d.s:118    .text:000000000000009c .L0 
+     /tmp/ccYEYL3d.s:120    .text:00000000000000a0 .L0 
+GAS LISTING /tmp/ccYEYL3d.s 			page 14
+
+
+     /tmp/ccYEYL3d.s:122    .text:00000000000000a4 .L0 
+     /tmp/ccYEYL3d.s:128    .text:00000000000000a4 _ZN15MemoryAllocator8memAllocEm
+     /tmp/ccYEYL3d.s:131    .text:00000000000000a4 .L0 
+     /tmp/ccYEYL3d.s:133    .text:00000000000000a4 .L0 
+     /tmp/ccYEYL3d.s:134    .text:00000000000000a8 .L0 
+     /tmp/ccYEYL3d.s:140    .text:00000000000000bc .L0 
+     /tmp/ccYEYL3d.s:141    .text:00000000000000bc .L0 
+     /tmp/ccYEYL3d.s:142    .text:00000000000000bc .L0 
+     /tmp/ccYEYL3d.s:143    .text:00000000000000bc .L0 
+     /tmp/ccYEYL3d.s:144    .text:00000000000000bc .L0 
+     /tmp/ccYEYL3d.s:146    .text:00000000000000c0 .L0 
+     /tmp/ccYEYL3d.s:148    .text:00000000000000c0 .L0 
+     /tmp/ccYEYL3d.s:150    .text:00000000000000c4 .L0 
+     /tmp/ccYEYL3d.s:151    .text:00000000000000c4 .L0 
+     /tmp/ccYEYL3d.s:154    .text:00000000000000c8 .L0 
+     /tmp/ccYEYL3d.s:155    .text:00000000000000c8 .L0 
+     /tmp/ccYEYL3d.s:158    .text:00000000000000d0 .L0 
+     /tmp/ccYEYL3d.s:159    .text:00000000000000d0 .L0 
+     /tmp/ccYEYL3d.s:160    .text:00000000000000d0 .L0 
+     /tmp/ccYEYL3d.s:166    .text:00000000000000ec .L0 
+     /tmp/ccYEYL3d.s:169    .text:00000000000000f0 .L0 
+     /tmp/ccYEYL3d.s:170    .text:00000000000000f0 .L0 
+     /tmp/ccYEYL3d.s:171    .text:00000000000000f0 .L0 
+     /tmp/ccYEYL3d.s:174    .text:00000000000000f4 .L0 
+     /tmp/ccYEYL3d.s:176    .text:00000000000000f8 .L0 
+     /tmp/ccYEYL3d.s:181    .text:0000000000000100 .L0 
+     /tmp/ccYEYL3d.s:182    .text:0000000000000100 .L0 
+     /tmp/ccYEYL3d.s:183    .text:0000000000000100 .L0 
+     /tmp/ccYEYL3d.s:185    .text:0000000000000104 .L0 
+     /tmp/ccYEYL3d.s:189    .text:0000000000000108 .L0 
+     /tmp/ccYEYL3d.s:190    .text:0000000000000108 .L0 
+     /tmp/ccYEYL3d.s:192    .text:000000000000010c .L0 
+     /tmp/ccYEYL3d.s:193    .text:000000000000010c .L0 
+     /tmp/ccYEYL3d.s:195    .text:0000000000000110 .L0 
+     /tmp/ccYEYL3d.s:197    .text:0000000000000114 .L0 
+     /tmp/ccYEYL3d.s:199    .text:0000000000000118 .L0 
+     /tmp/ccYEYL3d.s:201    .text:000000000000011c .L0 
+     /tmp/ccYEYL3d.s:204    .text:0000000000000120 .L0 
+     /tmp/ccYEYL3d.s:207    .text:0000000000000124 .L0 
+     /tmp/ccYEYL3d.s:213    .text:000000000000012c .L0 
+     /tmp/ccYEYL3d.s:216    .text:0000000000000130 .L0 
+     /tmp/ccYEYL3d.s:218    .text:0000000000000130 .L0 
+     /tmp/ccYEYL3d.s:222    .text:0000000000000138 .L0 
+     /tmp/ccYEYL3d.s:224    .text:000000000000013c .L0 
+     /tmp/ccYEYL3d.s:225    .text:000000000000013c .L0 
+     /tmp/ccYEYL3d.s:227    .text:0000000000000140 .L0 
+     /tmp/ccYEYL3d.s:231    .text:0000000000000148 .L0 
+     /tmp/ccYEYL3d.s:232    .text:0000000000000148 .L0 
+     /tmp/ccYEYL3d.s:234    .text:000000000000014c .L0 
+     /tmp/ccYEYL3d.s:239    .text:0000000000000158 .L0 
+     /tmp/ccYEYL3d.s:240    .text:0000000000000158 .L0 
+     /tmp/ccYEYL3d.s:243    .text:000000000000015c .L0 
+     /tmp/ccYEYL3d.s:244    .text:000000000000015c .L0 
+     /tmp/ccYEYL3d.s:246    .text:0000000000000160 .L0 
+     /tmp/ccYEYL3d.s:248    .text:0000000000000164 .L0 
+     /tmp/ccYEYL3d.s:249    .text:0000000000000164 .L0 
+     /tmp/ccYEYL3d.s:252    .text:0000000000000168 .L0 
+GAS LISTING /tmp/ccYEYL3d.s 			page 15
+
+
+     /tmp/ccYEYL3d.s:253    .text:0000000000000168 .L0 
+     /tmp/ccYEYL3d.s:255    .text:000000000000016c .L0 
+     /tmp/ccYEYL3d.s:257    .text:0000000000000170 .L0 
+     /tmp/ccYEYL3d.s:258    .text:0000000000000170 .L0 
+     /tmp/ccYEYL3d.s:262    .text:000000000000017c .L0 
+     /tmp/ccYEYL3d.s:263    .text:000000000000017c .L0 
+     /tmp/ccYEYL3d.s:271    .text:000000000000018c .L0 
+     /tmp/ccYEYL3d.s:272    .text:000000000000018c .L0 
+     /tmp/ccYEYL3d.s:275    .text:0000000000000190 .L0 
+     /tmp/ccYEYL3d.s:276    .text:0000000000000190 .L0 
+     /tmp/ccYEYL3d.s:277    .text:0000000000000190 .L0 
+     /tmp/ccYEYL3d.s:280    .text:000000000000019c .L0 
+     /tmp/ccYEYL3d.s:281    .text:000000000000019c .L0 
+     /tmp/ccYEYL3d.s:285    .text:00000000000001a0 .L0 
+     /tmp/ccYEYL3d.s:286    .text:00000000000001a0 .L0 
+     /tmp/ccYEYL3d.s:288    .text:00000000000001a8 .L0 
+     /tmp/ccYEYL3d.s:289    .text:00000000000001a8 .L0 
+     /tmp/ccYEYL3d.s:291    .text:00000000000001ac .L0 
+     /tmp/ccYEYL3d.s:292    .text:00000000000001ac .L0 
+     /tmp/ccYEYL3d.s:294    .text:00000000000001b0 .L0 
+     /tmp/ccYEYL3d.s:296    .text:00000000000001b4 .L0 
+     /tmp/ccYEYL3d.s:298    .text:00000000000001b8 .L0 
+     /tmp/ccYEYL3d.s:300    .text:00000000000001bc .L0 
+     /tmp/ccYEYL3d.s:304    .text:00000000000001c0 .L0 
+     /tmp/ccYEYL3d.s:308    .text:00000000000001c0 .L0 
+     /tmp/ccYEYL3d.s:309    .text:00000000000001c0 .L0 
+     /tmp/ccYEYL3d.s:316    .text:00000000000001cc .L0 
+     /tmp/ccYEYL3d.s:318    .text:00000000000001d4 .L0 
+     /tmp/ccYEYL3d.s:324    .text:00000000000001d4 _ZN15MemoryAllocator13allocateStackEv
+     /tmp/ccYEYL3d.s:327    .text:00000000000001d4 .L0 
+     /tmp/ccYEYL3d.s:328    .text:00000000000001d4 .L0 
+     /tmp/ccYEYL3d.s:329    .text:00000000000001d8 .L0 
+     /tmp/ccYEYL3d.s:332    .text:00000000000001e0 .L0 
+     /tmp/ccYEYL3d.s:333    .text:00000000000001e0 .L0 
+     /tmp/ccYEYL3d.s:335    .text:00000000000001e4 .L0 
+     /tmp/ccYEYL3d.s:337    .text:00000000000001e4 .L0 
+     /tmp/ccYEYL3d.s:338    .text:00000000000001e4 .L0 
+     /tmp/ccYEYL3d.s:342    .text:00000000000001f0 .L0 
+     /tmp/ccYEYL3d.s:343    .text:00000000000001f0 .L0 
+     /tmp/ccYEYL3d.s:346    .text:00000000000001f8 .L0 
+     /tmp/ccYEYL3d.s:347    .text:00000000000001f8 .L0 
+     /tmp/ccYEYL3d.s:349    .text:00000000000001fc .L0 
+     /tmp/ccYEYL3d.s:352    .text:0000000000000200 .L0 
+     /tmp/ccYEYL3d.s:354    .text:0000000000000208 .L0 
+     /tmp/ccYEYL3d.s:356    .text:000000000000020c .L0 
+     /tmp/ccYEYL3d.s:357    .text:000000000000020c .L0 
+     /tmp/ccYEYL3d.s:359    .text:0000000000000210 .L0 
+     /tmp/ccYEYL3d.s:361    .text:0000000000000214 .L0 
+     /tmp/ccYEYL3d.s:367    .text:0000000000000214 _ZN15MemoryAllocator7memFreeEPv
+     /tmp/ccYEYL3d.s:370    .text:0000000000000214 .L0 
+     /tmp/ccYEYL3d.s:372    .text:0000000000000214 .L0 
+     /tmp/ccYEYL3d.s:373    .text:0000000000000214 .L0 
+     /tmp/ccYEYL3d.s:376    .text:0000000000000218 .L0 
+     /tmp/ccYEYL3d.s:377    .text:0000000000000218 .L0 
+     /tmp/ccYEYL3d.s:378    .text:0000000000000218 .L0 
+     /tmp/ccYEYL3d.s:380    .text:000000000000021c .L0 
+     /tmp/ccYEYL3d.s:383    .text:0000000000000228 .L0 
+GAS LISTING /tmp/ccYEYL3d.s 			page 16
+
+
+     /tmp/ccYEYL3d.s:384    .text:000000000000022c .L0 
+     /tmp/ccYEYL3d.s:389    .text:000000000000023c .L0 
+     /tmp/ccYEYL3d.s:390    .text:000000000000023c .L0 
+     /tmp/ccYEYL3d.s:391    .text:000000000000023c .L0 
+     /tmp/ccYEYL3d.s:392    .text:000000000000023c .L0 
+     /tmp/ccYEYL3d.s:394    .text:0000000000000240 .L0 
+     /tmp/ccYEYL3d.s:396    .text:0000000000000240 .L0 
+     /tmp/ccYEYL3d.s:397    .text:0000000000000240 .L0 
+     /tmp/ccYEYL3d.s:400    .text:0000000000000244 .L0 
+     /tmp/ccYEYL3d.s:401    .text:0000000000000244 .L0 
+     /tmp/ccYEYL3d.s:404    .text:0000000000000248 .L0 
+     /tmp/ccYEYL3d.s:405    .text:0000000000000248 .L0 
+     /tmp/ccYEYL3d.s:408    .text:0000000000000250 .L0 
+     /tmp/ccYEYL3d.s:409    .text:0000000000000250 .L0 
+     /tmp/ccYEYL3d.s:413    .text:0000000000000254 .L0 
+     /tmp/ccYEYL3d.s:414    .text:0000000000000254 .L0 
+     /tmp/ccYEYL3d.s:416    .text:0000000000000258 .L0 
+     /tmp/ccYEYL3d.s:419    .text:000000000000025c .L0 
+     /tmp/ccYEYL3d.s:420    .text:000000000000025c .L0 
+     /tmp/ccYEYL3d.s:421    .text:000000000000025c .L0 
+     /tmp/ccYEYL3d.s:423    .text:0000000000000260 .L0 
+     /tmp/ccYEYL3d.s:426    .text:0000000000000264 .L0 
+     /tmp/ccYEYL3d.s:429    .text:0000000000000268 .L0 
+     /tmp/ccYEYL3d.s:430    .text:0000000000000268 .L0 
+     /tmp/ccYEYL3d.s:433    .text:000000000000026c .L0 
+     /tmp/ccYEYL3d.s:436    .text:0000000000000278 .L0 
+     /tmp/ccYEYL3d.s:438    .text:000000000000027c .L0 
+     /tmp/ccYEYL3d.s:441    .text:0000000000000280 .L0 
+     /tmp/ccYEYL3d.s:442    .text:0000000000000280 .L0 
+     /tmp/ccYEYL3d.s:443    .text:0000000000000280 .L0 
+     /tmp/ccYEYL3d.s:445    .text:0000000000000284 .L0 
+     /tmp/ccYEYL3d.s:446    .text:0000000000000284 .L0 
+     /tmp/ccYEYL3d.s:450    .text:0000000000000288 .L0 
+     /tmp/ccYEYL3d.s:451    .text:0000000000000288 .L0 
+     /tmp/ccYEYL3d.s:453    .text:000000000000028c .L0 
+     /tmp/ccYEYL3d.s:454    .text:000000000000028c .L0 
+     /tmp/ccYEYL3d.s:458    .text:0000000000000298 .L0 
+     /tmp/ccYEYL3d.s:459    .text:0000000000000298 .L0 
+     /tmp/ccYEYL3d.s:464    .text:00000000000002a8 .L0 
+     /tmp/ccYEYL3d.s:465    .text:00000000000002a8 .L0 
+     /tmp/ccYEYL3d.s:469    .text:00000000000002ac .L0 
+     /tmp/ccYEYL3d.s:470    .text:00000000000002b0 .L0 
+     /tmp/ccYEYL3d.s:471    .text:00000000000002b0 .L0 
+     /tmp/ccYEYL3d.s:473    .text:00000000000002b4 .L0 
+     /tmp/ccYEYL3d.s:474    .text:00000000000002b4 .L0 
+     /tmp/ccYEYL3d.s:476    .text:00000000000002b8 .L0 
+     /tmp/ccYEYL3d.s:479    .text:00000000000002bc .L0 
+     /tmp/ccYEYL3d.s:482    .text:00000000000002c0 .L0 
+     /tmp/ccYEYL3d.s:486    .text:00000000000002c4 .L0 
+     /tmp/ccYEYL3d.s:488    .text:00000000000002c4 .L0 
+     /tmp/ccYEYL3d.s:489    .text:00000000000002c4 .L0 
+     /tmp/ccYEYL3d.s:494    .text:00000000000002d0 .L0 
+     /tmp/ccYEYL3d.s:495    .text:00000000000002d0 .L0 
+     /tmp/ccYEYL3d.s:496    .text:00000000000002d0 .L0 
+     /tmp/ccYEYL3d.s:497    .text:00000000000002d0 .L0 
+     /tmp/ccYEYL3d.s:498    .text:00000000000002d0 .L0 
+     /tmp/ccYEYL3d.s:500    .text:00000000000002d0 .L0 
+GAS LISTING /tmp/ccYEYL3d.s 			page 17
+
+
+     /tmp/ccYEYL3d.s:506    .text:00000000000002d8 .L0 
+     /tmp/ccYEYL3d.s:509    .text:00000000000002dc .L0 
+     /tmp/ccYEYL3d.s:512    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:513    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:514    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:515    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:516    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:518    .text:00000000000002e0 .L0 
+     /tmp/ccYEYL3d.s:523    .text:00000000000002f0 .L0 
+     /tmp/ccYEYL3d.s:536    .bss:0000000000000000 _ZN15MemoryAllocator6fmHeadE
+     /tmp/ccYEYL3d.s:533    .bss:0000000000000000 .LANCHOR0
+     /tmp/ccYEYL3d.s:542    .text:00000000000002f0 .L0 
+     /tmp/ccYEYL3d.s:52     .text:000000000000002c .L0 
+     /tmp/ccYEYL3d.s:57     .text:0000000000000038 .L0 
+     /tmp/ccYEYL3d.s:67     .text:0000000000000050 .L0 
+     /tmp/ccYEYL3d.s:155    .text:00000000000000c8 .L0 
+     /tmp/ccYEYL3d.s:160    .text:00000000000000d0 .L0 
+     /tmp/ccYEYL3d.s:162    .text:00000000000000dc .L0 
+     /tmp/ccYEYL3d.s:234    .text:000000000000014c .L0 
+     /tmp/ccYEYL3d.s:529    .rodata.cst8:0000000000000000 .LC0
+     /tmp/ccYEYL3d.s:277    .text:0000000000000190 .L0 
+     /tmp/ccYEYL3d.s:309    .text:00000000000001c0 .L0 
+     /tmp/ccYEYL3d.s:380    .text:000000000000021c .L0 
+     /tmp/ccYEYL3d.s:405    .text:0000000000000248 .L0 
+     /tmp/ccYEYL3d.s:433    .text:000000000000026c .L0 
+     /tmp/ccYEYL3d.s:489    .text:00000000000002c4 .L0 
+     /tmp/ccYEYL3d.s:114    .text:0000000000000098 .L5
+     /tmp/ccYEYL3d.s:312    .text:00000000000001cc .L18
+     /tmp/ccYEYL3d.s:187    .text:0000000000000108 .L12
+     /tmp/ccYEYL3d.s:211    .text:000000000000012c .L10
+     /tmp/ccYEYL3d.s:179    .text:0000000000000100 .L11
+     /tmp/ccYEYL3d.s:284    .text:00000000000001a0 .L8
+     /tmp/ccYEYL3d.s:236    .text:0000000000000158 .L13
+     /tmp/ccYEYL3d.s:229    .text:0000000000000148 .L14
+     /tmp/ccYEYL3d.s:267    .text:000000000000018c .L15
+     /tmp/ccYEYL3d.s:303    .text:00000000000001c0 .L16
+     /tmp/ccYEYL3d.s:250    .text:0000000000000168 .L17
+     /tmp/ccYEYL3d.s:493    .text:00000000000002d0 .L29
+     /tmp/ccYEYL3d.s:504    .text:00000000000002d8 .L30
+     /tmp/ccYEYL3d.s:427    .text:0000000000000268 .L25
+     /tmp/ccYEYL3d.s:411    .text:0000000000000254 .L26
+     /tmp/ccYEYL3d.s:511    .text:00000000000002e0 .L31
+     /tmp/ccYEYL3d.s:520    .text:00000000000002e8 .L32
+     /tmp/ccYEYL3d.s:485    .text:00000000000002c4 .L27
+     /tmp/ccYEYL3d.s:448    .text:0000000000000288 .L28
+     /tmp/ccYEYL3d.s:467    .text:00000000000002ac .L24
+     /tmp/ccYEYL3d.s:1079   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+     /tmp/ccYEYL3d.s:2056   .debug_str:0000000000000184 .LASF36
+     /tmp/ccYEYL3d.s:2018   .debug_str:0000000000000046 .LASF37
+     /tmp/ccYEYL3d.s:2024   .debug_str:0000000000000074 .LASF38
+     /tmp/ccYEYL3d.s:5      .text:0000000000000000 .Ltext0
+     /tmp/ccYEYL3d.s:539    .text:00000000000002f0 .Letext0
+     /tmp/ccYEYL3d.s:2004   .debug_line:0000000000000000 .Ldebug_line0
+     /tmp/ccYEYL3d.s:2062   .debug_str:000000000000026a .LASF0
+     /tmp/ccYEYL3d.s:2048   .debug_str:0000000000000154 .LASF1
+     /tmp/ccYEYL3d.s:2036   .debug_str:00000000000000fc .LASF2
+     /tmp/ccYEYL3d.s:2020   .debug_str:0000000000000065 .LASF4
+GAS LISTING /tmp/ccYEYL3d.s 			page 18
+
+
+     /tmp/ccYEYL3d.s:2046   .debug_str:0000000000000142 .LASF3
+     /tmp/ccYEYL3d.s:2010   .debug_str:0000000000000023 .LASF5
+     /tmp/ccYEYL3d.s:2006   .debug_str:0000000000000000 .LASF6
+     /tmp/ccYEYL3d.s:2030   .debug_str:00000000000000b4 .LASF7
+     /tmp/ccYEYL3d.s:2072   .debug_str:00000000000002cb .LASF8
+     /tmp/ccYEYL3d.s:2016   .debug_str:0000000000000038 .LASF9
+     /tmp/ccYEYL3d.s:2106   .debug_str:00000000000003cc .LASF10
+     /tmp/ccYEYL3d.s:2032   .debug_str:00000000000000c7 .LASF11
+     /tmp/ccYEYL3d.s:2100   .debug_str:000000000000039a .LASF12
+     /tmp/ccYEYL3d.s:2076   .debug_str:00000000000002f1 .LASF13
+     /tmp/ccYEYL3d.s:2050   .debug_str:0000000000000167 .LASF14
+     /tmp/ccYEYL3d.s:2026   .debug_str:0000000000000090 .LASF15
+     /tmp/ccYEYL3d.s:2074   .debug_str:00000000000002db .LASF16
+     /tmp/ccYEYL3d.s:2008   .debug_str:0000000000000013 .LASF39
+     /tmp/ccYEYL3d.s:2038   .debug_str:000000000000010a .LASF40
+     /tmp/ccYEYL3d.s:2102   .debug_str:00000000000003aa .LASF17
+     /tmp/ccYEYL3d.s:2012   .debug_str:000000000000002a .LASF18
+     /tmp/ccYEYL3d.s:2066   .debug_str:000000000000027d .LASF41
+     /tmp/ccYEYL3d.s:2070   .debug_str:00000000000002a8 .LASF42
+     /tmp/ccYEYL3d.s:2094   .debug_str:0000000000000381 .LASF19
+     /tmp/ccYEYL3d.s:2042   .debug_str:000000000000011b .LASF21
+     /tmp/ccYEYL3d.s:2090   .debug_str:0000000000000372 .LASF20
+     /tmp/ccYEYL3d.s:2068   .debug_str:0000000000000288 .LASF22
+     /tmp/ccYEYL3d.s:2060   .debug_str:0000000000000261 .LASF23
+     /tmp/ccYEYL3d.s:2086   .debug_str:0000000000000349 .LASF24
+     /tmp/ccYEYL3d.s:2028   .debug_str:00000000000000a6 .LASF43
+     /tmp/ccYEYL3d.s:2034   .debug_str:00000000000000d6 .LASF44
+     /tmp/ccYEYL3d.s:2058   .debug_str:0000000000000248 .LASF45
+     /tmp/ccYEYL3d.s:2088   .debug_str:0000000000000369 .LASF46
+     /tmp/ccYEYL3d.s:2078   .debug_str:0000000000000301 .LASF47
+     /tmp/ccYEYL3d.s:2092   .debug_str:000000000000037a .LASF48
+     /tmp/ccYEYL3d.s:2014   .debug_str:000000000000002f .LASF49
+     /tmp/ccYEYL3d.s:2104   .debug_str:00000000000003af .LASF50
+     /tmp/ccYEYL3d.s:368    .text:0000000000000214 .LFB13
+     /tmp/ccYEYL3d.s:524    .text:00000000000002f0 .LFE13
+     /tmp/ccYEYL3d.s:2064   .debug_str:0000000000000277 .LASF27
+     /tmp/ccYEYL3d.s:1656   .debug_loc:0000000000000000 .LLST12
+     /tmp/ccYEYL3d.s:1716   .debug_loc:00000000000000df .LLST13
+     /tmp/ccYEYL3d.s:1738   .debug_loc:000000000000013e .LLST14
+     /tmp/ccYEYL3d.s:2022   .debug_str:000000000000006c .LASF25
+     /tmp/ccYEYL3d.s:1762   .debug_loc:00000000000001ae .LLST15
+     /tmp/ccYEYL3d.s:2044   .debug_str:000000000000013b .LASF26
+     /tmp/ccYEYL3d.s:1790   .debug_loc:0000000000000231 .LLST16
+     /tmp/ccYEYL3d.s:456    .text:0000000000000298 .LVL39
+     /tmp/ccYEYL3d.s:462    .text:00000000000002a8 .LVL40
+     /tmp/ccYEYL3d.s:129    .text:00000000000000a4 .LFB12
+     /tmp/ccYEYL3d.s:319    .text:00000000000001d4 .LFE12
+     /tmp/ccYEYL3d.s:1801   .debug_loc:0000000000000267 .LLST1
+     /tmp/ccYEYL3d.s:2082   .debug_str:000000000000033b .LASF28
+     /tmp/ccYEYL3d.s:1819   .debug_loc:00000000000002b3 .LLST2
+     /tmp/ccYEYL3d.s:1830   .debug_loc:00000000000002e9 .LLST3
+     /tmp/ccYEYL3d.s:1846   .debug_loc:0000000000000333 .LLST4
+     /tmp/ccYEYL3d.s:2052   .debug_str:0000000000000173 .LASF29
+     /tmp/ccYEYL3d.s:1866   .debug_loc:0000000000000390 .LLST5
+     /tmp/ccYEYL3d.s:2040   .debug_str:0000000000000112 .LASF30
+     /tmp/ccYEYL3d.s:1881   .debug_loc:00000000000003d9 .LLST6
+     /tmp/ccYEYL3d.s:2084   .debug_str:0000000000000341 .LASF31
+GAS LISTING /tmp/ccYEYL3d.s 			page 19
+
+
+     /tmp/ccYEYL3d.s:1901   .debug_loc:0000000000000436 .LLST7
+     /tmp/ccYEYL3d.s:2096   .debug_str:000000000000038a .LASF32
+     /tmp/ccYEYL3d.s:1921   .debug_loc:0000000000000493 .LLST8
+     /tmp/ccYEYL3d.s:1996   .debug_ranges:0000000000000000 .Ldebug_ranges0
+     /tmp/ccYEYL3d.s:2098   .debug_str:0000000000000390 .LASF33
+     /tmp/ccYEYL3d.s:1938   .debug_loc:00000000000004de .LLST9
+     /tmp/ccYEYL3d.s:260    .text:000000000000017c .LVL19
+     /tmp/ccYEYL3d.s:266    .text:000000000000018c .LVL20
+     /tmp/ccYEYL3d.s:82     .text:0000000000000064 .LFB11
+     /tmp/ccYEYL3d.s:123    .text:00000000000000a4 .LFE11
+     /tmp/ccYEYL3d.s:41     .text:0000000000000020 .LFB10
+     /tmp/ccYEYL3d.s:76     .text:0000000000000064 .LFE10
+     /tmp/ccYEYL3d.s:325    .text:00000000000001d4 .LFB9
+     /tmp/ccYEYL3d.s:362    .text:0000000000000214 .LFE9
+     /tmp/ccYEYL3d.s:2080   .debug_str:0000000000000330 .LASF34
+     /tmp/ccYEYL3d.s:1949   .debug_loc:0000000000000514 .LLST10
+     /tmp/ccYEYL3d.s:2054   .debug_str:0000000000000178 .LASF35
+     /tmp/ccYEYL3d.s:1956   .debug_loc:0000000000000537 .LLST11
+     /tmp/ccYEYL3d.s:340    .text:00000000000001f0 .LVL25
+     /tmp/ccYEYL3d.s:344    .text:00000000000001f8 .LVL26
+     /tmp/ccYEYL3d.s:10     .text:0000000000000000 .LFB8
+     /tmp/ccYEYL3d.s:35     .text:0000000000000020 .LFE8
+     /tmp/ccYEYL3d.s:1963   .debug_loc:000000000000055a .LLST0
+     /tmp/ccYEYL3d.s:371    .text:0000000000000214 .LVL28
+     /tmp/ccYEYL3d.s:375    .text:0000000000000218 .LVL29
+     /tmp/ccYEYL3d.s:398    .text:0000000000000244 .LVL30
+     /tmp/ccYEYL3d.s:477    .text:00000000000002b8 .LVL42
+     /tmp/ccYEYL3d.s:484    .text:00000000000002c4 .LVL44
+     /tmp/ccYEYL3d.s:492    .text:00000000000002d0 .LVL46
+     /tmp/ccYEYL3d.s:501    .text:00000000000002d4 .LVL47
+     /tmp/ccYEYL3d.s:503    .text:00000000000002d8 .LVL48
+     /tmp/ccYEYL3d.s:507    .text:00000000000002dc .LVL49
+     /tmp/ccYEYL3d.s:510    .text:00000000000002e0 .LVL50
+     /tmp/ccYEYL3d.s:402    .text:0000000000000248 .LVL31
+     /tmp/ccYEYL3d.s:431    .text:000000000000026c .LVL36
+     /tmp/ccYEYL3d.s:447    .text:0000000000000288 .LVL38
+     /tmp/ccYEYL3d.s:490    .text:00000000000002cc .LVL45
+     /tmp/ccYEYL3d.s:406    .text:0000000000000250 .LVL32
+     /tmp/ccYEYL3d.s:418    .text:000000000000025c .LVL34
+     /tmp/ccYEYL3d.s:424    .text:0000000000000264 .LVL35
+     /tmp/ccYEYL3d.s:410    .text:0000000000000254 .LVL33
+     /tmp/ccYEYL3d.s:480    .text:00000000000002bc .LVL43
+     /tmp/ccYEYL3d.s:440    .text:0000000000000280 .LVL37
+     /tmp/ccYEYL3d.s:466    .text:00000000000002ac .LVL41
+     /tmp/ccYEYL3d.s:132    .text:00000000000000a4 .LVL5
+     /tmp/ccYEYL3d.s:172    .text:00000000000000f4 .LVL9
+     /tmp/ccYEYL3d.s:311    .text:00000000000001cc .LVL24
+     /tmp/ccYEYL3d.s:152    .text:00000000000000c8 .LVL6
+     /tmp/ccYEYL3d.s:282    .text:00000000000001a0 .LVL22
+     /tmp/ccYEYL3d.s:302    .text:00000000000001c0 .LVL23
+     /tmp/ccYEYL3d.s:156    .text:00000000000000d0 .LVL7
+     /tmp/ccYEYL3d.s:178    .text:0000000000000100 .LVL10
+     /tmp/ccYEYL3d.s:186    .text:0000000000000108 .LVL11
+     /tmp/ccYEYL3d.s:219    .text:0000000000000134 .LVL17
+     /tmp/ccYEYL3d.s:167    .text:00000000000000f0 .LVL8
+     /tmp/ccYEYL3d.s:208    .text:0000000000000128 .LVL14
+     /tmp/ccYEYL3d.s:210    .text:000000000000012c .LVL15
+GAS LISTING /tmp/ccYEYL3d.s 			page 20
+
+
+     /tmp/ccYEYL3d.s:205    .text:0000000000000124 .LVL13
+     /tmp/ccYEYL3d.s:202    .text:0000000000000120 .LVL12
+     /tmp/ccYEYL3d.s:215    .text:0000000000000130 .LVL16
+     /tmp/ccYEYL3d.s:274    .text:0000000000000190 .LVL21
+     /tmp/ccYEYL3d.s:241    .text:000000000000015c .LVL18
+     /tmp/ccYEYL3d.s:350    .text:0000000000000200 .LVL27
+     /tmp/ccYEYL3d.s:14     .text:0000000000000000 .LVL0
+     /tmp/ccYEYL3d.s:24     .text:0000000000000010 .LVL1
+     /tmp/ccYEYL3d.s:27     .text:0000000000000014 .LVL2
+     /tmp/ccYEYL3d.s:543    .debug_info:0000000000000000 .Ldebug_info0
+     /tmp/ccYEYL3d.s:237    .text:0000000000000158 .LBB3
+     /tmp/ccYEYL3d.s:268    .text:000000000000018c .LBE3
+     /tmp/ccYEYL3d.s:306    .text:00000000000001c0 .LBB4
+     /tmp/ccYEYL3d.s:313    .text:00000000000001cc .LBE4
+
+UNDEFINED SYMBOLS
+HEAP_START_ADDR
+HEAP_END_ADDR

@@ -6,9 +6,9 @@ BoundedBuffer* BoundedBuffer::create() {
     if (bb) {
         bb->head = 0;
         bb->tail = 0;
-        if (KSemaphore::semOpen((sem_t*)&bb->mutex, 1) ||
-        KSemaphore::semOpen((sem_t*)&bb->itemAvailable, 0) ||
-        KSemaphore::semOpen((sem_t*)&bb->spaceAvailable, BUFFER_SIZE)) {
+        if (KSemaphore::semOpen(&bb->mutex, 1) ||
+        KSemaphore::semOpen(&bb->itemAvailable, 0) ||
+        KSemaphore::semOpen(&bb->spaceAvailable, BUFFER_SIZE)) {
             MemoryAllocator::memFree(bb);
             bb = nullptr;
         }
@@ -18,27 +18,27 @@ BoundedBuffer* BoundedBuffer::create() {
 
 int BoundedBuffer::destroy(BoundedBuffer* bb) {
     if (!bb) return -1;
-    if (KSemaphore::semClose((sem_t)bb->mutex) || KSemaphore::semClose((sem_t)bb->itemAvailable) || KSemaphore::semClose((sem_t)bb->spaceAvailable)) return -3;
+    if (KSemaphore::semClose(bb->mutex) || KSemaphore::semClose(bb->itemAvailable) || KSemaphore::semClose(bb->spaceAvailable)) return -3;
 
     if (MemoryAllocator::memFree(bb)) return -2;
     return 0;
 }
 
 void BoundedBuffer::add(uint8 data) {
-    spaceAvailable->wait();
-    mutex->wait();
+    sem_wait(spaceAvailable);
+    sem_wait(mutex);
     buffer[tail] = data;
     tail = (tail+1)%BUFFER_SIZE;
-    mutex->signal();
-    itemAvailable->signal();
+    sem_signal(mutex);
+    sem_signal(itemAvailable);
 }
 
 uint8 BoundedBuffer::take() {
-    itemAvailable->wait();
-    mutex->wait();
+    sem_wait(itemAvailable);
+    sem_wait(mutex);
     uint8 d = buffer[head];
     head = (head+1)%BUFFER_SIZE;
-    mutex->signal();
-    spaceAvailable->signal();
+    sem_signal(mutex);
+    sem_signal(spaceAvailable);
     return d;
 }

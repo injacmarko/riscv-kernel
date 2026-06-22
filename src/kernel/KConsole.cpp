@@ -12,9 +12,9 @@ void KConsole::init() {
 }
 
 void KConsole::putc(char c) {
-    out->add(c);
+    out->sysAdd(c);
 }
 
 char KConsole::getc() {
-    return in->take();
+    return in->sysTake();
 }

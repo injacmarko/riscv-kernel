@@ -128,7 +128,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                     cr = (KSemaphore*)KConsole::txReady;
                     cr->signal();
                 }
-                else if (cstatus & CONSOLE_RX_STATUS_BIT) {
+                if (cstatus & CONSOLE_RX_STATUS_BIT) {
                     cr = (KSemaphore*)KConsole::rxReady;
                     cr->signal();
                 }

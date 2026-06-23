@@ -7,9 +7,9 @@
 extern "C" void userMain();
 
 extern "C" void user_entry(void*) {
-    //char c = getc();
-    //putc(c+1);
-    //putc(' ');
+    char c = getc();
+    putc(c+1);
+    putc(' ');
     putc('h');
     putc('i');
     putc('\n');

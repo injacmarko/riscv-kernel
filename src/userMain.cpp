@@ -1,5 +1,4 @@
 #include "../h/syscall_c.h"
-#include "../lib/console.h"
 
 static int x, y, z;
 static sem_t mutex, xyReady, zReady, finished;
@@ -40,7 +39,7 @@ void b(void*) {
 }
 
 extern "C" void userMain() {
-    sem_open(&mutex, 1);
+    /*sem_open(&mutex, 1);
     sem_open(&xyReady, 0);
     sem_open(&zReady, 1);
     sem_open(&finished, 0);
@@ -57,5 +56,7 @@ extern "C" void userMain() {
 
     sem_close(mutex);
     sem_close(xyReady);
-    sem_close(zReady);
+    sem_close(zReady);*/
+
+    // Test
 }

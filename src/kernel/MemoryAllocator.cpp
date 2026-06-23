@@ -5,6 +5,7 @@
 MemoryAllocator::FreeMem* MemoryAllocator::fmHead = nullptr;
 
 size_t MemoryAllocator::blockify(size_t size) {
+    if (size == 0) return 0;
     return (size + 16 + MEM_BLOCK_SIZE - 1) / MEM_BLOCK_SIZE; // 16 bajtova dodatnih za header
 }
 

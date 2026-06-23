@@ -1,20 +1,13 @@
 #include "../h/kernel/KThread.h"
 #include "../h/kernel/MemoryAllocator.h"
-#include "../lib/console.h"
 #include "../h/kernel/Scheduler.h"
 #include "kernel/KConsole.h"
 
 extern "C" void userMain();
 
 extern "C" void user_entry(void*) {
-    char c = getc();
-    putc(c+1);
-    putc(' ');
-    putc('h');
-    putc('i');
-    putc('\n');
-
     userMain();
+    putc('\n');
 }
 
 extern "C" void idle(void*) {

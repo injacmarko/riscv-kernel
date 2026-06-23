@@ -3,7 +3,6 @@
 #include "../h/kernel/KThread.h"
 #include "../h/kernel/Scheduler.h"
 #include "../lib/hw.h"
-#include "../lib/console.h"
 #include "kernel/KConsole.h"
 
 struct trap_frame {

@@ -3,7 +3,7 @@
 #include "../h/kernel/Scheduler.h"
 #include "kernel/KConsole.h"
 
-extern "C" void userMain();
+extern void userMain();
 
 extern "C" void user_entry(void*) {
     userMain();

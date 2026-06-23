@@ -2,7 +2,7 @@
 #include "KThread.h"
 #include "MemoryAllocator.h"
 #include "Scheduler.h"
-#include "../syscall_c.hpp"
+#include "../syscall_c.h"
 
 class KSemaphore {
 public:

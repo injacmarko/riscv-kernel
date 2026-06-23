@@ -1,6 +1,6 @@
 #pragma once
 #include "../../lib/hw.h"
-#include "../syscall_c.h"
+#include "../syscall_c.hpp"
 
 
 class KThread {
@@ -9,8 +9,10 @@ public:
     static int threadExit();
     static int sleep(time_t time);
     static void tryWake();
+
     uint64 getSp() { return sp; }
     void setSp(uint64 new_sp) { sp = new_sp; }
+    bool finishSignal;
 
     static KThread *sleepingHead, *running, *idle;
     static time_t timeLeft;
@@ -28,7 +30,7 @@ private:
     KThread* nextBlocked;
     KThread* nextSleeping;
     unsigned sleepTime;
-    unsigned blockedWaiting = 0;
+    unsigned blockedWaiting;
 
     static void wrapper(KThread* t);
     static int lockLevel;

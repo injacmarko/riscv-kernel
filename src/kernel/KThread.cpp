@@ -73,6 +73,8 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     t->nextBlocked = nullptr;
     t->nextSleeping = nullptr;
     t->sleepTime = 0;
+    t->finishSignal = false;
+    t->blockedWaiting = 0;
 
     uint64 sstatus = (1 << 5);
 

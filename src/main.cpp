@@ -7,6 +7,9 @@
 extern "C" void userMain();
 
 extern "C" void user_entry(void*) {
+    char c = getc();
+    putc(c+1);
+    putc(' ');
     putc('h');
     putc('i');
     putc('\n');
@@ -46,9 +49,6 @@ extern "C" void main() {
     thread_t consoleThread;
     KThread::threadCreate(&consoleThread, &console_writer, nullptr, MemoryAllocator::allocateStack());
     KThread::console = (KThread*)consoleThread;
-    asm volatile("mv t0, %0" : : "r"(KThread::console->getSp()));
-    asm volatile("li t1, 0x100");
-    asm volatile("sd t1, 232(t0)");
 
     // ucitavanje prekidne rutine u stvec
     asm volatile("la t0, trap_handler");

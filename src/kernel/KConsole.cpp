@@ -2,21 +2,29 @@
 
 BoundedBuffer* KConsole::in = nullptr;
 BoundedBuffer* KConsole::out = nullptr;
-sem_t KConsole::consoleReady = nullptr;
+sem_t KConsole::rxReady = nullptr;
+sem_t KConsole::txReady = nullptr;
+unsigned KConsole::consoleWaiting = 0;
 
 void KConsole::init() {
     in = BoundedBuffer::create();
     out = BoundedBuffer::create();
 
-    KSemaphore::semOpen(&consoleReady, 0);
+    KSemaphore::semOpen(&rxReady, 0);
+    KSemaphore::semOpen(&txReady, 0);
 }
 
 void KConsole::putc(char c) {
+    consoleWaiting++;
     out->add(c);
+    consoleWaiting--;
 }
 
 char KConsole::getc() {
-    return in->take();
+    consoleWaiting++;
+    char c = in->take();
+    consoleWaiting--;
+    return c;
 }
 
 

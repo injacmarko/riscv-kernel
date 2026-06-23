@@ -122,8 +122,16 @@ extern "C" void trap_dispatch(trap_frame* tf) {
             asm volatile("csrc sip, t0");
             int id = plic_claim();
             if (id == CONSOLE_IRQ) {
-                KSemaphore* cr = (KSemaphore*)(KConsole::consoleReady);
-                cr->signal();
+                uint8 cstatus = *(uint8*)CONSOLE_STATUS;
+                KSemaphore* cr;
+                if (cstatus & CONSOLE_TX_STATUS_BIT) {
+                    cr = (KSemaphore*)KConsole::txReady;
+                    cr->signal();
+                }
+                else if (cstatus & CONSOLE_RX_STATUS_BIT) {
+                    cr = (KSemaphore*)KConsole::rxReady;
+                    cr->signal();
+                }
             }
             plic_complete(id);
         }

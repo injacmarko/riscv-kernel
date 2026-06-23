@@ -12,10 +12,7 @@ public:
     uint64 getSp() { return sp; }
     void setSp(uint64 new_sp) { sp = new_sp; }
 
-    static KThread* sleepingHead;
-    static KThread* running;
-    static KThread* idle;
-    static KThread* console;
+    static KThread *sleepingHead, *running, *idle, *consoleReader, *consoleWriter;
     static time_t timeLeft;
     friend class Scheduler;
     friend class KSemaphore;

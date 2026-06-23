@@ -5,7 +5,8 @@
 KThread* KThread::sleepingHead = nullptr;
 KThread* KThread::running = nullptr;
 KThread* KThread::idle = nullptr;
-KThread* KThread::console = nullptr;
+KThread* KThread::consoleReader = nullptr;
+KThread* KThread::consoleWriter = nullptr;
 time_t KThread::timeLeft = 50;
 int KThread::lockLevel = 0;
 

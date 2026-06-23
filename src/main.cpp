@@ -23,16 +23,23 @@ extern "C" void idle(void*) {
 
 extern "C" void console_writer(void*) {
     while (1) {
-        sem_wait(KConsole::consoleReady);
+        sem_wait(KConsole::txReady);
+
+        uint8 cstatus = *(uint8*)CONSOLE_STATUS;
+        while (cstatus & CONSOLE_TX_STATUS_BIT) {
+            *(uint8*)CONSOLE_TX_DATA = KConsole::consoleGet();
+            cstatus = *(uint8*)CONSOLE_STATUS;
+        }
+    }
+}
+
+extern "C" void console_reader(void*) {
+    while (1) {
+        sem_wait(KConsole::rxReady);
 
         uint8 cstatus = *(uint8*)CONSOLE_STATUS;
         while (cstatus & CONSOLE_RX_STATUS_BIT) {
             KConsole::consolePut(*(uint8*)CONSOLE_RX_DATA);
-            cstatus = *(uint8*)CONSOLE_STATUS;
-        }
-
-        while (cstatus & CONSOLE_TX_STATUS_BIT) {
-            *(uint8*)CONSOLE_TX_DATA = KConsole::consoleGet();
             cstatus = *(uint8*)CONSOLE_STATUS;
         }
     }
@@ -46,9 +53,11 @@ extern "C" void main() {
     KThread::threadCreate(&idleThread, &idle, nullptr, MemoryAllocator::allocateStack());
     KThread::idle = Scheduler::get();
 
-    thread_t consoleThread;
-    KThread::threadCreate(&consoleThread, &console_writer, nullptr, MemoryAllocator::allocateStack());
-    KThread::console = (KThread*)consoleThread;
+    thread_t consoleWriter, consoleReader;
+    KThread::threadCreate(&consoleWriter, &console_writer, nullptr, MemoryAllocator::allocateStack());
+    KThread::consoleWriter = (KThread*)consoleWriter;
+    KThread::threadCreate(&consoleReader, &console_reader, nullptr, MemoryAllocator::allocateStack());
+    KThread::consoleReader = (KThread*)consoleReader;
 
     // ucitavanje prekidne rutine u stvec
     asm volatile("la t0, trap_handler");

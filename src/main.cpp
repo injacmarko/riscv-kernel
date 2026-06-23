@@ -26,13 +26,13 @@ extern "C" void console_writer(void*) {
         sem_wait(KConsole::consoleReady);
 
         uint8 cstatus = *(uint8*)CONSOLE_STATUS;
-        while (cstatus & CONSOLE_TX_STATUS_BIT) {
-            *(uint8*)CONSOLE_TX_DATA = KConsole::out->take();
+        while (cstatus & CONSOLE_RX_STATUS_BIT) {
+            KConsole::consolePut(*(uint8*)CONSOLE_RX_DATA);
             cstatus = *(uint8*)CONSOLE_STATUS;
         }
 
-        while (cstatus & CONSOLE_RX_STATUS_BIT) {
-            KConsole::in->add(*(uint8*)CONSOLE_RX_DATA);
+        while (cstatus & CONSOLE_TX_STATUS_BIT) {
+            *(uint8*)CONSOLE_TX_DATA = KConsole::consoleGet();
             cstatus = *(uint8*)CONSOLE_STATUS;
         }
     }

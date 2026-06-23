@@ -96,10 +96,7 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                         tf->a0 = KThread::sleep(tf->a1);
                         break;
                 case 0x41:
-                        tf->a0 = KConsole::getc();
-                        break;
                 case 0x42:
-                        KConsole::putc(tf->a1);
                         break;
                 }
                 break;

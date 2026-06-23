@@ -42,24 +42,3 @@ uint8 BoundedBuffer::take() {
     sem_signal(spaceAvailable);
     return d;
 }
-
-void BoundedBuffer::sysAdd(uint8 data) {
-    KSemaphore *ia = (KSemaphore*)itemAvailable, *sa = (KSemaphore*)spaceAvailable, *m = (KSemaphore*)mutex;
-    sa->wait();
-    m->wait();
-    buffer[tail] = data;
-    tail = (tail+1)%BUFFER_SIZE;
-    m->signal();
-    ia->signal();
-}
-
-uint8 BoundedBuffer::sysTake() {
-    KSemaphore *ia = (KSemaphore*)itemAvailable, *sa = (KSemaphore*)spaceAvailable, *m = (KSemaphore*)mutex;
-    ia->wait();
-    m->wait();
-    uint8 d = buffer[head];
-    head = (head+1)%BUFFER_SIZE;
-    m->signal();
-    sa->signal();
-    return d;
-}

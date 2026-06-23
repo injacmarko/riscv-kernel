@@ -1,5 +1,6 @@
 #include "../h/syscall_c.h"
 #include "../h/kernel/MemoryAllocator.h"
+#include "kernel/KConsole.h"
 
 extern "C" uint64 syscall(uint64 a0, uint64 a1 = 0, uint64 a2 = 0, uint64 a3 = 0, uint64 a4 = 0, uint64 a5 = 0, uint64 a6 = 0, uint64 a7 = 0) {
     asm volatile("ecall");
@@ -55,9 +56,12 @@ int time_sleep(time_t time) {
 }
 
 char getc() {
-    return (char)syscall(0x41);
+    char c = KConsole::getc();
+    syscall(0x41);
+    return c;
 }
 
 void putc(char c) {
-    syscall(0x42, c);
+    KConsole::putc(c);
+    syscall(0x42);
 }

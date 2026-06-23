@@ -11,9 +11,6 @@ public:
     void add(uint8 data);
     uint8 take();
 
-    void sysAdd(uint8 data);
-    uint8 sysTake();
-
 private:
     BoundedBuffer();
     sem_t mutex, itemAvailable, spaceAvailable;

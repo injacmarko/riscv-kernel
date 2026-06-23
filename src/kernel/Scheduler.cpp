@@ -8,8 +8,8 @@ KThread* Scheduler::readyTail = nullptr;
 void Scheduler::yield() {
     if (KThread::running != KThread::idle) put(KThread::running);
     KThread::running = get();
-    if (!KThread::running || ((KThread::running == KThread::consoleReader || KThread::running == KThread::consoleWriter) && !readyHead && !KConsole::consoleWaiting)) {
-        if (!KThread::sleepingHead && !KConsole::consoleWaiting) {
+    if (!KThread::running) {
+        if (KThread::activeThreads == 3) {
             asm volatile("li t0, 0x100000\n"
                          "li t1, 0x5555\n"
                          "sw t1, (t0)");

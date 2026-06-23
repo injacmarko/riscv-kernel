@@ -55,9 +55,7 @@ extern "C" void main() {
 
     thread_t consoleWriter, consoleReader;
     KThread::threadCreate(&consoleWriter, &console_writer, nullptr, MemoryAllocator::allocateStack());
-    KThread::consoleWriter = (KThread*)consoleWriter;
     KThread::threadCreate(&consoleReader, &console_reader, nullptr, MemoryAllocator::allocateStack());
-    KThread::consoleReader = (KThread*)consoleReader;
 
     // ucitavanje prekidne rutine u stvec
     asm volatile("la t0, trap_handler");

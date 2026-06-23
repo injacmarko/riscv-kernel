@@ -4,7 +4,6 @@ BoundedBuffer* KConsole::in = nullptr;
 BoundedBuffer* KConsole::out = nullptr;
 sem_t KConsole::rxReady = nullptr;
 sem_t KConsole::txReady = nullptr;
-unsigned KConsole::consoleWaiting = 0;
 
 void KConsole::init() {
     in = BoundedBuffer::create();
@@ -15,15 +14,11 @@ void KConsole::init() {
 }
 
 void KConsole::putc(char c) {
-    consoleWaiting++;
     out->add(c);
-    consoleWaiting--;
 }
 
 char KConsole::getc() {
-    consoleWaiting++;
     char c = in->take();
-    consoleWaiting--;
     return c;
 }
 

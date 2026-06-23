@@ -5,9 +5,8 @@
 KThread* KThread::sleepingHead = nullptr;
 KThread* KThread::running = nullptr;
 KThread* KThread::idle = nullptr;
-KThread* KThread::consoleReader = nullptr;
-KThread* KThread::consoleWriter = nullptr;
 time_t KThread::timeLeft = 50;
+int KThread::activeThreads = 0;
 int KThread::lockLevel = 0;
 
 int KThread::sleep(time_t time) {
@@ -56,6 +55,7 @@ int KThread::threadExit() {
     running = nullptr;
 
     Scheduler::yield();
+    activeThreads--;
     return 0;
 }
 
@@ -89,5 +89,6 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     asm volatile("mv %0, s0" : "=r"(t->sp));
 
     Scheduler::put(t);
+    activeThreads++;
     return 0;
 }

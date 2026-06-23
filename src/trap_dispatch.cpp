@@ -101,14 +101,14 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                 }
                 break;
             case 2:
-                __putc('f');
+                putc('f');
                 break;
             case 5:
             case 7:
-                __putc('n');
+                putc('n');
                 break;
             default:
-                __putc('d');
+                putc('d');
         }
     } else {
         if (cause == 1) {

@@ -10,9 +10,9 @@ void a(void*) {
         sem_wait(mutex);
         x = i;
         y = 10;
-        __putc('x');
-        __putc(x+48);
-        __putc('\n');
+        putc('x');
+        putc(x+48);
+        putc('\n');
         time_sleep(2);
         sem_signal(mutex);
         sem_signal(xyReady);
@@ -25,13 +25,13 @@ void b(void*) {
         sem_wait(xyReady);
         sem_wait(mutex);
         z = x + y;
-        __putc('z');
+        putc('z');
         if (z >= 10) {
-            __putc(z/10+48);
-            __putc(z%10+48);
+            putc(z/10+48);
+            putc(z%10+48);
         }
-        else __putc(z+48);
-        __putc('\n');
+        else putc(z+48);
+        putc('\n');
         time_sleep(2);
         sem_signal(mutex);
         sem_signal(zReady);
@@ -50,10 +50,10 @@ extern "C" void userMain() {
     thread_create(&t2, &b, 0);
 
     sem_wait_n(finished, 4);
-    __putc('f');
-    __putc('i');
-    __putc('n');
-    __putc('\n');
+    putc('f');
+    putc('i');
+    putc('n');
+    putc('\n');
 
     sem_close(mutex);
     sem_close(xyReady);

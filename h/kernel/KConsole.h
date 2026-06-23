@@ -9,7 +9,6 @@ public:
     static void consolePut(char c);
     static char consoleGet();
 
-    static unsigned consoleWaiting;
     static sem_t rxReady, txReady;
 private:
     static BoundedBuffer* in;

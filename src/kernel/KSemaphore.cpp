@@ -73,6 +73,7 @@ void KSemaphore::unblock() {
             tek = tek->nextBlocked;
             t->nextBlocked = nullptr;
             t->blockedWaiting = 0;
+            if (!blockedHead) blockedTail = nullptr;
         }
         else {
             ptek = tek;

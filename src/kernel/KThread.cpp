@@ -5,7 +5,6 @@
 KThread* KThread::sleepingHead = nullptr;
 KThread* KThread::running = nullptr;
 KThread* KThread::idle = nullptr;
-time_t KThread::timeLeft = 50;
 int KThread::activeThreads = 0;
 int KThread::lockLevel = 0;
 
@@ -75,20 +74,20 @@ int KThread::threadCreate(thread_t *handle, void (*start_routine)(void *), void 
     t->sleepTime = 0;
     t->finishSignal = false;
     t->blockedWaiting = 0;
-
-    uint64 sstatus = (1 << 5);
+    t->timeLeft = DEFAULT_TIME_SLICE;
 
     // kreiranje novog konteksta
-    asm volatile("mv s0, %0" : : "r" (t->sp));
-    asm volatile("mv s1, %0" : : "r" (wrapper)); // sepc
-    asm volatile("mv s2, %0" : : "r"(sstatus));
-    asm volatile("mv s3, %0" : : "r" (t));
-    asm volatile("sd s0, -8(s0)\n"
-                 "addi s0, s0, -256\n"
-                 "sd s1, 240(s0)\n"
-                 "sd s2, 232(s0)\n"
-                 "sd s3, 8(s0)");
-    asm volatile("mv %0, s0" : "=r"(t->sp));
+    uint64 sstatus = (1 << 5);
+
+    uint64 sp0 = (uint64)stack_space;
+    *(uint64*)(sp0 - 8) = sp0;
+
+    uint64 newSp = sp0 - 256;
+    *(uint64*)(newSp + 240) = (uint64)&KThread::wrapper; // sepc na wrapper
+    *(uint64*)(newSp + 232) = sstatus; // status u korisnicki rezim
+    *(uint64*)(newSp + 8)   = (uint64)t; // arg ovaj objekat niti za wrapper
+
+    t->sp = newSp;
 
     Scheduler::put(t);
     activeThreads++;

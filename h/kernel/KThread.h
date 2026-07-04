@@ -13,9 +13,9 @@ public:
     uint64 getSp() { return sp; }
     void setSp(uint64 new_sp) { sp = new_sp; }
     bool finishSignal;
+    time_t timeLeft;
 
     static KThread *sleepingHead, *running, *idle;
-    static time_t timeLeft;
     static int activeThreads;
     friend class Scheduler;
     friend class KSemaphore;

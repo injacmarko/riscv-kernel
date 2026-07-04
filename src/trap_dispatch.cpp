@@ -32,11 +32,10 @@ extern "C" void trap_dispatch(trap_frame* tf) {
     if (tf->scause >> 63 == 0) {
         asm volatile("li t0, 0x200");
         asm volatile("csrc sip, t0");
-        uint64 sepc;
-        asm volatile("mv s0, %0" : : "r"(get_sp()));
-        asm volatile("ld %0, 240(s0)" : "=r" (sepc));
+        uint64 sp = get_sp();
+        uint64 sepc = *(uint64*)(sp + 240);
         sepc += 4;
-        asm volatile("sd %0, 240(s0)" : : "r" (sepc));
+        *(uint64*)(sp + 240) = sepc;
 
         switch (cause) {
             case 9:
@@ -100,20 +99,19 @@ extern "C" void trap_dispatch(trap_frame* tf) {
                 }
                 break;
             case 2:
-                putc('f');
-                break;
             case 5:
             case 7:
-                putc('n');
+                KThread::threadExit();
                 break;
-            default:
-                putc('d');
         }
     } else {
         if (cause == 1) {
             asm volatile("li t0, 0x2");
             asm volatile("csrc sip, t0");
-            if (--KThread::timeLeft == 0) Scheduler::yield();
+            if (--KThread::running->timeLeft <= 0) {
+                KThread::running->timeLeft = DEFAULT_TIME_SLICE;
+                Scheduler::yield();
+            }
             KThread::tryWake();
         }
         if (cause == 9) {

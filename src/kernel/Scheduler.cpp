@@ -17,7 +17,6 @@ void Scheduler::yield() {
         }
         else KThread::running = KThread::idle;
     }
-    KThread::timeLeft = DEFAULT_TIME_SLICE;
 }
 
 void Scheduler::put(KThread* t) {

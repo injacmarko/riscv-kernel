@@ -56,12 +56,9 @@ int time_sleep(time_t time) {
 }
 
 char getc() {
-    char c = KConsole::getc();
-    syscall(0x41);
-    return c;
+    return KConsole::getc();
 }
 
 void putc(char c) {
     KConsole::putc(c);
-    syscall(0x42);
 }

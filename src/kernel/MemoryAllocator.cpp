@@ -87,7 +87,7 @@ int MemoryAllocator::memFree(void* start) {
         fm_prev = fm;
         fm = fm->next;
     }
-    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (size_t)start + size > (size_t)fm) return -3;
+    if ((size_t)start + size > (size_t)HEAP_END_ADDR || (fm != nullptr && (size_t)start + size > (size_t)fm)) return -3;
 
     FreeMem* new_fm = (FreeMem*)start;
     new_fm->size = size;
